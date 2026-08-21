@@ -1,32 +1,72 @@
 # Weapons
 
-Shared foundation for player weapons ([issue #9](https://github.com/UQcsse3200/2026-studio-4/issues/9)). Knife, sword, and bow are **later tickets** on their own `task/` branches after this merges.
+Weapons are how the player (and later other combatants) deal directed damage: a short-lived hit sensor in the world, not the NPC “touch the player” contact damage already in the engine.
 
-JavaDoc for these types publishes to this studio's GitHub Pages on merge to `main`: [https://uqcsse3200.github.io/2026-studio-4/](https://uqcsse3200.github.io/2026-studio-4/). The [engine JavaDoc](https://uqcsse3200.github.io/game-engine/) is the upstream template and will not include studio-4 weapon classes.
+The feature is meant to cover **three player weapons** with different hit shapes, all sharing one cooldown/stats and spawn path:
 
-## How this fits the game
+| Weapon | Hit shape | Moves with the wielder? |
+|---|---|---|
+| Knife | Small fixed area in front of the wielder | Yes |
+| Sword | Sweeping arc around the wielder over the swing | Yes |
+| Bow | Splash at the aim point | No — stays where it was aimed |
 
-Later, the player will have a `WeaponStatsComponent` plus a `WeaponComponent` subclass. The `"attack"` event (Space today only plays a sound) will call `weapon.attack(origin, direction)`. That spawns a short-lived sensor on `PhysicsLayer.WEAPON` that damages `PhysicsLayer.NPC` through the existing `TouchAttackComponent` / `CombatStatsComponent` pipeline.
+Players should be able to attack while walking. Melee hitboxes stay glued to the wielder; a bow splash stays in world space.
 
-This ticket does **not** wire `PlayerActions` or change NPC/player movement.
+**API reference:** studio [JavaDoc](https://uqcsse3200.github.io/2026-studio-4/) after merge to `main` (`com.csse3200.game.components.weapons`, `HitboxFactory`). That is this studio’s Pages site, not the [engine JavaDoc](https://uqcsse3200.github.io/game-engine/).
 
-## Cooldown (`WeaponStatsComponent`)
+## Current state
 
-`update(dt)` counts down remaining cooldown. `dt` is seconds since the last frame. `canAttack()` is true when remaining is 0. `triggerCooldown()` is called by `WeaponComponent.attack()` after `createAttack` runs.
+What exists in the codebase today:
 
-## Template method (`WeaponComponent`)
+- Shared stats: `WeaponStatsComponent` (cooldown, damage, knockback). Cooldown is a countdown in seconds (`update(dt)`; `dt` is time since last frame).
+- Shared behaviour: abstract `WeaponComponent`. `attack(origin, direction)` is final — it refuses to fire while cooling down, then calls `createAttack(...)`.
+- Shared spawn: `HitboxFactory` + `HitboxSpec` builds a kinematic **sensor** on `PhysicsLayer.WEAPON` that damages `PhysicsLayer.NPC` using existing `TouchAttackComponent` / `CombatStatsComponent`.
+- Melee movement: if the spec has an `owner`, `FollowComponent` sets `position = owner.position + localOffset` each frame. `setLocalOffset` is there so a sword can move the offset through an arc.
+- Lifetime: `LifetimeComponent` disposes the hitbox entity when its time is up.
 
-`attack(origin, direction)` is **final**. Subclasses only implement `createAttack`. Missing stats on the same entity throws `IllegalStateException`.
+What is **not** in the game yet:
 
-## Follow-owner (melee)
+- Knife, sword, and bow subclasses (no distinct shapes in play).
+- Player Space still only plays a sound (`PlayerActions.attack`). Nothing calls `weapon.attack(...)`.
+- No weapon inventory, switching, or aiming UI.
+- No weapon sprites or JSON configs.
 
-A kinematic sensor spawned at a world point stays on the ground if the player walks. The player already has `HitboxComponent` and `ColliderComponent`, so the attack sensor is a **separate entity**.
+Combat you can see in a level is still NPC-on-player contact damage only.
 
-If `HitboxSpec.owner(wielder)` is set, `HitboxFactory` attaches `FollowComponent`: each frame `position = owner.position + localOffset`. Sword tickets can call `FollowComponent.setLocalOffset` over the swing. Bow splash **omits** owner so the hitbox stays in world space.
+## Intended player experience
 
-## `HitboxSpec` examples
+When the feature is complete, attacking should feel like this:
 
-Melee (knife/sword) — pass owner:
+1. The player faces or aims a direction and presses attack.
+2. If the equipped weapon is off cooldown, a hitbox appears:
+   - **Knife** — a small box just in front of the player, moving with them if they walk.
+   - **Sword** — a larger volume that sweeps around the player during the swing, also moving with them.
+   - **Bow** — a splash at the aimed point, which does **not** slide with the player.
+3. Anything on the NPC layer that overlaps the sensor takes that weapon’s damage (and knockback if configured).
+4. The hitbox disappears after a short lifetime; the weapon waits out its cooldown before the next attack.
+
+One weapon at a time on the wielder (`WeaponStatsComponent` + one `WeaponComponent` subclass). Switching weapons later is swapping those components or their stats, not a second combat pipeline.
+
+## How an attack is built
+
+```
+attack(origin, direction)
+  → cooldown allows it?
+  → createAttack(...)           // knife / sword / bow only implement this
+  → HitboxFactory.createHitbox
+  → EntityService.register
+  → sensor damages NPC on overlap
+  → LifetimeComponent despawns
+  → melee: FollowComponent tracks the wielder
+```
+
+Wielder must have both `WeaponStatsComponent` and the weapon subclass. Missing stats fail in `create()`.
+
+Callers register the hitbox themselves (same pattern as `PlayerFactory` / `NPCFactory`). The factory does not register.
+
+### Melee (knife / sword)
+
+Pass the wielder as owner so the sensor follows movement:
 
 ```java
 new HitboxSpec()
@@ -43,7 +83,12 @@ Entity hitbox = HitboxFactory.createHitbox(spec);
 ServiceLocator.getEntityService().register(hitbox);
 ```
 
-Bow splash — omit owner:
+Knife: keep `localOffset` fixed in the facing direction.  
+Sword: change `localOffset` over the swing (`FollowComponent.setLocalOffset`).
+
+### Bow
+
+Omit owner so the splash stays at the aim point:
 
 ```java
 new HitboxSpec()
@@ -55,24 +100,19 @@ new HitboxSpec()
     .damage(stats.getDamage());
 ```
 
-## Do not
+## Conventions
 
-- Put weapon sensors on `PhysicsLayer.PLAYER` (NPC touch-attacks targeting the player would treat the slash as the player).
-- Skip `attack()` to invent a second cooldown.
-- Register the entity inside `HitboxFactory` (callers register, same as `PlayerFactory` / `NPCFactory`).
-- Change `EntityService.update()` unless playtests skip entities when a hitbox despawns mid-frame (known follow-up).
+- Hitbox **layer** is `PhysicsLayer.WEAPON`. Target layer is `PhysicsLayer.NPC`. Do not put weapon sensors on `PLAYER` — NPC touch-attacks that target the player would treat the slash as the player’s body.
+- Do not bypass `WeaponComponent.attack()` with a second cooldown.
+- The attack sensor is a **separate entity**. The player already has `HitboxComponent` / `ColliderComponent`; the engine allows only one of each class per entity.
+- Damage goes through the existing combat components, not a new health system.
 
-## Out of scope (#9)
+## Still to implement
 
-Knife / sword / bow subclasses, player input wiring, textures, JSON weapon configs.
+Work that belongs on this feature, not yet in `main`:
 
-Later tickets:
+- Knife, sword, and bow `WeaponComponent` subclasses (shapes in the table above).
+- Player `"attack"` → facing or aim vector → `weapon.attack(origin, direction)`, and attaching stats + a weapon on the player.
+- Optional later: inventory/switching, sprites, tuning via JSON, enemy weapons reusing the same base.
 
-- Knife: fixed local offset, **with** owner follow
-- Sword: offset that sweeps an arc over lifetime, **with** owner follow (`setLocalOffset`)
-- Bow: splash at aim point, **no** follow
-- Player: `"attack"` → facing/aim → `weapon.attack(origin, direction)`
-
-## Reflection
-
-Stats are a separate component so cooldown/damage can be tuned or swapped without subclassing behaviour. Damage reuses `TouchAttackComponent` instead of a new combat path. Follow is a component on a child entity because an entity can only have one `HitboxComponent`. `EntityService` was left unchanged so this PR does not alter the core loop for other teams. Player attack is not wired so this stays a blocking foundation rather than fighting input/inventory tickets.
+Package for subclasses: `com.csse3200.game.components.weapons`.
