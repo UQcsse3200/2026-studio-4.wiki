@@ -42,6 +42,8 @@
 
 [Physics](Physics)
 
+[Weapons](Weapons)
+
 <details>
   <summary>Game Screens and Areas</summary>
 
