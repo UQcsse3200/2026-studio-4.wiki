@@ -43,7 +43,8 @@
 [Physics](Physics)
 
 <details>
-  <summary>[Weapons](Weapons)</summary>
+  <summary>Weapons</summary>
+  * [Weapons](Weapons)  
   * [Knife](Knife)
   * [Sword](Sword)
   * [Bow](Bow)
