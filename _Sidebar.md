@@ -44,6 +44,7 @@
 
 <details>
   <summary>Weapons</summary>
+
   * [Weapons](Weapons)  
   * [Knife](Knife)
   * [Sword](Sword)
