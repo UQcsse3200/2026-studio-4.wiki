@@ -42,7 +42,7 @@
 
 [Physics](Physics)
 
-[Weapons](Weapons)
+> [Weapons](Weapons)
 
 <details>
   <summary>Game Screens and Areas</summary>
