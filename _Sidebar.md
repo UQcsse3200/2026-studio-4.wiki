@@ -43,9 +43,9 @@
 [Physics](Physics)
 
 [Weapons](Weapons)
-> [Knife](Knife)
-> [Sword](Sword)
-> [Bow](Bow)
+  * [Knife](Knife)
+  * [Sword](Sword)
+  * [Bow](Bow)
 
 <details>
   <summary>Game Screens and Areas</summary>
