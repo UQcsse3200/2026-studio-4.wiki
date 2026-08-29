@@ -9,6 +9,13 @@
   * 
 </details>
 
+<details>
+  <summary>Player</summary>
+
+  * [PlayerActions](Player-Actions)
+  * 
+</details>
+
 ## Game Engine
 [Getting Started](Getting-Started)
 
