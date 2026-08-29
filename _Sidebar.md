@@ -1,6 +1,14 @@
 # Table of Contents
 [Home](./)
 
+## Features
+<details>
+  <summary>Components</summary>
+
+  * [CombatStatsComponent](Combat-Stat-Component)
+  * 
+</details>
+
 ## Game Engine
 [Getting Started](Getting-Started)
 
