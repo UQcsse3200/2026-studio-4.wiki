@@ -49,7 +49,6 @@ classDiagram
 
     class CombatStatsComponent {
         -int health
-        -int maxHealth
         -int baseAttack
         -float movementSpeed
         -float attackSpeed
@@ -59,8 +58,6 @@ classDiagram
         +getHealth() int
         +setHealth(health) void
         +addHealth(health) void
-        +getMaxHealth() int
-        +setMaxHealth(maxHealth) void
         +getBaseAttack() int
         +setBaseAttack(attack) void
         +getMovementSpeed() float
@@ -69,7 +66,6 @@ classDiagram
         +getAttackSpeed() float
         +setAttackSpeed(newSpeed) void
         +addAttackSpeed(speed) void
-        +takeDamage(damage) void
         +hit(attacker) void
     }
 
