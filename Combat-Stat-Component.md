@@ -41,3 +41,37 @@ enemyStats.hit(playerStats); // reduces enemy health by player's baseAttack
 ```
 
 ### UML Diagram
+```mermaid
+classDiagram
+    class Component {
+        <abstract>
+    }
+
+    class CombatStatsComponent {
+        -int health
+        -int maxHealth
+        -int baseAttack
+        -float movementSpeed
+        -float attackSpeed
+        +CombatStatsComponent(health, baseAttack)
+        +CombatStatsComponent(health, baseAttack, movementSpeed, attackSpeed)
+        +isDead() Boolean
+        +getHealth() int
+        +setHealth(health) void
+        +addHealth(health) void
+        +getMaxHealth() int
+        +setMaxHealth(maxHealth) void
+        +getBaseAttack() int
+        +setBaseAttack(attack) void
+        +getMovementSpeed() float
+        +setMovementSpeed(newSpeed) void
+        +addMovementSpeed(speed) void
+        +getAttackSpeed() float
+        +setAttackSpeed(newSpeed) void
+        +addAttackSpeed(speed) void
+        +takeDamage(damage) void
+        +hit(attacker) void
+    }
+
+    Component <|-- CombatStatsComponent
+```
