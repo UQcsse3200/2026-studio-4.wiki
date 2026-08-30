@@ -16,6 +16,23 @@
   * [PlayerCamera](Player-Camera)
 </details>
 
+<details>
+  <summary>Weapons</summary>
+
+  * [Weapons](Weapons)  
+  * [Knife](Knife)
+  * [Sword](Sword)
+  * [Bow](Bow)
+</details>
+
+<details>
+  <summary>Game Screens and Areas</summary>
+
+  * [Game Screens](Game-Screens)
+  * [Game Area](Game-Areas)
+</details>
+
+
 ## Game Engine
 [Getting Started](Getting-Started)
 
@@ -57,21 +74,6 @@
 
 [Physics](Physics)
 
-<details>
-  <summary>Weapons</summary>
-
-  * [Weapons](Weapons)  
-  * [Knife](Knife)
-  * [Sword](Sword)
-  * [Bow](Bow)
-</details>
-
-<details>
-  <summary>Game Screens and Areas</summary>
-
-  * [Game Screens](Game-Screens)
-  * [Game Area](Game-Areas)
-</details>
 
 
 [Terrain](Terrain)
