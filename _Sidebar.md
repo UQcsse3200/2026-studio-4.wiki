@@ -44,6 +44,7 @@
   * [Components](Components)
   * [Configuring Entities](Configuring-Entities)
   * [Events](Event-System)
+* [Enemies](Enemies)
 </details>
 
 [Service Locator](Service-Locator)
