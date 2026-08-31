@@ -17,6 +17,12 @@
 </details>
 
 <details>
+  <summary>Enemies</summary>
+
+  * [Enemies](Enemies)
+</details>
+
+<details>
   <summary>Weapons</summary>
 
   * [Weapons](Weapons)  
