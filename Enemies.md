@@ -1,8 +1,8 @@
 # Types of enemies
 | Enemy Name| Default Sprite | Attack damage & style| Main Classes Used |
 |---|---|---|---|
-| Bomb enemy | <img width="111" height="130" alt="image" src="https://github.com/user-attachments/assets/68318cd8-2ae9-4543-81c0-7d5b46806614" /> | Attacks with enemy hitbox, 90% player heath & dies immediately (bomb effect) | `ExplodeComponent`, `TouchAttackComponent`, `BombEnemyConfig`, `NPCFactory`, `WanderTask`, `ChaseTask ` |
-| Chase enemy| <img width="77" height="72" alt="image" src="https://github.com/user-attachments/assets/e97c7870-12c3-4d20-8500-b70b15c1248b" /> |Fast chase with a telegraphed lunge/dash attack (brief wind-up, then a quick dash) and a cooldown between attacks. Splits into two weaker mini chase enemies (half health, half attack) the first time it is hit and survives. | `SplitComponent`, `LungeAttackTask`, `TouchAttackComponent`, `ChaseEnemyConfig`, `NPCFactory`, `WanderTask`, `ChaseTask` |
+| Bomb enemy | <img width="111" height="130" alt="image" src="https://github.com/user-attachments/assets/68318cd8-2ae9-4543-81c0-7d5b46806614" /> | Attacks with enemy hitbox, 7 & dies immediately (bomb effect) | `ExplodeComponent`, `TouchAttackComponent`, `BombEnemyConfig`, `NPCFactory`, `WanderTask`, `ChaseTask ` |
+| Chase enemy| <img width="77" height="72" alt="image" src="https://github.com/user-attachments/assets/e97c7870-12c3-4d20-8500-b70b15c1248b" /> |Fast chase with a telegraphed lunge/dash attack (brief wind-up, then a quick dash) and a cooldown between attacks. Splits into two weaker mini chase enemies (half health, half attack), takes 6 on regular the first time it is hit and survives. | `SplitComponent`, `LungeAttackTask`, `TouchAttackComponent`, `ChaseEnemyConfig`, `NPCFactory`, `WanderTask`, `ChaseTask` |
 | Flying enemy | <img width="111" height="172" alt="image" src="https://github.com/user-attachments/assets/a96c9144-8ca6-4d26-a5f7-d86eaa335246" /> | 7 and has ranged projectile weapons | `FloatingDemonProjectileFactory`, `FloatingDemonConfig`, `RangedAttackTask`, `PatrolTask` |
 
 # Enemy Disposal
