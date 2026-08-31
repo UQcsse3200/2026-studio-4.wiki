@@ -32,6 +32,7 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Game Screens](Game-Screens)
   * [Game Area](Game-Areas)
 * Room System
+  * [Enemy Manager Component](Enemy-Manager-Component)
   * [Room Entity](Room-Entity)
   * [Room Manager](Room-Manager)
   * [Entity Manager Component](Entity-Manager-Component)
