@@ -1,175 +1,187 @@
-# Item Drop, Pickup and Strength Charm — Sprint 1
+# Items, Inventory, Pickup and Strength Charm
+
+> **Verified against:** `origin/items` at `bdefa72` on 1 September 2026.
+>
+> This page distinguishes code that exists from functionality that is actually wired into the running game.
 
 ## Overview
 
-Team 5's Sprint 1 item work covers Strength Charm creation, world pickup, inventory transfer, the Strength effect, testing, documentation, and integration support.
+The Sprint 1 item system provides a Strength Charm world entity, collision-and-interaction pickup logic, Charm storage, a non-stacking Strength effect, and HUD feedback.
 
-The intended flow is:
+The component contracts and automated flow are implemented. The complete player-facing loop is **not yet reachable during normal gameplay** because the current `items` branch does not attach item-drop logic to production enemies or rooms, and keyboard input does not emit the required `interact` event.
 
-1. An enemy dies.
-2. The Room requests a Strength Charm at the enemy death position.
-3. `ItemFactory` returns a positioned item entity and the Room registers it.
-4. The player overlaps the item's `PhysicsLayer.ITEM` hitbox and triggers `interact`.
-5. `CharmPickupComponent` transfers the charm to `InventoryComponent` and removes the world entity.
-6. `CharmEffectComponent` increases Strength by 10 while a Strength Charm is owned.
-7. Removing the final Strength Charm restores the base Strength value.
+## Current state
 
-## Implemented Components
+| Area | Status in `items@bdefa72` | Evidence |
+|---|---|---|
+| Item data and type | Implemented | `Charm`, `ItemType.STRENGTH_CHARM` |
+| Factory-created world item | Implemented | `ItemFactory.createDrop(...)` returns a positioned, renderable, unregistered entity |
+| Item physics layer | Implemented | `PhysicsLayer.ITEM = 1 << 5`; weapon sensors remain on `1 << 4` |
+| Inventory storage | Implemented | `InventoryComponent` stores gold and a list of Charms |
+| Collision and interaction pickup | Implemented and tested | `CharmPickupComponent` tracks nearby ITEM-layer entities and picks up one on `interact` |
+| Strength Charm effect | Implemented and tested | First Strength Charm adds 10 Strength; duplicates do not stack; removing the last subtracts 10 |
+| HUD | Implemented and merged | `PlayerStatsDisplay` shows Health, Strength, and Strength Charm count; [PR #46](https://github.com/UQcsse3200/2026-studio-4/pull/46) |
+| Enemy-death drop component | Implemented and tested in isolation | `ItemDropOnDeathComponent` exists, but no production enemy or room attaches it |
+| Enemy/Room to world-drop integration | Not wired | `EnemyManagerComponent` does not request or register an item drop; [PR #58](https://github.com/UQcsse3200/2026-studio-4/pull/58) was closed without merge |
+| Player `interact` key binding | Not implemented | `KeyboardPlayerInputComponent` handles W/A/S/D, Space, J, and K only |
+| Pickup prompt | Not implemented | No prompt is displayed when a Charm is in range |
 
-### Item Factory
+## Intended runtime flow
 
-`ItemFactory.createDrop(ItemType, Vector2)` creates the requested item at a supplied world position. Sprint 1 currently supports `ItemType.STRENGTH_CHARM`. The returned entity contains:
+```mermaid
+flowchart LR
+    A[Enemy entityDied] -. not wired in production .-> B[Drop request]
+    B --> C[ItemFactory.createDrop]
+    C --> D[Room or owner registers item]
+    D --> E[ITEM-layer world entity]
+    E --> F[Player collisionStart]
+    F --> G[CharmPickupComponent tracks item]
+    H[Keyboard input] -. no interact binding yet .-> I[interact event]
+    I --> G
+    G --> J[InventoryComponent.addCharm]
+    J --> K[charmAdded event]
+    K --> L[CharmEffectComponent: Strength +10]
+    K --> M[PlayerStatsDisplay: count refresh]
+    L --> N[updateStrength event]
+    N --> M
+```
 
-- `ItemComponent`
-- `PhysicsComponent`
-- `HitboxComponent` configured for `PhysicsLayer.ITEM`
-- `TextureRenderComponent` using the Strength Charm world texture
+The solid path from a registered item through Inventory, effect application, and HUD updates is implemented. The two dotted entry points are the current scene-level gaps.
 
-The returned entity is positioned and renderable but remains unregistered. The requesting Room owns entity registration.
+## Component responsibilities
 
-### Player Integration
+| Class | Responsibility |
+|---|---|
+| `Charm` | Immutable Charm data containing its name |
+| `ItemType` | Enumerates factory-supported item types; currently only `STRENGTH_CHARM` |
+| `ItemComponent` | Associates a world entity with its `Charm` data |
+| `ItemFactory` | Builds independent, renderable Strength Charm entities at requested positions |
+| `ItemDropOnDeathComponent` | Listens to its owner's `entityDied`, creates one drop, and registers it immediately |
+| `CharmPickupComponent` | Tracks nearby ITEM-layer entities and transfers one Charm on `interact` |
+| `InventoryComponent` | Stores Charms and emits `charmAdded` / `charmRemoved` |
+| `CharmEffectComponent` | Applies and removes the non-stacking Strength bonus |
+| `CombatStatsComponent` | Stores Strength and emits `updateStrength` when it changes |
+| `PlayerStatsDisplay` | Displays Health, Strength, and Strength Charm count |
 
-The player currently contains:
+`PlayerFactory` currently attaches `InventoryComponent`, `CharmPickupComponent`, `CharmEffectComponent`, `CombatStatsComponent`, and `PlayerStatsDisplay` to the player.
 
-- `InventoryComponent`
-- `CharmPickupComponent`
-- `CharmEffectComponent`
-- `CombatStatsComponent`
-- `PlayerStatsDisplay`
+## Item Factory contract
 
-## Enemy/Room Integration Contract
-
-The current integration contract is:
+Use the parameterised factory method when a world position is known:
 
 ```java
 Entity item = ItemFactory.createDrop(ItemType.STRENGTH_CHARM, deathPosition);
 ServiceLocator.getEntityService().register(item);
 ```
 
-`createDrop()` requires an `ItemType` and a non-null `Vector2` position. It assigns the supplied position before returning the entity. The Enemy/Room side owns the death position and final entity registration.
+`createDrop(...)`:
 
-## Automated Testing
+- rejects a null `ItemType` or position;
+- creates a new, independent Charm and Entity on every call;
+- assigns the requested world position;
+- adds `TextureRenderComponent`, `PhysicsComponent`, ITEM-layer `HitboxComponent`, and `ItemComponent`;
+- returns the Entity **without registering it**.
 
-Environment:
+The caller owns registration and later lifecycle management. `createStrengthCharm()` is the lower-level helper and returns an unpositioned, unregistered entity.
 
-- JDK 21
-- Gradle 8.5
+## Pickup, Inventory and effect lifecycle
 
-Full verification:
+1. `CharmPickupComponent` records ITEM-layer entities during `collisionStart` and removes them during `collisionEnd`.
+2. Collision alone does not collect an item.
+3. When `interact` fires, the first tracked item is read through `ItemComponent`.
+4. Its Charm is added to `InventoryComponent`, and the world entity is disposed.
+5. `InventoryComponent` emits `charmAdded`.
+6. `CharmEffectComponent` adds 10 Strength when the first Strength Charm is added.
+7. `PlayerStatsDisplay` refreshes both the Strength value and Charm count through events.
+8. Removing Charms emits `charmRemoved`; the bonus remains while at least one Strength Charm is held and is removed with the last one.
 
-```bash
-./gradlew clean core:test spotlessCheck
-```
+### Event contract
 
-On Windows, use:
+| Event | Producer | Consumers |
+|---|---|---|
+| `entityDied` | `CombatStatsComponent` | `EnemyDeathComponent`; optionally `ItemDropOnDeathComponent` if attached |
+| `collisionStart` / `collisionEnd` | Physics contact handling | `CharmPickupComponent` |
+| `interact` | No keyboard producer in the current branch | `CharmPickupComponent` |
+| `charmAdded` | `InventoryComponent.addCharm` | `CharmEffectComponent`, `PlayerStatsDisplay` |
+| `charmRemoved` | Successful `InventoryComponent.removeCharm` | `CharmEffectComponent`, `PlayerStatsDisplay` |
+| `updateStrength` | `CombatStatsComponent.setStrength` | `PlayerStatsDisplay` |
 
-```powershell
-.\gradlew.bat clean core:test spotlessCheck
-```
+## Player values and HUD behaviour
 
-Item-specific verification:
-
-```bash
-./gradlew core:test \
-  --tests "com.csse3200.game.entities.factories.ItemFactoryTest" \
-  --tests "com.csse3200.game.items.ItemFlowIntegrationTest"
-```
-
-Verified behaviour:
-
-- Each drop request returns a Strength Charm.
-- Separate drop requests return independent entities.
-- Factory-created items contain the required item, physics, and ITEM-layer hitbox components.
-- Collision and interaction transfer the charm to the inventory.
-- A Strength Charm increases Strength by 10.
-- Removing the final Strength Charm restores the base Strength value.
-
-Result: the full core test suite, item-specific tests, and `spotlessCheck` passed on JDK 21.
-
-## Manual Testing
-
-The desktop game was launched with:
-
-```bash
-./gradlew desktop:run
-```
-
-Observed working:
-
-- Game and map load successfully.
-- Player and enemies render.
-- WASD movement works.
-- The HUD visibly displays Health, Strength, and Strength Charm count.
-
-## Current UI and Integration Status
-
-The automated contract passes and the minimum Sprint 1 stat UI has been implemented on `task/26-strength-charm-ui` for Player Team review.
-
-Current status:
-
-- `PlayerStatsDisplay` now shows Health, current Strength, and current Strength Charm count.
-- Strength updates through the existing `updateStrength` event.
-- Charm count updates through the existing `charmAdded` and `charmRemoved` events.
-- The UI change is additive and isolated to `PlayerStatsDisplay`.
-- The `PhysicsLayer.ITEM` / `PhysicsLayer.WEAPON` collision is resolved: weapon hitboxes retain bit 4 and `PhysicsLayer.ITEM` now uses bit 5.
-
-Remaining gaps:
-
-- No keyboard binding currently triggers the `interact` event used for pickup.
-- Enemy death → Room item spawning is not yet wired into the running scene.
-- No pickup prompt is currently displayed.
-- The final visible end-to-end demonstration still depends on a spawned charm and playable `interact` input.
-
-Visible UI evidence:
+The current production player configuration contains Health 100 and `baseAttack` 10. Strength is a separate field in `CombatStatsComponent` and is **not initialised from `baseAttack`**, so the normal initial HUD is:
 
 ```text
-Health: 50
+Health: 100
 Strength: 0
 Strength Charms: 0
 ```
 
-Expected after pickup once the remaining scene/input integration is complete:
+After one Strength Charm is added:
 
 ```text
-Health: 50
+Health: 100
 Strength: 10
 Strength Charms: 1
 ```
 
-## Cross-Team Dependencies
+The integration test deliberately starts from Strength 10, so that test verifies 10 → 20 → 10. This is a test setup, not the current production player's initial value.
 
-### Player Team
+## Testing
 
-- Confirm or add an input mapping that triggers `interact`.
-- Review the additive `PlayerStatsDisplay` change before it is merged into `items`.
+Run from the `source` directory with JDK 21:
 
-### Enemy/Room Team
+```bash
+./gradlew core:test \
+  --tests "com.csse3200.game.entities.factories.ItemFactoryTest" \
+  --tests "com.csse3200.game.components.items.ItemComponentTest" \
+  --tests "com.csse3200.game.components.items.CharmPickupComponentTest" \
+  --tests "com.csse3200.game.components.items.ItemDropOnDeathComponentTest" \
+  --tests "com.csse3200.game.components.player.InventoryComponentTest" \
+  --tests "com.csse3200.game.components.player.CharmEffectComponentTest" \
+  --tests "com.csse3200.game.items.ItemFlowIntegrationTest" \
+  --tests "com.csse3200.game.physics.PhysicsLayerTest"
+```
 
-- Trigger `ItemFactory.createDrop(ItemType.STRENGTH_CHARM, deathPosition)` after enemy death.
-- Register the returned entity.
+These focused tests passed against the verified commit on 1 September 2026. They cover:
 
-## Evidence and Related Work
+- independent, positioned and renderable Factory output;
+- invalid request rejection and component/layer contracts;
+- ITEM-layer collision filtering and interaction-gated pickup;
+- Inventory add, lookup, count and removal;
+- non-stacking Strength application and restoration;
+- isolated death-event drop creation and duplicate-event protection;
+- the Factory → pickup → Inventory → Strength → removal integration path.
 
-- Issue #15 — Item Factory
-- Issue #24 — Item Pickup
-- Issue #26 — Testing, Documentation and Integration Support
-- Commit `5096605` — Item Factory integration
-- Commit `8366f7c` — Pickup-ready Factory entity, integration tests, and documentation
-- Commit `e8458ba` — Parameterised `createDrop(ItemType, Vector2)` API
-- Commit `e8e928e` — Strength Charm world texture loading
-- Commit `3d97afc` — Renderable Factory drops and ITEM/WEAPON layer resolution
-- Commit `4037bc5` — Strength and Strength Charm count HUD (task branch, pending review)
+Automated tests trigger `interact` directly. They do not prove that a player can perform the complete flow with normal keyboard input in the running game.
 
-## Change History
+## Known limitations and next integration steps
 
-### Sprint 1
+1. Sync the physics-safe deferred entity creation/disposal work from [PR #56](https://github.com/UQcsse3200/2026-studio-4/pull/56) into `items`. PR #56 is merged to `main`, but it is not present in `items@bdefa72`.
+2. Implement room-owned, deferred enemy-drop creation. [PR #58](https://github.com/UQcsse3200/2026-studio-4/pull/58) proposed this design but was closed without merge.
+3. Add an agreed player input binding that emits `interact`.
+4. Add a visible pickup prompt while a valid item is in range.
+5. Run and record a fresh manual end-to-end check: kill enemy → spawn Charm → approach → prompt → interact → count 1 → Strength +10 → remove last Charm → restore Strength.
+6. Decide whether production Strength should intentionally start at 0 or be initialised/configured independently.
 
-- Added deterministic Strength Charm drop creation.
-- Added physics and ITEM-layer collision components to Factory drops.
-- Added Factory component-contract tests.
-- Added pickup, inventory, Strength buff, removal, and restoration integration testing.
-- Parameterised item creation by item type and world position.
-- Added the Strength Charm world texture and renderable Factory output.
-- Resolved the ITEM/WEAPON physics-layer conflict by moving ITEM to bit 5.
-- Added visible Strength and Strength Charm count lines to the existing player HUD.
-- Verified the running desktop game and documented the remaining cross-team integration gaps.
+Do not attach the current `ItemDropOnDeathComponent` blindly to collision-driven enemy death. It creates and registers a physics-backed Entity directly inside its event callback; the Box2D world-lock problem documented in [issue #54](https://github.com/UQcsse3200/2026-studio-4/issues/54) is why the proposed Room integration deferred creation until a later update.
+
+## Related work
+
+- [Issue #15](https://github.com/UQcsse3200/2026-studio-4/issues/15) — Item/Charm Factory and drop logic: open
+- [Issue #24](https://github.com/UQcsse3200/2026-studio-4/issues/24) — Item pickup: open, although its core pickup PR was merged
+- [Issue #26](https://github.com/UQcsse3200/2026-studio-4/issues/26) — Testing, documentation and integration support: open
+- [PR #38](https://github.com/UQcsse3200/2026-studio-4/pull/38) — core Charm pickup flow: merged into `items`
+- [PR #46](https://github.com/UQcsse3200/2026-studio-4/pull/46) — Strength and Charm-count HUD: merged into `items` as `bdefa72`
+- [PR #56](https://github.com/UQcsse3200/2026-studio-4/pull/56) — physics-safe entity creation/disposal: merged into `main`, not yet in this `items` snapshot
+- [PR #58](https://github.com/UQcsse3200/2026-studio-4/pull/58) — room-owned Strength Charm drop integration: closed without merge
+
+## Sprint 1 change history
+
+- Added deterministic Strength Charm creation and world rendering.
+- Added ITEM-layer physics using bit 5, distinct from WEAPON on bit 4.
+- Added collision tracking and interaction-gated pickup.
+- Added Inventory storage and Charm add/remove events.
+- Added a non-stacking +10 Strength effect with final-removal restoration.
+- Added Health, Strength, and Strength Charm count to the HUD.
+- Added unit and integration coverage for the component contracts and automated item flow.
+- Documented the remaining scene, input, prompt, physics-safety, and manual-verification gaps.

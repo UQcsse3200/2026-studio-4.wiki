@@ -17,6 +17,12 @@
 </details>
 
 <details>
+  <summary>Items and Inventory</summary>
+
+  * [Items, Inventory, Pickup and Strength Charm](Item-Drop,-Pickup-and-Strength-Charm-—-Sprint-1)
+</details>
+
+<details>
   <summary>Enemies</summary>
 
   * [Enemies](Enemies)
