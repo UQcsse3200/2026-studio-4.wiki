@@ -15,6 +15,8 @@
   * [PlayerActions](Player-Actions)
   * [PlayerCamera](Player-Camera)
   * [PlayerAnimationController](Player-Animation-Controller)
+  * [PlayerStatsDisplay](Player-Stats-Display]
+
 </details>
 
 <details>
