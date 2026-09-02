@@ -14,7 +14,8 @@ To add item drops, this could be done in `EnemyDeathComponent` which can trigger
 # How to Test
 Have debug mode on, walk through the game being attacked by the enemies and kill the enemies. Enemies should deal attacks and be able to be killed.
 
-Current Status and Remaining Work
+
+# Current Status
 Implemented
 Bomb Enemy, Chase Enemy, and Floating Demon creation through NPCFactory.
 Room-configured enemy spawning and tracking through EnemyManagerComponent.
@@ -41,4 +42,4 @@ FloatingDemonProjectileFactoryTest
 CollisionSpawnTest
 CollisionDisposalTest
 
-A regression test in SplitComponentTest confirms that Chase Enemy children do not receive another SplitComponent, preventing recursive enemy spawning.
+A regression test in SplitComponentTest confirms that Chase Enemy children do not receive another SplitComponent, preventing recursive enemy spawning.> 
