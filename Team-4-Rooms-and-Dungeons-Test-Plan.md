@@ -2,16 +2,7 @@
 
 ## Overview
 
-This test plan covers the Team 4 branches:
-
-- `team4/camera`
-- `team4/refactor-game-area`
-- `team4/boundaries-and-obstacles`
-- `team4/textures`
-- `team4/fix-obstacle-naming`
-- `team4/declarative-dungeon`
-
-Testing is divided into automated unit tests and manual gameplay tests.
+This test plan covers the Team 4 branches. Testing is divided into automated unit tests and manual gameplay tests.
 
 ## Test Environment
 
