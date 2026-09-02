@@ -25,7 +25,7 @@ Have debug mode on, walk through the game being attacked by the enemies and kill
 * Only the original Chase Enemy receives a SplitComponent; its children cannot split recursively.
 * Floating Demon triangle patrol, ranged attacks, projectile movement, and projectile damage.
 
-1. Automated Verification
+2. Automated Verification
 
 The enemy implementation is covered by unit and integration tests, including:
 * EnemyDeathComponentTest
