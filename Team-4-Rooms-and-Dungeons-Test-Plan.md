@@ -152,3 +152,7 @@ The existing `shouldDrawTexture` test also confirms that normal full textures co
 - The obstacle-renaming cleanup has no dedicated unit test because it only changes internal naming and removes unused asset loading.
 - Chase-enemy children can currently split again, and lethal hits can trigger splitting. This requires an additional regression test and fix.
 - No tests were written for item drop behaviour, but this was tested manually.
+
+
+# AI declaration
+This page was generated with LLM assistance (5.6 Sol High). It was asked to summarize the testing efforts on all the branches pushed. Content genreated was reviewed by the team.
