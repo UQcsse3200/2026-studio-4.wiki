@@ -23,6 +23,7 @@ To make a new enemy type available in rooms, define its configuration and add th
 
 From the source directory, run the complete test suite:
 ./gradlew test
+
 The enemy-specific unit and integration tests are listed in the Automated Verification section below.
 
 **2. Manual Verification**
