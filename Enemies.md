@@ -11,8 +11,12 @@ All enemy types use `EnemyDeathComponent(true)` to handle their death animations
 When `CombatStatsComponent` changes an enemy's health from above zero to zero, it triggers the `entityDied` event. `EnemyDeathComponent` listens for this event and triggers `dieAnimation`. The animation is then handled by either `EnemyAnimationController` or `FloatingDemonAnimationController`. Once the death animation finishes, the controller calls `ServiceLocator.getEntityService().scheduleDisposal(entity)` to safely remove the enemy.
 
 
-# Extending Enemy
-To add item drops, this could be done in `EnemyDeathComponent` which can trigger an event `entity.getEvents().addListener("itemSpawn")` where the item spawner can listen.
+# Extending Enemies
+
+New ground-based enemy types can be created by reusing `NPCFactory.createBaseNPC()`, which provides the common physics, movement, collision, hitbox, and death-handling components. A dedicated factory method can then add the new enemy's combat statistics, AI tasks, animations, and specialised behaviour components.
+
+To make a new enemy type available in rooms, define its configuration and add the corresponding creation logic to `EnemySpawnConfig` and `EnemyManagerComponent`. Existing events such as `entityDied`, `hitReaction`, and `spawnChildren` allow enemy components and the room system to communicate without tightly coupling their implementations.
+
 
 # How to Test
 Have debug mode on, walk through the game being attacked by the enemies and kill the enemies. Enemies should deal attacks and be able to be killed.
