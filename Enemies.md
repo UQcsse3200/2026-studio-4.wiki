@@ -7,6 +7,7 @@
 | Floating Demon | <img width="111" height="172" alt="Floating Demon" src="https://github.com/user-attachments/assets/a96c9144-8ca6-4d26-a5f7-d86eaa335246" /> | 7 per projectile | Patrols along a triangular route and fires three ranged projectiles in a spread pattern. | 77 | `FloatingDemonProjectileFactory`, `FloatingDemonConfig`, `RangedAttackTask`, `PatrolTask`, `NPCFactory` |
 # Enemy Disposal
 All enemy types use `EnemyDeathComponent(true)` to handle their death animations and disposal. Bomb and Chase Enemies receive this component through `NPCFactory.createBaseNPC()`, while the Floating Demon receives it directly during creation. The `true` argument indicates that the enemy has a death animation.
+
 When `CombatStatsComponent` changes an enemy's health from above zero to zero, it triggers the `entityDied` event. `EnemyDeathComponent` listens for this event and triggers `dieAnimation`. The animation is then handled by either `EnemyAnimationController` or `FloatingDemonAnimationController`. Once the death animation finishes, the controller calls `ServiceLocator.getEntityService().scheduleDisposal(entity)` to safely remove the enemy.
 
 
