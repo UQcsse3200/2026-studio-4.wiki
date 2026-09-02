@@ -27,6 +27,12 @@ Manual Testing:
 1. Start the game with the player at full health: confirm the health bar and "Health: X / Y" label both display correctly on load.
 <img width="377" height="278" alt="image" src="https://github.com/user-attachments/assets/ca5d6c95-4151-4700-ae03-3e43c197f15e" />
 
-2. When enemy attack or damage the player: confirm the health bar animates down smoothly and the label updates.
+2. When enemy attack or damage the player: confirm the health bar animates down smoothly and the label updates. 
+<img width="378" height="251" alt="image" src="https://github.com/user-attachments/assets/82c20352-c079-44b3-a69e-314a825dbc08" />
+
 3. When player pick up a strength charm on enemy death, 'E' key press confirms "Strength Charms: N" increments and "Strength: S" increments (starts at 10 when initially loaded.
+<img width="216" height="158" alt="image" src="https://github.com/user-attachments/assets/2b13dac1-06d4-43d3-b6b3-6a81971514b9" />
+<img width="279" height="190" alt="image" src="https://github.com/user-attachments/assets/92d3584c-4614-4a40-aa92-8af78c1729de" />
+<img width="277" height="219" alt="image" src="https://github.com/user-attachments/assets/e38d7ab2-9d80-40c6-b6e0-b84e23256e7c" />
+
 4. Change base attack, movement speed, and attack speed using player.json for now, confirm each corresponding label updates independently without affecting the others.
