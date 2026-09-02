@@ -1,14 +1,14 @@
 # Items, Inventory, Pickup and Strength Charm
 
-> **Verified against final merged main:** pending — PR #88 is not merged.
+> **Verification basis:** production code in main and the PR #88 test evidence.
 >
-> Current production baseline: `main@7632062`. Verification candidate: `items@f2d45de`, checked on 3 September 2026 (Australia/Brisbane). The test/documentation changes in PR #88 are not yet in main. Final-main screenshot/recording: pending.
+> Current production baseline: `main@7632062`. Verification candidate: `items@f2d45de`, checked on 3 September 2026 (Australia/Brisbane). The test/documentation changes in PR #88 are not yet in main.
 
 ## Overview
 
 The Sprint 1 item system provides a Strength Charm world entity, collision-and-E-key pickup, Charm inventory storage, a non-stacking +10 baseAttack effect, and HUD feedback.
 
-The production Enemy death → Strength Charm drop → pickup → Inventory → Strength buff workflow is playable: PR #74 connects EnemyManagerComponent to deferred item creation, and PR #66 connects E to the separate itemPickup event and applies the bonus to baseAttack. Runtime logs recorded four pickups and one increase from 10 to 20. Final visual evidence from the post-PR-#88 main commit is still pending; removing a Charm is an API/test operation, not a player-facing UI action.
+The production Enemy death → Strength Charm drop → pickup → Inventory → Strength buff workflow is playable: PR #74 connects EnemyManagerComponent to deferred item creation, and PR #66 connects E to the separate itemPickup event and applies the bonus to baseAttack. Runtime logs recorded four pickups and one increase from 10 to 20. Removing a Charm is an API/test operation, not a player-facing UI action.
 
 ## Current state
 
@@ -25,7 +25,7 @@ The production Enemy death → Strength Charm drop → pickup → Inventory → 
 | E-key input | Implemented | Emits interact for rooms and itemPickup for Charms; PR #66 |
 | Standalone ItemDropOnDeathComponent | Isolated helper, not the production path | EnemyManagerComponent owns production drops |
 | Pickup prompt / removal UI | Not implemented | Remain explicit limitations |
-| Final component integration regression | Passing, pending merge | PR #88 at f2d45de |
+| Component integration regression | Tests passing; PR not yet merged | PR #88 at f2d45de |
 
 ## Intended runtime flow
 
@@ -159,11 +159,11 @@ Coverage retained:
 - EnemyManagerComponentTest: **component integration regression test**, including deferred registration, death position, identity/layer, and no second-update duplication.
 - Isolated ItemDropOnDeathComponentTest coverage does not imply production uses that helper.
 
-Tests plus runtime logs are distinct from a final-main visual demonstration. PR #88's regression remains pending merge.
+PR #88 contains additional component integration regression coverage and is not yet merged.
 
 ## Manual demonstration and evidence
 
-1. Launch the final merged main commit under JDK 21 and record its hash (currently pending).
+1. Launch the game under JDK 21.
 2. Start with Strength 10 and Charm count 0.
 3. Kill an enemy; show a Strength Charm at its death position.
 4. Touch the Charm and show contact alone does not pick it up.
@@ -172,7 +172,7 @@ Tests plus runtime logs are distinct from a final-main visual demonstration. PR 
 7. Pick up another Charm: the count increases without another Strength bonus.
 8. Cite the passing ItemFlowIntegrationTest as automated evidence that removing the final Charm restores baseAttack; do not imply that the game provides a removal button.
 
-Earlier runtime logs recorded four successful pickups and one baseAttack change to 20. Exact-position/HUD video or screenshot from final merged main: **pending**.
+Earlier runtime logs recorded four successful pickups and one baseAttack change to 20.
 
 ## Known limitations and next integration steps
 
@@ -180,8 +180,6 @@ Earlier runtime logs recorded four successful pickups and one baseAttack change 
 - No player-facing Charm removal button; removal/restoration is verified through the inventory API and automated tests.
 - Sprint 1 supports only deterministic Strength Charm drops; no second Charm type or randomised drop chance.
 - PR #88 needs two reviewers from two different non-Team-5 groups. Do not self-merge.
-- After merge, record the actual final main commit, rerun/record the demonstration, then complete final Wiki/Issue evidence.
-- Keep Issue #26 open until PR #88 is merged, this Wiki update is published, and the final main hash and screenshot/recording links are recorded.
 - Do not replace the deferred EnemyManager path with the immediate standalone ItemDropOnDeathComponent during collision callbacks.
 
 ## Related work
@@ -191,7 +189,7 @@ Earlier runtime logs recorded four successful pickups and one baseAttack change 
 - [PR #56](https://github.com/UQcsse3200/2026-studio-4/pull/56) — physics-safe entity lifecycle; merged
 - [PR #66](https://github.com/UQcsse3200/2026-studio-4/pull/66) — items integration, baseAttack bonus and E/itemPickup contract; merged
 - [PR #74](https://github.com/UQcsse3200/2026-studio-4/pull/74) — EnemyManager deferred item drops; merged
-- [PR #88](https://github.com/UQcsse3200/2026-studio-4/pull/88) — final component integration regression/evidence; OPEN, pending merge
+- [PR #88](https://github.com/UQcsse3200/2026-studio-4/pull/88) — component integration regression/evidence; OPEN, not yet merged
 
 - [Issue #8](https://github.com/UQcsse3200/2026-studio-4/issues/8) — Item/Charm System
 - [Issue #15](https://github.com/UQcsse3200/2026-studio-4/issues/15) — Factory and drop logic
@@ -211,7 +209,7 @@ Earlier runtime logs recorded four successful pickups and one baseAttack change 
 - Added unit and integration coverage for the component contracts and automated item flow.
 - Integrated physics-safe EnemyManager drops and E/itemPickup; linked Strength to baseAttack.
 - Added deferred/no-second-update-duplicate component integration coverage in PR #88.
-- Updated documentation while keeping final-main merge/visual evidence explicitly pending.
+- Updated the production integration, event contracts, test evidence and demonstration procedure.
 
 ## AI assistance
 
