@@ -1,0 +1,3 @@
+First see: [Entity Manager Component](https://github.com/UQcsse3200/2026-studio-4/wiki/Entity-Manager-Component) and [Components](https://github.com/UQcsse3200/2026-studio-4/wiki/Components)
+
+The `Obstacle Component` class is responsible for the creation of all obstacles in the current room. Once called, it loops through the given obstacle list and creates, renders, and loads all obstacles onto the main game screen.
