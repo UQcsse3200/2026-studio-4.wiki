@@ -23,20 +23,19 @@ To make a new enemy type available in rooms, define its configuration and add th
 
 From the source directory, run the complete test suite:
 ./gradlew test
-
 The enemy-specific unit and integration tests are listed in the Automated Verification section below.
 
 **2. Manual Verification**
 
 Launch the game and enter rooms containing the configured enemy types. Verify the following behaviours:
 
-The Bomb Enemy wanders, chases the player, deals contact damage, and removes itself after colliding with the player.
-The Chase Enemy follows the player and performs its telegraphed lunge attack.
-On its first hit reaction, the original Chase Enemy is replaced by exactly two weaker children.
-The split children do not split again when attacked.
-The Floating Demon follows its triangular patrol route and fires three projectiles in a spread pattern.
-Enemies play their death animations and are removed after their health reaches zero.
-The room is only cleared after all tracked enemies, including Chase Enemy children, have been defeated.
+* The Bomb Enemy wanders, chases the player, deals contact damage, and removes itself after colliding with the player.
+* The Chase Enemy follows the player and performs its telegraphed lunge attack.
+* On its first hit reaction, the original Chase Enemy is replaced by exactly two weaker children.
+* The split children do not split again when attacked.
+* The Floating Demon follows its triangular patrol route and fires three projectiles in a spread pattern.
+* Enemies play their death animations and are removed after their health reaches zero.
+* The room is only cleared after all tracked enemies, including Chase Enemy children, have been defeated.
 
 
 # Current Status
