@@ -18,7 +18,7 @@ The terminal uses the Command Pattern to action entered commands.
 
 The terminal can be toggled in and out of view using the `F1` key.
 
-Commands can be triggered by typing into the terminal and pressing `enter`. When the name of the command followed by valid arguments is entered, the command is actioned. As an example, the "debug" command accepts the arguments "on" and "off". So `debug on` or `debug off` would be valid commands.
+Commands can be triggered by typing into the terminal and pressing `enter`. When the name of the command followed by valid arguments is entered, the command is actioned. As an example, the "debug" command accepts the arguments "on" and "off". So `debug on` or `debug off` would be valid commands.The "weapon" command lets you switch the player's equipped weapon for testing. It accepts "knife", "sword", or "bow" as arguments. So `weapon knife`, `weapon sword`, or `weapon bow` would be valid commands (see the [Weapons](./Weapons) page for weapon-specific testing steps).
 
 Commands must be added to the commands map in `Terminal.java` using `addCommand()`. They are composed of a name and an instance of the `Command` interface.  The following is an example for adding the debug command: 
 ``` Java
