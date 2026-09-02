@@ -4,5 +4,20 @@ The `RoomManager` class is the main entry point to rooms and acts as a director 
 # Room Entities
 A major code design decision was to convert the [GameArea](Game-Area) to the ecs [entities](entities). The rationale behind this is that in our game we wish to have a series of levels (a room) the player must clear, hence we need a way to quickly make different room variants.
 
-# Usage
-The `RoomManager` 
+## Room Factory
+`RoomFactory` is a static class used to create room entities.
+
+### Usage
+Room factory provides a static function for creating a room entity with components to provide basic functionality.
+```
+createRoom(RoomConfig room, CameraComponent camera, boolean cleared)
+```
+The `RoomConfig` params provides instructions for what a room has and allows the following to be declared. See [RoomConfig](RoomConfig) for usage details.
+- map size
+- player spawn point
+- enemy spawn points
+- exits
+
+Note: room components does not directly depend on `RoomConfig` class. `createRoom` extracts the required values from `RoomConfig` for the components which lets us maintain encapsulation.
+
+If a room is created with `cleared == true` then enemies will not be spawned.
