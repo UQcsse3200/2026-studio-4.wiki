@@ -14,5 +14,31 @@ To add item drops, this could be done in `EnemyDeathComponent` which can trigger
 # How to Test
 Have debug mode on, walk through the game being attacked by the enemies and kill the enemies. Enemies should deal attacks and be able to be killed.
 
-# TO DO
-Update: split-and-spawn logic is implemented and unit tested (SpiltComponentTest, LungeAttackTaskTest — both passing). Still outstanding: connecting this to the Room system (Chase Enemy doesn't currently spawn in the new Test Room), and full in-game verification once player weapons are reachable from wherever Chase Enemy spawns. Enemy death still needs to be tested with weapons, to know that all enemies can die.
+Current Status and Remaining Work
+Implemented
+Bomb Enemy, Chase Enemy, and Floating Demon creation through NPCFactory.
+Room-configured enemy spawning and tracking through EnemyManagerComponent.
+Enemy health, hit reactions, death events, death animations, and deferred disposal.
+Chase Enemy lunge behaviour and split-on-hit behaviour.
+Split children are registered and tracked by the room.
+Only the original Chase Enemy receives a SplitComponent; its children cannot split recursively.
+Floating Demon triangle patrol, ranged attacks, projectile movement, and projectile damage.
+Automated Verification
+
+The enemy implementation is covered by unit and integration tests, including:
+
+EnemyDeathComponentTest
+EnemyAnimationDisposalTest
+EnemyManagerComponentTest
+SplitComponentTest
+LungeAttackTaskTest
+PatrolTaskTest
+RangedAttackTaskTest
+BombEnemyTest
+ChaseEnemyTest
+FloatingDemonTest
+FloatingDemonProjectileFactoryTest
+CollisionSpawnTest
+CollisionDisposalTest
+
+A regression test in SplitComponentTest confirms that Chase Enemy children do not receive another SplitComponent, preventing recursive enemy spawning.
