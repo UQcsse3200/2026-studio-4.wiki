@@ -69,4 +69,4 @@ The enemy implementation is covered by unit and integration tests, including:
 * A regression test in SplitComponentTest confirms that Chase Enemy children do not receive another SplitComponent, preventing recursive enemy spawning.
 
 # References
-The floating demon sprites were taken from a free online source [here](https://locotegames.itch.io/free-floating-demon-animation-pixel-art)
+The floating demon sprites were taken from a free online source [here](https://locotegames.itch.io/free-floating-demon-animation-pixel-art) and the other sprites were made by our team members
