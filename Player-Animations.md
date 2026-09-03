@@ -1,79 +1,107 @@
 # Player Animations
 
+> **Author: [@YCQinBob](https://github.com/YCQinBob) (Bob)**  
+> Task **#86**. Do not replace this page wholesale; file an issue for corrections.
+
+| | |
+| --- | --- |
+| Author | [@YCQinBob](https://github.com/YCQinBob) |
+| Feature | [Core Player Actions (#5)](https://github.com/UQcsse3200/2026-studio-4/issues/5) |
+| Tasks | [#84](https://github.com/UQcsse3200/2026-studio-4/issues/84) idle/walk · [#85](https://github.com/UQcsse3200/2026-studio-4/issues/85) melee clips · [#86](https://github.com/UQcsse3200/2026-studio-4/issues/86) this wiki · [#87](https://github.com/UQcsse3200/2026-studio-4/issues/87) JUnit |
+| Branch | `core-player-features` |
+| Repo draft | `source/docs/player-animations.md` |
+
+Wiki location: **Features → Player → [[PlayerAnimations]]** (same list as `PlayerActions` / `PlayerCamera`). Do **not** put this under Game Engine.
+
 ## Scope
 
-This page describes how the player shows idle, walk, and melee attack clips on
-`core-player-features`.
+How the player sprite plays **idle, walk, and melee slash** clips.
 
-The player sprite is a four-direction character. Movement already exists through
-`PlayerActions`. This work plays the matching atlas animations so the sprite
-faces the same way the player moves and swings.
+Movement, dash, and `weaponAttack` already exist in `PlayerActions` (#5). This work only **plays atlas clips** so facing matches walk and swing.
 
-Intended flow:
+**Not this page:** hitboxes, sword damage, Charm pickup, inventory, stats HUD, the engine Animations tutorial.
 
-1. The game loads `images/idle_down.atlas` (texture `idle_down.png`, page size 768×1280).
-2. `PlayerFactory` registers looping `idle_*` / `walk_*` clips and one-shot `attack_*` clips.
-3. The player starts in `idle_down`.
-4. WASD movement makes `PlayerActions` emit `walkDown` / `walkLeft` / `walkRight` / `walkUp`.
-5. Releasing movement emits `idle*` for the last walk direction.
-6. Pressing J emits `attack`, then `weaponAttack` with the last facing vector (default down).
-7. `PlayerAnimationController` plays `attack_*` once, ignores idle/walk until the clip ends,
-   then returns to the last idle or walk animation.
+## Intended flow
 
-Diagonal facing matches walk: vertical wins over horizontal.
+1. Load `images/idle_down.atlas` (`idle_down.png`, page **768×1280**).
+2. `PlayerFactory` registers looping `idle_*` / `walk_*` and one-shot `attack_*`.
+3. Spawn in `idle_down`.
+4. WASD → `walkDown` / `walkLeft` / `walkRight` / `walkUp`.
+5. Release → `idle*` for the **last walk direction**.
+6. **J** → `attack`, then `weaponAttack` with last facing (default down).
+7. `PlayerAnimationController` plays `attack_*` once, ignores idle/walk until the clip ends, then restores the last locomotion clip.
+
+Diagonal facing: **vertical wins** (same as walk).
 
 ## Controls
 
-| Input | Event | Animation |
-| --- | --- | --- |
-| W / A / S / D | `walk` then `walkUp` / `walkLeft` / `walkDown` / `walkRight` | `walk_*` (loop) |
-| Release WASD | `walkStop` then `idle*` | `idle_*` (loop) |
-| J | `attack` → `weaponAttack` | `attack_*` (play once) |
-| Space | `dash` | no dedicated clip yet (still idle/walk) |
-| K | `specialAttack` | sound only; no clip yet |
+After **Start**, click the game window. Use an **English** layout. Do not focus the F1 terminal.
 
-Click the game window after **Start**, and use an English keyboard layout so WASD/J reach the game.
+| Input | Events | Animation |
+| --- | --- | --- |
+| W / A / S / D | `walk` then `walkUp` / `walkLeft` / `walkDown` / `walkRight` | loop `walk_*` |
+| Release WASD | `walkStop` then `idle*` | loop last-facing `idle_*` |
+| J | `attack` → `weaponAttack` + `Vector2` | one-shot `attack_*`, then idle/walk |
+| Space | `dash` | movement only; **no dash clip** |
+| K | `specialAttack` | sound only; **no clip**; does **not** fire `weaponAttack` |
+
+Desktop default is the keyboard factory. Arrows / touch-down attack are `TouchPlayerInputComponent`.
+
+## Clip map
+
+Events are camelCase; atlas names are snake_case.
+
+| Event | Atlas clip |
+| --- | --- |
+| `idleDown` `idleLeft` `idleRight` `idleUp` | `idle_down` `idle_left` `idle_right` `idle_up` |
+| `walkDown` `walkLeft` `walkRight` `walkUp` | `walk_down` `walk_left` `walk_right` `walk_up` |
+| `weaponAttack` + facing | `attack_down` `attack_left` `attack_right` `attack_up` |
+
+**Attack facing** (`animateAttack`: `y` first, then `x`):
+
+| Vector | Clip |
+| --- | --- |
+| `y < 0` | `attack_down` |
+| `y > 0` | `attack_up` |
+| `y == 0` and `x < 0` | `attack_left` |
+| `y == 0` and `x > 0` | `attack_right` |
+| `(0, 0)` | `attack_down` |
+
+Example: down-right walk → `walk_down`; J → `attack_down`.
+
+## Timing (`PlayerFactory`)
+
+| Clips | Frame time | Mode |
+| --- | --- | --- |
+| `idle_*` `walk_*` | 0.1s | `LOOP` |
+| `attack_*` | 0.06s | `NORMAL` (8 frames ≈ 0.48s; sword cooldown 0.5s) |
+
+A second J while attacking is ignored. All names must be `addAnimation`’d before `startAnimation("idle_down")`.
 
 ## Component contract
 
-`PlayerAnimationController` listens on the player entity. It does not spawn hitboxes.
+`PlayerAnimationController` listens on the player only. It does **not** spawn hitboxes.
 
-- Locomotion events: `idleDown`, `idleLeft`, `idleRight`, `idleUp`, `walkDown`, `walkLeft`, `walkRight`, `walkUp`.
-- Attack: `weaponAttack` with a `Vector2` facing (same event the sword uses).
-- While `attacking` is true, idle/walk events only store the next locomotion name; they do not call `startAnimation`.
-- When `AnimationRenderComponent.isFinished()` is true, locomotion resumes.
+- While `attacking`, idle/walk only **store** the next clip name.
+- When `AnimationRenderComponent.isFinished()`, locomotion resumes.
+- Does **not** listen to `dash` or `specialAttack`.
 
-`PlayerFactory` must `addAnimation` for every atlas name before `startAnimation("idle_down")`.
+See (do not overwrite): [PlayerActions](PlayerActions) · [PlayerAnimationController](PlayerAnimationController) · [Animations](Animations)
 
-Attack clips use `PlayMode.NORMAL` at 0.06s per frame (8 frames ≈ 0.48s), close to the sword cooldown of 0.5s.
+## Code
 
+| | File |
+| --- | --- |
+| Controller | [`PlayerAnimationController.java`](https://github.com/UQcsse3200/2026-studio-4/blob/core-player-features/source/core/src/main/com/csse3200/game/components/player/PlayerAnimationController.java) |
+| Registration | [`PlayerFactory.java`](https://github.com/UQcsse3200/2026-studio-4/blob/core-player-features/source/core/src/main/com/csse3200/game/entities/factories/PlayerFactory.java) |
+| Events (existing; tests added) | `PlayerActions.java` |
+| Atlas | `source/core/assets/images/idle_down.atlas`, `idle_down.png` |
+
+Tests for **this** work (not inventory/Charm): `PlayerAnimationControllerTest`, `PlayerActionsTest`, extra WASD/J/K/Space on `KeyboardPlayerInputComponentTest` (**E was already on the branch**), `TouchPlayerInputComponentTest`.
 
 ## Automated verification
-From the `source` directory with JDK 21:
+
+Run from `source` with JDK **21**:
 
 ```bash
-./gradlew :core:test --tests com.csse3200.game.components.player.*
-```
-
-- `PlayerAnimationControllerTest`: four-way idle, walk, and attack; diagonal facing (down and up); no locomotion during attack; restore idle/walk when the attack finishes.
-- `PlayerActionsTest`: walk/idle events; default attack down; attack uses last walk facing; special attack does not fire `weaponAttack`; dash is 5× walk speed; a second dash and `walkStop` are ignored while dashing.
-- `KeyboardPlayerInputComponentTest`: WASD (including A/S and W+D), J attack, K special attack, Space dash, E interact + itemPickup.
-- `TouchPlayerInputComponentTest`: arrow-key walk/stop and touch-down attack.
-
-## Manual check
-
-1. Run `./gradlew desktop:run` from `source`.
-2. Click **Start**, then click the game window.
-3. Walk with WASD; confirm the walk clip matches the direction.
-4. Stop; confirm idle matches the last walk direction.
-5. Press J in each facing; confirm a one-shot slash, then idle or walk resumes.
-6. Walk down-right; confirm down walk (vertical wins). Attack on that facing should be `attack_down`.
-
-## Out of scope
-
-- Special attack (K) animation
-- Dash animation
-- Player hurt / death clips
-- Changing sword damage or hitbox timing (weapons team)
-
-(Author - @YCQinBob)
+./gradlew :core:test --tests com.csse3200.game.components.player.PlayerAnimationControllerTest --tests com.csse3200.game.components.player.PlayerActionsTest --tests com.csse3200.game.components.player.KeyboardPlayerInputComponentTest --tests com.csse3200.game.components.player.TouchPlayerInputComponentTest
