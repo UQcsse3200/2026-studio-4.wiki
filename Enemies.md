@@ -2,9 +2,9 @@
 
 | Enemy Name | Default Sprite | Attack Damage | Attack Style | Health | Main Classes Used |
 |---|---|---|---|---|---|
-| Bomb Enemy | <img width="111" height="130" alt="Bomb Enemy" src="https://github.com/user-attachments/assets/68318cd8-2ae9-4543-81c0-7d5b46806614" /> | 11 | Roams around the room and chases the player when nearby. It deals contact damage on collision and destroys itself after hitting the player. | 10 | `ExplodeComponent`, `TouchAttackComponent`, `BombEnemyConfig`, `NPCFactory`, `WanderTask`, `ChaseTask` |
-| Chase Enemy | <img width="77" height="72" alt="Chase Enemy" src="https://github.com/user-attachments/assets/e97c7870-12c3-4d20-8500-b70b15c1248b" /> | 6 on original, 3 on split child | Rapidly chases the player and performs a telegraphed lunge attack with a cooldown. On its first hit reaction, the original enemy is replaced by two weaker children. Split children cannot split recursively. | 10 on original, 5 on split child | `SplitComponent`, `LungeAttackTask`, `TouchAttackComponent`, `ChaseEnemyConfig`, `NPCFactory`, `WanderTask`, `ChaseTask` |
-| Floating Demon | <img width="111" height="172" alt="Floating Demon" src="https://github.com/user-attachments/assets/a96c9144-8ca6-4d26-a5f7-d86eaa335246" /> | 7 per projectile | Patrols along a triangular route and fires three ranged projectiles in a spread pattern. | 77 | `FloatingDemonProjectileFactory`, `FloatingDemonConfig`, `RangedAttackTask`, `PatrolTask`, `NPCFactory` |
+| Bomb Enemy | <img width="111" height="130" alt="Bomb Enemy" src="https://github.com/user-attachments/assets/68318cd8-2ae9-4543-81c0-7d5b46806614" /> | 7 | Roams around the room and chases the player when nearby. It deals contact damage on collision and destroys itself after hitting the player. | 10 | `ExplodeComponent`, `TouchAttackComponent`, `BombEnemyConfig`, `NPCFactory`, `WanderTask`, `ChaseTask` |
+| Chase Enemy | <img width="77" height="72" alt="Chase Enemy" src="https://github.com/user-attachments/assets/e97c7870-12c3-4d20-8500-b70b15c1248b" /> | 3 on original, 1 on split child | Rapidly chases the player and performs a telegraphed lunge attack with a cooldown. On its first hit reaction, the original enemy is replaced by two weaker children. Split children cannot split recursively. | 10 on original, 5 on split child | `SplitComponent`, `LungeAttackTask`, `TouchAttackComponent`, `ChaseEnemyConfig`, `NPCFactory`, `WanderTask`, `ChaseTask` |
+| Floating Demon | <img width="111" height="172" alt="Floating Demon" src="https://github.com/user-attachments/assets/a96c9144-8ca6-4d26-a5f7-d86eaa335246" /> | 3 per projectile | Patrols along a triangular route and fires three ranged projectiles in a spread pattern. | 77 | `FloatingDemonProjectileFactory`, `FloatingDemonConfig`, `RangedAttackTask`, `PatrolTask`, `NPCFactory` |
 # Enemy Disposal
 All enemy types use `EnemyDeathComponent(true)` to handle their death animations and disposal. Bomb and Chase Enemies receive this component through `NPCFactory.createBaseNPC()`, while the Floating Demon receives it directly during creation. The `true` argument indicates that the enemy has a death animation.
 
@@ -27,7 +27,8 @@ From the source directory, run the complete test suite:
 The enemy-specific unit and integration tests are listed in the Automated Verification section below.
 
 **2. Manual Verification**
-
+Ensure debug is on, to see the hitboxes collide and in rooms.json put `{ "type": "CHASE", "x": 6, "y": 22 },
+        { "type": "BOMB", "x": 8, "y": 21 }, { "type": "FLOATING_DEMON", "x": 8, "y": 21 }` to spawn in the enemies to test. 
 Launch the game and enter rooms containing the configured enemy types. Verify the following behaviours:
 
 * The Bomb Enemy wanders, chases the player, deals contact damage, and removes itself after colliding with the player.
