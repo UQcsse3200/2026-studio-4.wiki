@@ -1,5 +1,3 @@
-# Knife
-
 ## Description
 
 The Knife is the fastest weapon: a quick, short-range stab with a small hitbox just in front of the player. It trades reach and hit area for speed — the go-to weapon for aggressive, close-up play.
