@@ -29,3 +29,6 @@ Player actions deals with enacting the various actions of the player after an ev
 # Events Triggered
 * `update()` may trigger a dashStop event if the dash finishes during the update.
 * `attack()` creates a weaponAttack event.
+
+# Testing 
+Tested using Team 2 testing plan page
