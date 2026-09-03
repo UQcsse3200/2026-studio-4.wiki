@@ -17,6 +17,7 @@
   * [PlayerAnimationController](Player-Animation-Controller)
   * [PlayerStatsDisplay](Player-Stats-Display)
   * [PlayerAnimations](Player-Animations)
+  * [Team 2 Test Plan](Team-2-test-plan)
 </details>
 
 <details>
