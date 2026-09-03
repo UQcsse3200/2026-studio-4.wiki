@@ -1,4 +1,3 @@
-Owner: @Emma-Cao0402
 ## What has been implemented
 
 * Updated 'CombatStatsComponent' to handle 'takeDamage()' and emit the 'entityDied' event when health reaches zero.
