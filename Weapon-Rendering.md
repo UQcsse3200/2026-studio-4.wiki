@@ -1,5 +1,3 @@
-# Weapon Rendering
-
 ## Description
 
 Weapon attacks now draw sprites: a knife thrusts, a sword blade turns through its swing, and the bow's projectile points along its flight. Before this, attacks were invisible outside of debug hitbox outlines.
