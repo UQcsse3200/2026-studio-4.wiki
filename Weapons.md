@@ -1,5 +1,3 @@
-# Weapons
-
 Weapons are how the player (and later other combatants) deal directed damage: a short-lived hit sensor in the world, not the NPC “touch the player” contact damage already in the engine.
 
 The feature is meant to cover **three player weapons** with different hit shapes, all sharing one cooldown/stats and spawn path:
