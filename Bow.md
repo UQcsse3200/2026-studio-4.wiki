@@ -1,5 +1,3 @@
-# Bow
-
 ## Description
 
 The Bow is the ranged weapon: it fires an arrow in the direction the player is facing. Unlike the [Knife](Knife) and [Sword](Sword), its hitbox travels through the world rather than staying attached to the wielder.
