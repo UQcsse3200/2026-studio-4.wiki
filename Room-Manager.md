@@ -1,6 +1,21 @@
 # Room Manager
 The `RoomManager` class is the main entry point to rooms and acts as a director for the main game. The main gameplay loop will be coordinated by this class. The `RoomManager` will handle creating room entities and provide api's for switching to different rooms.
 
+## Usage
+A `RoomManager` class is to be created with a game screen. The player must not be registered before passing into `RoomManager`. After everything is setup, At the very end of the game screen creation call `RoomManager.create()`.
+
+Once the main gameloop begins, `RoomManager` internally will coordinate all game behavior.
+
+```java
+create() {
+    // ...
+    RoomManager roomManager = new RoomManager(worldConfig, player, camera);
+    // ...
+
+    roomManager.create()
+}
+```
+
 # Room Entities
 A major code design decision was to convert the [GameArea](Game-Area) to the ecs [entities](entities). The rationale behind this is that in our game we wish to have a series of levels (a room) the player must clear, hence we need a way to quickly make different room variants.
 
@@ -21,3 +36,21 @@ The `RoomConfig` params provides instructions for what a room has and allows the
 Note: room components does not directly depend on `RoomConfig` class. `createRoom` extracts the required values from `RoomConfig` for the components which lets us maintain encapsulation.
 
 If a room is created with `cleared == true` then enemies will not be spawned.
+
+## Room Entity Components
+- RoomAssetsComponent
+- GameAreaDisplay
+- TerrainComponent
+- WallComponent
+- FollowingCameraComponent
+- ObstacleComponent
+- ExitComponent
+- EnemyManagerComponent
+
+# UML
+<img width="742" height="592" alt="image" src="https://github.com/user-attachments/assets/00a8a9e0-02f9-4621-87dc-10f61a4eafee" />
+
+todo
+- [ ] Add outside dependencies to diagram
+- [ ] Fill out class fields
+
