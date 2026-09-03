@@ -11,7 +11,6 @@
 | Branch | `core-player-features` |
 | Repo draft | `source/docs/player-animations.md` |
 
-Wiki location: **Features → Player → [[PlayerAnimations]]** (same list as `PlayerActions` / `PlayerCamera`). Do **not** put this under Game Engine.
 
 ## Scope
 
