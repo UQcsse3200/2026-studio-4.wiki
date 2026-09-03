@@ -1,5 +1,3 @@
-# Weapons Test Plan
-
 ## Overview
 
 This test plan covers the Weapons feature team's work across the sprint:
