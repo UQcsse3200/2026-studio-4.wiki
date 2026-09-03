@@ -6,13 +6,12 @@ cd source
 ./gradlew spotlessCheck :core:test
 ```
 ## Files: 
-- CombatStatComponents.java
-Tests getters/setters for health, max health, base attack, movement speed, and attack speed, including bounds checking (e.g. rejecting negative values, clamping health to max) and relative add* methods. Also verifies that successful stat changes trigger the correct UI update events.
-- KeyboardPlayerInputComponentTest.java
+- **CombatStatComponents.java**: Tests getters/setters for health, max health, base attack, movement speed, and attack speed, including bounds checking (e.g. rejecting negative values, clamping health to max) and relative add* methods. Also verifies that successful stat changes trigger the correct UI update events.
+- **KeyboardPlayerInputComponentTest.java**: 
 Verifies each keybinding (WASD, Space, J, K, E) triggers the correct player event(s) with the correct data (e.g. walk direction), including diagonal movement and that unbound keys are ignored.
-- PlayerActionsTest.java
+- **PlayerActionsTest.java**: 
 Tests player movement, dashing, and attacking end-to-end using mocked physics and animation components; covers walk/idle animation switching, dash speed and cooldown behaviour, and attack direction facing.
-- PlayerAnimationControllerTest.java
+- **PlayerAnimationControllerTest.java**: 
 Tests that each gameplay event (walk, idle, attack in each direction) triggers the correct animation, and that attack animations lock out movement animations until finished.
 
 # Manual Testing
