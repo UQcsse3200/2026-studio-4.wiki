@@ -47,6 +47,8 @@
   * [Knife](Knife)
   * [Sword](Sword)
   * [Bow](Bow)
+  * [Rendering](Weapon-Rendering)
+  * [Test Plan](Weapons-Test-Plan)
 </details>
 
 <details>

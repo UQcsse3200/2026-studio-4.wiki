@@ -28,6 +28,8 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Knife](Knife)
   * [Sword](Sword)
   * [Bow](Bow)
+  * [Weapon Rendering](Weapon-Rendering)
+  * [Weapons Test Plan](Weapons-Test-Plan)
 * Game Screens and Areas
   * [Game Screens](Game-Screens)
   * [Game Area](Game-Areas)
