@@ -1,5 +1,3 @@
-# Sword
-
 ## Description
 
 The Sword is the melee crowd-control weapon: instead of stabbing one spot like the [Knife](Knife), it sweeps a 90° arc around the player over the course of the swing. It covers a much larger area at the cost of a slower attack.
