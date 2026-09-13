@@ -71,3 +71,6 @@ The enemy implementation is covered by unit and integration tests, including:
 # References
 The floating demon sprites were taken from a free online source [here](https://locotegames.itch.io/free-floating-demon-animation-pixel-art) and the other sprites were made by our team members
 Harpy https://www.spriters-resource.com/pc_computer/lostruins/asset/165585/
+Crab https://elthen.itch.io/2d-pixel-art-crab-sprites
+Medusa
+Golem https://elthen.itch.io/2d-pixel-art-mini-golem-sprites
