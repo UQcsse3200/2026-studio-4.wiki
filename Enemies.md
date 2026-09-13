@@ -74,3 +74,4 @@ Harpy https://www.spriters-resource.com/pc_computer/lostruins/asset/165585/
 Crab https://elthen.itch.io/2d-pixel-art-crab-sprites
 Medusa
 Golem https://elthen.itch.io/2d-pixel-art-mini-golem-sprites
+Mummy https://opengameart.org/content/mummies
