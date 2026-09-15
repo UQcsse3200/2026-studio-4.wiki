@@ -35,7 +35,7 @@
 <details>
   <summary>Bosses</summary>
 
-  * [Bosses](Bosses)
+  * [Mini Boss 1: Cerberus](Mini Boss 1: Cerberus)
 </details>
 
 <details>
