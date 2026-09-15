@@ -286,4 +286,12 @@ Launch Desktop and enter a room configured to spawn Cerberus.
 
 <img width="4906" alt="mermaid-diagram-2026-09-15-161202" src="https://github.com/user-attachments/assets/574084f2-ae97-4f01-8dfa-94c764d63a89" />
 
+## Design Decisions and Changes
+
+The original approach treated the middle head as the Cerberus body and allowed its normal death handling to dispose the entity immediately. This conflicted with independent side-head survival because both side heads use the body as their attachment parent. The design was changed so the body remains until all three heads have died.
+
+The phase threshold was also changed from the middle head’s health to combined health across all three heads. This better represents a three-head mini boss and prevents Phase 2 from starting solely because the middle head has taken damage.
+
+For the enrage visual, the team avoided changing the shared `AnimationRenderComponent`. A Cerberus-specific render component was used instead, preventing the miniboss feature from changing rendering behaviour for unrelated entities.
+
 
