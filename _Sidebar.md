@@ -6,7 +6,7 @@
   <summary>Components</summary>
 
   * [CombatStatsComponent](Combat-Stat-Component)
-  * 
+  * [Player Abilities and Status Effects](Player-Abilities-and-Status-Effects)
 </details>
 
 <details>
@@ -17,6 +17,7 @@
   * [PlayerAnimationController](Player-Animation-Controller)
   * [PlayerStatsDisplay](Player-Stats-Display)
   * [PlayerAnimations](Player-Animations)
+  * [Player Abilities and Status Effects](Player-Abilities-and-Status-Effects)
   * [Team 2 Test Plan](Team-2-test-plan)
 </details>
 
