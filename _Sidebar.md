@@ -33,6 +33,12 @@
 </details>
 
 <details>
+  <summary>Bosses</summary>
+
+  * [Bosses](Bosses)
+</details>
+
+<details>
   <summary>Rooms</summary>
 
   * [Room Manager](Room-Manager)
