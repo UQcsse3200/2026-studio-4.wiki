@@ -274,8 +274,8 @@ Launch Desktop and enter a room configured to spawn Cerberus.
 
 ## UML Overview
 
-<img width="3073" height="1726" alt="mermaid-diagram-2026-09-15-150433" src="https://github.com/user-attachments/assets/d5e4fc27-a556-49ee-9af0-298c6bbfbd43" />
-<img width="4352" height="2068" alt="mermaid-diagram-2026-09-15-153008" src="https://github.com/user-attachments/assets/50028261-4b79-47f7-b82e-c861516cf9fc" />
-<img width="4906" height="1818" alt="mermaid-diagram-2026-09-15-161202" src="https://github.com/user-attachments/assets/574084f2-ae97-4f01-8dfa-94c764d63a89" />
+<img width="3073" alt="mermaid-diagram-2026-09-15-150433" src="https://github.com/user-attachments/assets/d5e4fc27-a556-49ee-9af0-298c6bbfbd43" />
+<img width="4352" alt="mermaid-diagram-2026-09-15-153008" src="https://github.com/user-attachments/assets/50028261-4b79-47f7-b82e-c861516cf9fc" />
+<img width="4906" alt="mermaid-diagram-2026-09-15-161202" src="https://github.com/user-attachments/assets/574084f2-ae97-4f01-8dfa-94c764d63a89" />
 
 
