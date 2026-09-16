@@ -4,8 +4,6 @@ Grandpa is the game's three-stage Final Boss. The encounter combines shielded su
 
 **Feature ticket:** [Final Boss (Grandpa) #93](https://github.com/UQcsse3200/2026-studio-4/issues/93).
 
-**Implementation baseline:** [main `521e21b`](https://github.com/UQcsse3200/2026-studio-4/commit/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8), merged through [PR #161](https://github.com/UQcsse3200/2026-studio-4/pull/161) on 16 September 2026. The behaviour and default values below describe this revision.
-
 ### Feature Responsibilities
 
 According to the feature ticket:
@@ -106,7 +104,7 @@ As statues break, survivors gradually gather into a tighter formation and attack
 
 These are encounter-wide intervals. Active warnings and jumps retain their full durations; an individual attack can be delayed by recovery or an evade. Movement routes and teleport destinations use wall and actor-clearance checks.
 
-### Tornadoes and the Peaceful Ending
+### Tornadoes
 
 Each of the first four defeated statues leaves one tornado, with a maximum of four visible or pending tornadoes. An obstructed spawn waits for a clear position.
 
