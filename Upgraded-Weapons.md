@@ -19,7 +19,7 @@ An upgrade gives a weapon three things: more light-attack damage, a heavy attack
 |---|---|---|---|
 | Sword | ×1.2 | ×1.35 | ×2 (1.0 s) |
 | Knife | ×1.2 | ×0.6 per slash, ×1.2 for the finisher | ×3 (1.5 s) |
-| Bow | — | — | — |
+| Bow | ×1.2 | — (3 arrows at ×1 each) | ×2 (heavy attack duration is instant) |
 
 ### Upgraded Sword
 
@@ -42,6 +42,18 @@ The heavy attack is a three-hit flurry, aimed where the player faced when `K` wa
 | Finishing stab | 0.30 s | 0.15 s | 12 | 1.5× the weapon's knockback |
 
 Only the finisher knocks back, so enemies stay in reach of all three hits. Switching weapons mid-flurry cancels the strikes still queued.
+
+### Upgraded Bow
+
+The heavy attack fires three arrows at once instead of a stronger single one — the upgrade's power comes from arrow count, not per-arrow damage.
+
+| Property | Light (`J`) | Heavy (`K`) |
+|---|---|---|
+| Arrow count | 1 | 3 (centre + ±15°) |
+| Damage at base attack 10 | 12 | 10 per arrow |
+| Each arrow's path | Checked independently; a blocked shot despawns silently | Same — a wall blocking the centre arrow does not stop the two side arrows |
+
+Unlike the sword and knife, the bow's heavy attack has no separate hitbox shape or lifetime from the light shot — it is the same arrow, fired three times in a spread, each with its own wall check.
 
 ## Test Environment
 
@@ -72,7 +84,7 @@ Last verified run: 17 Sept 2026 on `task/124-sword-weapon-upgrade` — **651 tes
 | `shouldStayUpgradedWhenAppliedTwice` | Apply the same upgrade twice. | Applying is idempotent — no stacking. |
 | `shouldRevertUpgrade` | Turn an upgrade off. | The weapon returns to its unupgraded multipliers. |
 | `shouldNotAffectOtherWeapons` | Upgrade the sword, then read the knife and bow. | Other weapons are untouched — the shared weapon stats are never modified. |
-| `shouldRejectWeaponWithoutUpgradeStats` | Upgrade a weapon with no upgrade defined (bow). | Rejected rather than silently doing nothing. |
+| `shouldRejectWeaponWithoutUpgradeStats` | Upgrade a weapon with no upgrade defined (knife, in an explicit stats map). | Rejected rather than silently doing nothing. |
 | `shouldTriggerEventOnlyWhenUpgradeStateChanges` | Apply, re-apply, then revert. | `weaponUpgraded` fires only on real changes — a hook for upgrade VFX. |
 | `shouldRejectNullStatsMap` / `shouldRejectNegativeUpgradeStats` | Construct with invalid values. | `IllegalArgumentException` is thrown. |
 
@@ -149,6 +161,18 @@ Last verified run: 17 Sept 2026 on `task/124-sword-weapon-upgrade` — **651 tes
 | `shouldTripleTheCooldownAfterAFlurry` | Use the flurry. | The shared cooldown is tripled. |
 | `shouldNeverCoolDownBeforeTheFlurryEndsWithAttackSpeedBuffs` | Use the flurry with a 4× attack-speed buff. | The cooldown never ends before the combo does, so two flurries cannot overlap. |
 
+## Upgraded Bow
+
+### `BowWeaponComponentTest`
+
+| Test | Purpose | Expected Result |
+|---|---|---|
+| `shouldBoostLightDamageWhenUpgraded` | Attack (`J`) while upgraded. | Still one arrow, now dealing 20% more damage. |
+| `shouldNotHeavyAttackWhenNotUpgraded` | Press the heavy attack before upgrading. | Nothing spawns and no cooldown starts. |
+| `shouldFireThreeArrowsOnHeavyAttackWhenUpgraded` | Heavy attack (`K`) while upgraded. | Three arrows spawn — centre plus ±15° — each dealing the same damage as an unupgraded shot. |
+| `shouldFireOnlySideArrowsWhenCentreSpawnBlockedOnHeavyAttack` | Heavy attack next to a wall blocking only the centre path. | The two side arrows still fire independently. |
+| `shouldRevertToSprintOneBowWhenUpgradeRemoved` | Revert the upgrade, then attack and heavy attack. | Light attack returns to base damage; heavy attack is inert again. |
+
 ## Shared Hitbox Pipeline
 
 ### `HitboxFactoryTest`
@@ -191,6 +215,17 @@ Setup for every test below: run the game, open the debug terminal (`F1`), enter 
 | No sprite flash | Watch the player while the flurry plays. | No knife sprite appears on top of the player between strikes. |
 | Switching mid-combo | Press `K`, then change weapons on the hotbar straight away. | The remaining strikes never appear, including after switching back. |
 | Revert | Run `upgrade knife off`. | `K` goes back to sound only. |
+
+## Upgraded Bow
+
+Setup: equip with `weapon bow`, apply with `upgrade bow`.
+
+| Test | Steps | Expected Result |
+|---|---|---|
+| Apply the upgrade | Run `upgrade bow`. | `J` still fires a single arrow, now for more damage. |
+| Heavy shot | Press `K` facing an enemy. | Three arrows fan out and can hit multiple enemies at once. |
+| Blocked centre still fires sides | Stand next to a wall directly ahead, press `K`. | The straight shot is blocked; the two angled arrows still fire. |
+| Revert | Run `upgrade bow off`. | `J` returns to a single, unboosted arrow; `K` is inert again. |
 
 ## Interaction With Other Features
 
