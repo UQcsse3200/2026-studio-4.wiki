@@ -37,6 +37,9 @@ CerberusPhaseComponent | Detects the combined-health threshold and starts Phase 
 CerberusAttackCoordinator | Controls sequential attacks in Phase 1 and concurrent attacks in Phase 2.
 CerberusAnimationController | Controls the middle head’s default and attack animations.
 CerberusEnrageVisualComponent | Renders a red aura around each living, enraged head.
+CerberusMistSlowEffect | Applies a 0.5 multiplier to effective movement speed while the mist remains active.
+PlayerCerberusMistDebuffComponent | Listens for mist entry/exit events and adds or removes the player's mist effects.
+
 
 Cerberus-specific components are grouped in the com.csse3200.game.components.miniboss.cerberus package.
 
