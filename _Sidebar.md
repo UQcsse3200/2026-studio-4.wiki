@@ -37,6 +37,7 @@
   <summary>Bosses</summary>
 
   * [Mini Boss 1: Cerberus](./Mini-Boss-1:-Cerberus)
+  * [Final Boss: Grandpa](./Final-Boss)
 </details>
 
 <details>
