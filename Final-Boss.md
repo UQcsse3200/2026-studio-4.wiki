@@ -351,19 +351,12 @@ Stage 3 still coordinates several mechanics in one controller, so changes to its
 
 ## Assets and Attribution
 
-Artwork selection and integration are separate from original artwork authorship. The following records identify the sources currently documented in the repository.
-
-| Asset group | Documented source | Attribution or record status |
-| --- | --- | --- |
-| Peaceful Grandpa | `old_man.zip / old_man/16x16.png`, credited to Ulerinn | The [asset manifest][asset-manifest] records the author; a [supplied licence copy][asset-grandpa-license] is included. |
-| Stage 1 blue Wizard | `2DWizards(1).zip / Assets/Spritesheets/Wizard_Spritesheet.png` | The [manifest][asset-manifest] records the supplied Camkoalatixd download-page URL. Retain the applicable licence record. |
-| Stage 1 transformation, spawn, shield, impact and stone effects; red bomb | Individual sheets and the supplied magic-effects archive listed in the [manifest][asset-manifest] | **TODO-ASSET:** complete original author, download-page and licence records for sheets whose source information is missing. The magic archive includes a Craftpix licence reference. |
-| Stage 2 Wizard variants and attack alert | `wizard-stage-2.png`, `wizard-tired.png`, `attack-alert.png`, listed in the [visual loader][asset-visual-loader] | **TODO-ASSET:** confirm source-pack mapping and attribution; these entries are not mapped in the reviewed Stage 1 manifest. |
-| Stage 3 Wizard, ice, freeze, teleport/break effects and statue | `wizard.zip`, `Ice Effect 01.rar`, `79.png`, `PixelAngelStatueLite.zip / 15.png` | The [Stage 3 note][asset-stage-three] maps the supplied packs to their use. **TODO-ASSET:** retain the original creator, source-page and licence records. |
-| Tornado animation | `clima_tornado_epico_20260915154616.gif`, supplied by Eden | The [provenance record][asset-tornado] includes the source hash and frame conversion. **TODO-ASSET:** original author, source URL and licence were not included with the supplied file. |
-| Shockwave rings, shadows and statue bars | Runtime geometry and a shared white-pixel texture | Described in the [Stage 3 implementation note][asset-stage-three]. |
-
-Stage 1 sheets are sliced, scaled and mirrored at runtime. The tornado provenance record documents 60 frames stored in two shared sheets, using a lossless reduction of the source pixel grid; only the exact background colour is keyed out when textures load. The [asset tests][test-assets] check frame boundaries and background handling. These integration steps do not establish authorship or licensing of the source artwork.
+- [Pixel Holy Spell Effect 32x32 Pack 3](https://bdragon1727.itch.io/pixel-holy-spell-effect-32x32-pack-3)
+- [Frostmere Depths — Pixel Art Ice Tiles & Enemies Asset Pack (32x32)](https://domecore.itch.io/frostmere-depths-pixel-art-ice-tiles-enemies-asset-pack-32x32)
+- [Ice Spell Effect 01](https://pimen.itch.io/ice-spell-effect-01)
+- [Simple Wizard](https://catau-games.itch.io/simple-wizard)
+- [Wizard Platformer — Pixel Art 2D](https://camkoalatixd.itch.io/2d-wizard-platformer)
+- [Old Man](https://ulerinn.itch.io/free-old-man)
 
 ## Source Notes
 
