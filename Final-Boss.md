@@ -140,3 +140,134 @@ Tornado damage and further combat balance tuning are deferred to a later sprint.
 ## Documentation AI Assistance
 
 ChatGPT (Codex) assisted with drafting and organising this gameplay documentation using feature ticket #93 and the reviewed main implementation. Eden is responsible for reviewing and editing the text before publication. The corresponding prompts, incorporated output and verification are to be included in the Sprint 2 SAF AI-use disclosure.
+
+## Implementation Architecture
+
+This section describes the implementation at [main `521e21b`](https://github.com/UQcsse3200/2026-studio-4/commit/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8).
+
+The Final Boss uses the engine's entity-component architecture. One boss entity holds the shared health, protection, movement and stage components. Each stage checks the shared phase and manages its own behaviour.
+
+| Class or group | Responsibility |
+| --- | --- |
+| `FinalBossFactory` | Validates configurations and assembles the boss and Stage 1 summons. |
+| `FinalBossPhaseControllerComponent` | Controls ordered stage progression and the protected handover between stages. |
+| `CombatStatsComponent` and `FinalBossDamageControllerComponent` | Hold health and enforce shields, damage multipliers and health floors. |
+| `FinalBossStageOneComponent`, `FinalBossStageTwoComponent`, `FinalBossStageThreeComponent` | Manage their respective combat sequences, timers and completion conditions. |
+| `FinalBossMovementComponent` | Provides shared movement modes, charge control and access to the room camera. |
+| `FinalBossPetrificationComponent` and `PlayerPetrificationComponent` | Separate Boss targeting and warning resolution from application of the player's timed status effect. |
+| Visual components and `FinalBossEndingDialogueComponent` | Draw the encounter's feedback and present the jump hint and ending dialogue. |
+| `FinalBossTornadoController` | Manages tornado spawning, movement and dissolution as a helper owned by Stage 3. |
+
+The three stage configuration classes hold gameplay values and validate them before use. The factory currently creates their default configurations directly. See the [factory assembly][fb-factory] and [Stage 3 controller][fb-stage-three].
+
+### Phase and State Management
+
+The shared phase controller and individual stages use enums, timers and guarded transitions to implement finite-state machines. `completeStage(completedPhase)` accepts completion only for the current phase. A successful transition advances the phase, applies the handover protection when appropriate, and publishes `PHASE_CHANGED`.
+
+Stage 1 and Stage 2 request completion through `STAGE_COMPLETED`. Stage 3 calls the same controller's `completeStage(STAGE_THREE)` method after the return transformation. Its local state becomes `PEACEFUL`, while the shared phase becomes `DEFEATED`. Here, `DEFEATED` represents encounter completion; Grandpa remains alive. See the [phase controller][fb-phases] and [ending implementation][fb-stage-three].
+
+## Design Patterns Applied
+
+### Factory Pattern: Centralised Entity Construction
+
+`FinalBossFactory.createFinalBoss(target, summonSpawner)` applies the factory approach discussed in **Week 5, App 05 - Design Patterns, pages 5-6**. It creates the base NPC, validates the stage configurations and adds the required components before returning the entity.
+
+The room manager supplies the player and a spawn callback. This keeps the component assembly in one place, so room code can create a complete Final Boss through one entry point. `createExplosiveSummon(...)` similarly centralises the shared construction of Stage 1 summons while accepting movement speed and warning duration for each wave.
+
+This is a static factory arrangement. Adding a required Boss component still requires updating the factory, but callers can retain the same creation API. See [FinalBossFactory][fb-factory] and its [room integration][fb-room-manager].
+
+### Observer Pattern: Event-Based Component Communication
+
+The Final Boss reuses the engine's `EventHandler`, applying the Observer pattern discussed in **Week 5, pages 9 and 14-15**:
+
+* `addListener(...)` registers a listener for a named event, corresponding to attachment.
+* `trigger(...)` notifies the registered listeners and passes the event arguments.
+* Registered callbacks, such as `PlayerPetrificationComponent.apply(...)`, perform the receiving component's response.
+
+For example, the Boss publishes a petrification request on the **player's** event handler. The player component receives it and creates a `PetrificationEffect` through the shared status-effect controller. Similarly, Stage 3 publishes state changes that the ending dialogue component observes to show the jump hint or peaceful dialogue.
+
+This separates the notification sender from the receiving behaviour. Event names, argument types and the entity carrying the event remain shared contracts, so integration tests must check them. See the existing [event framework][fb-events-engine], [player adapter][fb-player-petrification] and [dialogue listener][fb-dialogue].
+
+## Petrification Interaction Diagram
+
+The sequence below shows a normal request for a living player with an active status-effect controller. `REQUESTED` and `CLEAR_REQUESTED` abbreviate the corresponding `FinalBossEvents` constants. The participant labels abbreviate `FinalBossPetrificationComponent`, the player's `EventHandler`, `PlayerPetrificationComponent` and `StatusEffectsControllerComponent`.
+
+```mermaid
+sequenceDiagram
+    participant B as Boss petrification
+    participant E as Player events
+    participant P as Player petrification
+    participant S as Status effects
+
+    P->>E: addListener(REQUESTED, apply)
+    P->>E: addListener(CLEAR_REQUESTED, clear)
+
+    Note over B,P: Warning ends. Check current player position.
+    alt Player remains inside the circle
+        B->>E: trigger(REQUESTED, multiplier, seconds)
+        E->>P: apply(multiplier, seconds)
+        P->>S: removeStatusEffect(previous)
+        P->>P: Create timed PetrificationEffect
+        P->>S: addStatusEffect(next)
+    else Player escaped
+        Note over B,E: No player effect request
+    end
+
+    Note over B,S: When Stage 1 Wave 2 ends
+    B->>E: trigger(CLEAR_REQUESTED)
+    E->>P: clear()
+    P->>S: removeStatusEffect(previous)
+```
+
+Removing the previous Boss-owned effect before adding another refreshes the duration without stacking this penalty. The shared controller manages expiry; the adapter's removal callback notifies effective-stat listeners. Unrelated effects and base movement-speed changes are preserved. The diagram omits rendering and stat-notification calls to focus on the event contract. See the [Boss sender][fb-boss-petrification] and [player receiver][fb-player-petrification].
+
+## Integration Contracts
+
+### Creating and Registering the Boss
+
+`FinalBossFactory.createFinalBoss(Entity target, Consumer<Entity> summonSpawner)` requires non-null arguments and returns an **unregistered entity**. The caller must arrange registration through the normal game-area lifecycle.
+
+`EnemyManagerComponent` already handles the `FINAL_BOSS` spawn type. It passes `this::spawnEntity` for spawned summons and statues, supplies the room camera to the movement component when available, and tracks the main boss for room completion. Spawned Boss actors use the supplied callback rather than becoming separate entries in the room's `activeEnemies` set; their progression is managed by the Boss controllers. See [EnemyManagerComponent][fb-room-manager].
+
+### Events and Payloads
+
+| Event | Event handler | Payload and contract |
+| --- | --- | --- |
+| `FinalBossEvents.STAGE_COMPLETED` | Boss | `FinalBossPhase`: the stage requesting completion. The phase controller validates the request. |
+| `FinalBossEvents.PHASE_CHANGED` | Boss | `FinalBossPhase`: the new phase. A change to Stage 2 or Stage 3 begins a protected handover before normal combat resumes. |
+| `FinalBossEvents.PETRIFICATION_EFFECT_REQUESTED` | Player | `Float multiplier`, then `Float durationSeconds`. Values must be finite; multiplier must be in `[0, 1]` and duration non-negative. The adapter handles application and replacement. |
+| `FinalBossEvents.PETRIFICATION_EFFECT_CLEAR_REQUESTED` | Player | No arguments. Removes only the effect tracked by `PlayerPetrificationComponent`. |
+| `FinalBossStageThreeComponent.STATE_CHANGED` | Boss | `FinalBossStageThreeState`. The dialogue component responds to the statue wave and peaceful ending. |
+| `"finalBossEncounterCompleted"` | Boss | No arguments. Emitted after Grandpa's return transformation. The room manager removes the boss from its active-enemy tracking and clears the room if no tracked enemies remain. |
+
+Use the correct entity's event handler and preserve argument order. The player factory already adds `PlayerPetrificationComponent` alongside `CombatStatsComponent` and `StatusEffectsControllerComponent`. See [event constants][fb-event-names], [PlayerFactory][fb-player-factory] and [room completion handling][fb-room-manager].
+
+### Player Controls and Physics Cleanup
+
+`PlayerActions.setControlsLocked(owner, locked)` tracks each owner's lock separately. Stage 3 freeze and the ending dialogue therefore release their own locks without cancelling another owner's lock. `setJumpEnabled(owner, enabled)` uses the same ownership approach for replacing dash with jump during the statue wave. See [PlayerActions][fb-player-actions].
+
+Statue removal can be triggered from a physics contact callback. That path schedules entity disposal so body destruction occurs after the physics world unlocks. Future changes must preserve this ordering; [FinalBossStatueCollisionTest][fb-collision-test] exercises a real weapon contact and checks deferred removal.
+
+## Extending the Feature
+
+* **Balance changes:** edit the relevant stage configuration and retain its validation rules. Check phase thresholds together with the damage controller's health floors, and update timing tests when defaults change.
+* **Additional feedback:** subscribe to the existing warning, shield or state events where suitable. Keep targeting and damage decisions in the gameplay components.
+* **Additional player effects:** use the shared status-effect controller and remove only the effect owned by the mechanic. Preserve base stats and unrelated effects during expiry and cleanup.
+* **Further Stage 3 work:** keep tornado behaviour in `FinalBossTornadoController` where appropriate. Adding tornado damage remains future work and requires its own combat rules and tests.
+
+Stage 3 still coordinates several mechanics in one controller, so changes to its timings or cleanup can affect multiple behaviours. Further extraction should preserve the existing state and lifecycle contracts and their regression tests.
+
+*This technical documentation and diagram were drafted with ChatGPT (Codex) assistance from the linked implementation. Eden is responsible for reviewing them before publication and recording the assistance in the Sprint 2 SAF.*
+
+[fb-factory]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/entities/factories/FinalBossFactory.java
+[fb-stage-three]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageThreeComponent.java
+[fb-phases]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/components/boss/FinalBossPhaseControllerComponent.java
+[fb-room-manager]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/components/rooms/EnemyManagerComponent.java
+[fb-events-engine]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/events/EventHandler.java
+[fb-player-petrification]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/components/player/PlayerPetrificationComponent.java
+[fb-dialogue]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/components/boss/FinalBossEndingDialogueComponent.java
+[fb-boss-petrification]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/components/boss/FinalBossPetrificationComponent.java
+[fb-event-names]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/components/boss/FinalBossEvents.java
+[fb-player-factory]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/entities/factories/PlayerFactory.java
+[fb-player-actions]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/components/player/PlayerActions.java
+[fb-collision-test]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossStatueCollisionTest.java
