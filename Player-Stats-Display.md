@@ -1,14 +1,20 @@
-PlayerStatsDisplay is a UI component attached to the player's UI entity. It renders the player's live combat stats: health (as both a bar and a label), max health, strength (base attack), movement speed, attack speed, and equipped strength-charm count. It keeps them in sync by listening for update events fired from CombatStatsComponent and the inventory's charm events.
+PlayerStatsDisplay is a UI component attached directly to the player entity. It renders the player's live combat stats: health (as both a bar and a label), max health, strength (effective attack updates), movement speed, attack speed, and the shared shield display. It keeps combat stats in sync through CombatStatsComponent events. The current main/items implementation no longer has a Strength Charm count control.
 
 ## Strength Charm behaviour
 
-Strength and Strength Charm count are related but intentionally not one-to-one. The first held Strength Charm adds 10 to `baseAttack` (displayed as Strength), so the default value changes from 10 to 20. Additional copies still increase `Strength Charms: N`, but the +10 bonus does not stack and Strength remains 20. The bonus remains while at least one Strength Charm is held and is removed only when the final copy is removed.
+In remote items `9eb2186`, each distinct StrengthCharm object picked up adds 10 to raw baseAttack. Charm.pickUp guards repeat application of the same object; it does not prevent different StrengthCharm objects from adding separate bonuses. With no other effects and baseAttack 10, two distinct pickups produce 20 then 30.
 
-This non-stacking behaviour is implemented by `CharmEffectComponent` and covered by its automated tests. It prevents duplicate copies from repeatedly increasing base attack while leaving room for progression through different or stronger Charm types. If the game design later requires duplicate Charms to stack, the implementation and tests must be updated together.
+Charm.drop calls removeEffect to subtract that object's 10-point bonus and then removes it from inventory. Calling InventoryComponent.removeCharm directly only updates storage/events; it does not itself undo the bonus. No player-facing Charm drop button is supplied by the checked inventory book.
+
+Strength Potion multiplies effective attack separately. Its expiry preserves raw Charm changes. The old global non-stacking rule and CharmEffectComponent references in Sprint 1 records do not describe the current implementation. The current HUD does not display the stored Charm count.
 
 For the complete item flow and evidence, see [Item Drop, Pickup and Strength Charm — Sprint 1](https://github.com/UQcsse3200/2026-studio-4/wiki/Item-Drop,-Pickup-and-Strength-Charm-%E2%80%94-Sprint-1).
 
-## Usage Example
+## Historical usage example and screenshots
+
+The following example and screenshots describe the earlier Sprint 1 HUD, including its removed Charm-count control. They are not instructions for the current component. Production PlayerFactory attaches PlayerStatsDisplay to the player with its CombatStatsComponent; there is no implicit linked-entity lookup. See [current Team 5 HUD](Consumable-Items,-Currency-and-Combat-HUD-—-Sprint-2) for Gold/consumables and [verification](Team-5-Sprint-2-Verification) for current limits.
+
+### Original usage example
 How to use: 
 
 ```java

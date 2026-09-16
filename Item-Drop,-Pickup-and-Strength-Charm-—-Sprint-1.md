@@ -1,3 +1,5 @@
+> **Historical Sprint 1 record.** The implementation notes, screenshots and test numbers below describe their dated Sprint 1 baselines, not the current game. PR #88 has since merged (commit `191c4c8`, included in checked main `9625e56`); old “OPEN / pending merge” statements below are retained only as historical evidence. Current items uses generic ItemPickupComponent, normal Gold/consumable rewards and no Charm-count control in the shared HUD. Current StrengthCharm adds +10 per distinct picked-up Charm object, with only same-object duplicate application guarded; Charm.drop reverses its bonus, while removeCharm alone does not. The non-stacking rule below is historical. See [current Sprint 2 documentation](Consumable-Items,-Currency-and-Combat-HUD-—-Sprint-2) and [current evidence](Team-5-Sprint-2-Verification).
+
 # Items, Inventory, Pickup and Strength Charm
 
 > **Verification basis:** production code in main and the PR #88 test evidence.

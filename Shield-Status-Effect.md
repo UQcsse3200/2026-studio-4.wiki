@@ -2,14 +2,11 @@
 
 The player has a rechargeable shield with two activation modes.
 
-## Controls
+## Team 5 control compatibility — 17 September 2026
 
-| Key | Mode | Behavior |
-| --- | --- | --- |
-| `0` | Absorb | Activates the shield to absorb incoming damage. |
-| `9` | Timed | Consumes the full shield and blocks all damage temporarily. |
+The rechargeable Shield API below is separate from the Team 5 inventory consumable. The checked main keyboard handler does not bind 9/0 to these modes. In remote items `9eb2186`, **8 uses the inventory Shield**, **9 uses Speed** and **0 uses Strength**. The previous 9/0 activation instructions are obsolete.
 
-The keys only activate shields when the terminal is closed.
+Team 5 Shield consumes one inventory item for an 8-second damage-blocking effect and refreshes its duration on reuse. Its top-right duration bar is not the rechargeable shield-point display. See [Team 5 shield comparison](Team-5-Controls-and-Integration-Contracts#two-different-shield-mechanisms).
 
 ## Absorb Mode
 
@@ -20,9 +17,9 @@ Absorb mode uses the shield as a damage pool.
 - Incoming damage is deducted from the shield first.
 - Any damage remaining after the shield reaches `0` is applied to health.
 - The shield remains active for up to `5 seconds`.
-- Pressing `0` while the shield is not full does nothing.
-- The shield does not refill when `0` is pressed.
-- 3 seconds active + 2 seconds recharge delay + 7 seconds recharge = 12 seconds minimum before R can be used again
+- Absorb activation is rejected while the shield is not full.
+- An activation request does not refill the shield.
+- Recharge follows this shared shield API's delay and refill rules; this is not the Team 5 consumable cooldown.
  
 ### Example
 
@@ -34,7 +31,7 @@ Health: unchanged
 ```
 ## Timed Mode
 
-Timed mode is activated with the `9` key.
+Timed mode is exposed through the shared shield activation API, not a default 9-key binding.
 
 When activated:
 
@@ -53,8 +50,10 @@ Before activation:
 ```text
 Shield: 20 / 20
 Health: unchanged
-After pressing 9-
+After a successful Timed activation:
 Shield: 0 / 20
 Invulnerable: yes
 Duration: 3 seconds
 After delay shield gradually fills up
+
+```

@@ -44,3 +44,13 @@ You can use the navigation bar on the right to find the page you're looking for.
 * [Concurrency & Threading](Concurrency-&-Threading): General-purpose multi-threading through the Job System.
 * [Settings](Settings): The Settings Screen.
 
+
+## Team 5 — Items and Inventory
+
+- [Consumables, Currency and Combat HUD — Sprint 2](Consumable-Items,-Currency-and-Combat-HUD-—-Sprint-2)
+- [Controls and integration contracts](Team-5-Controls-and-Integration-Contracts)
+- [Verification and delivery status](Team-5-Sprint-2-Verification)
+- [Item model and factory interface](Item-System)
+- [Sprint 1 historical record](Item-Drop,-Pickup-and-Strength-Charm-—-Sprint-1)
+
+The Sprint 2 pages distinguish remote items, main and local-only additions. They do not imply that every integration change has already merged into main.

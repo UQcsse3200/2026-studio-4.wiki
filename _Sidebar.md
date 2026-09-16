@@ -24,7 +24,11 @@
 <details>
   <summary>Items and Inventory</summary>
 
-  * [Items, Inventory, Pickup and Strength Charm](Item-Drop,-Pickup-and-Strength-Charm-—-Sprint-1)
+  * [Consumables, Currency and Combat HUD — Sprint 2](Consumable-Items,-Currency-and-Combat-HUD-—-Sprint-2)
+  * [Team 5 Controls and Integration Contracts](Team-5-Controls-and-Integration-Contracts)
+  * [Team 5 Verification and Delivery Status](Team-5-Sprint-2-Verification)
+  * [Item System](Item-System)
+  * [Items, Inventory, Pickup and Strength Charm — Sprint 1 archive](Item-Drop,-Pickup-and-Strength-Charm-—-Sprint-1)
 </details>
 
 <details>
