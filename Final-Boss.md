@@ -235,42 +235,6 @@ Statue removal can be triggered from a physics contact callback. That path sched
 
 The decisions below are supported by the implementation, regression tests and recorded development notes. Gameplay balance and readability still require the recorded manual evaluation described in the test plan.
 
-### Shared Health and Protected Transitions
-
-One entity and one health pool maintain continuity across the three stages. Percentage-based health floors prevent an oversized hit from skipping the next stage, while a timed shield protects the handover. This makes the stage boundaries explicit to weapons and health displays, but requires each stage to install and release the correct protection. [Health progression tests][test-health] check this contract across Stage 2 and Stage 3.
-
-### Petrification Through Shared Status Effects
-
-Petrification was connected to the shared status-effect controller through a player-side adapter. The effect supplies a movement multiplier and owns its duration, avoiding the need to restore a saved base-speed value that may have changed during the penalty. Cleanup removes only the tracked Boss effect. This preserves other buffs and stat changes, with integration tests covering both expiry and early removal. See the [integration note][test-petrification-notes] and [tests][test-petrification].
-
-### A Harmless Warning and Time to Recover
-
-The warning-timing fix makes the player's position at warning expiry determine the hit. A new warning waits until the previous penalty has expired, even when its cooldown has already elapsed. The later feedback update sets a 2.5-second cooldown after resolution, leaving about 0.5 seconds at normal speed after a default two-second penalty. Red blinking follows the actual penalty lifetime. The documented overlap regression and the [feedback notes][design-feedback] connect these changes to validation and playtest feedback.
-
-### Statue Pacing and Movement
-
-The finale uses a shared attack scheduler, so pressure can increase without every statue beginning a slam together. The later tornado-finale update changed the encounter-wide intervals from the earlier 3.0 / 2.8 / 2.6 / 2.4 / 2.2 seconds to 3.0 / 2.7 / 2.4 / 2.1 / 1.8 seconds for five through one living statues. Survivors also gather gradually and move faster.
-
-Active warnings and jumps keep their full duration; waiting timers adapt to the remaining count. This increases late-wave pressure while preserving the existing attack signals. [Slam tests][test-slam] check the schedule and interruption cases; the final dodge difficulty remains a manual evaluation. See the [current tuning note][design-tornado].
-
-### Control Ownership and Safe Physics Changes
-
-Freeze, dialogue and jump mode use owner-specific requests. Releasing one mechanic therefore preserves requests from other components. This adds ownership bookkeeping, but prevents one component from unexpectedly unlocking another component's interaction. [Player action][test-player-actions] and [jump tests][test-jump] verify these boundaries.
-
-Statue evades and destruction can originate during a Box2D contact callback. Their unsafe physics changes are deferred until the world unlocks. This preserves hit handling while respecting the engine lifecycle; [evade][test-evade] and [collision tests][test-collision] exercise real contact callbacks.
-
-### Peaceful Completion and Shared UI
-
-The encounter ends through `finalBossEncounterCompleted`, allowing the room to clear while Grandpa remains alive. The later return-placement change uses the player's current position and camera, keeping the transformation near the player even if the hidden boss was elsewhere. [Return tests][test-return] cover camera edges, movement and nearby obstacles.
-
-The earlier custom Final Boss health-bar UI was removed so the shared UI team could handle that presentation, while health data and update events remained available. This division of responsibility is recorded in [the coordination comment on PR #128](https://github.com/UQcsse3200/2026-studio-4/pull/128#issuecomment-5629077905).
-
-### Tornado Scope and Remaining Trade-offs
-
-Sprint 2 delivers tornado animation, movement, spacing, pursuit and terminal cleanup. Contact damage, knockback and additional effects are deferred, as recorded in the [tornado-finale note][design-tornado]. The current tornadoes therefore add movement and visual activity without another damage source.
-
-Space constraints remain relevant: a viewport that is too small or fully obstructed may not permit every requested clearance. The implementation retries blocked spawns and searches for safe movement, but final room geometry and combat readability must be assessed together. Stage 3 also retains several responsibilities in one controller; later extraction should preserve the state and cleanup contracts already tested.
-
 ## Testing Strategy
 
 Testing combines automated component tests, integration tests using real game components and Box2D, and the manual gameplay plan below.
@@ -328,7 +292,7 @@ Other regression cases protect the related integration decisions: effect removal
 
 The [Game Unit Tests run](https://github.com/UQcsse3200/2026-studio-4/actions/runs/35076923224) completed successfully on 16 September 2026 for `521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8`. Its **Run Unit Tests** step passed using JDK 21 and `./gradlew test` from the `source` directory. See the [workflow definition][test-workflow].
 
-This is automated-suite evidence for the merged revision. Visual readability, difficulty and complete gameplay interaction are evaluated through the manual plan below. Numerical coverage should be reported from an identified JaCoCo report for the same revision; CI success alone does not establish a coverage percentage.
+This is automated-suite evidence for the merged revision. Visual readability, difficulty and complete gameplay interaction are evaluated through the manual plan below. Numerical coverage should be reported from an identified JaCoCo report for the same revision.
 
 ## Reproducing Automated Tests
 
@@ -351,25 +315,6 @@ For focused work on the Final Boss and affected player behaviour:
   --tests '*PlayerActionsTest'
 ```
 
-The [core Gradle configuration][test-build] generates a JaCoCo report after testing. From `source`, inspect:
-
-* Test results: `core/build/reports/tests/test/index.html`.
-* Coverage report: `core/build/reports/jacoco/test/html/index.html`.
-
-Use the report from the full suite when recording overall coverage. A focused run produces evidence for its selected tests. Record the commit and command with any report or screenshot.
-
-## Manual Gameplay Test Plan
-
-### Setup and Evidence Record
-
-1. Record the tested commit, tester, date, operating system and any changed gameplay configuration.
-2. From `source`, launch the game with `./gradlew desktop:run` and start a new game.
-3. In **Dungeon Selection**, use the fourth bookshelf, `dungeonFourShelf`, at tile `(20, 6)`. In the documented [room configuration][test-room-config], it leads to `finalBossRoom`, which spawns `FINAL_BOSS` at `(20, 20)`.
-4. Keep the default configuration for the baseline run and record the equipped weapon and active player effects.
-
-**Record status: awaiting recorded manual results.** The table specifies expected behaviour. Each completed case must record the actual result, Pass/Fail, tester/date, tested commit and evidence link. A defect should link to its issue and subsequent retest.
-
-Use a video with timestamps for the multi-stage progression and combat sequences. Short screenshots can supplement checks of static presentation.
 
 ### Gameplay Cases
 
@@ -388,10 +333,6 @@ Use a video with timestamps for the multi-stage progression and combat sequences
 | M11 — Room completion integration | During a complete encounter, inspect the room manager at its `roomCleared` trigger using the debugger. | Completion is reached after the peaceful transformation through `finalBossEncounterCompleted`. The boss is removed from `activeEnemies`; the default boss-only room is cleared while Grandpa remains alive. | Awaiting record. |
 
 
-The integration inspection in M11 refers to [EnemyManagerComponent][test-room-manager]. The current Final Boss room has no configured exit, so room completion is checked through its state/event rather than an exit opening.
-
-For each gameplay run, also record whether warnings are distinguishable from active penalties, whether the player and attacks remain visible, and whether the later statue cadence leaves a usable opportunity to dodge. Record observed problems and the resulting design decision.
-
 ## Current Sprint Scope and Future Work
 
 The merged implementation includes all three stages, shared status-effect integration, the statue and tornado finale, player feedback and ending dialogue functionality.
@@ -407,11 +348,6 @@ Tornado damage and further combat balance tuning are deferred to a later sprint.
 
 Stage 3 still coordinates several mechanics in one controller, so changes to its timings or cleanup can affect multiple behaviours. Further extraction should preserve the existing state and lifecycle contracts and their regression tests.
 
-### Maintaining the Test Plan
-
-When timings, health thresholds, weapon interactions or room geometry change, rerun the affected regression tests and repeat the corresponding manual cases. Run the full suite before final integration.
-
-Keep the original failing scenario when fixing a defect, add or update the smallest useful regression test, and record the retest against the fixing commit. This preserves a repeatable basis for later sprint evaluation.
 
 ## Assets and Attribution
 
@@ -441,61 +377,4 @@ Earlier implementation notes include intermediate tuning and validation results.
 
 ## AI Assistance and Review Status
 
-ChatGPT (Codex) assisted with parts of the Final Boss implementation and regression tests, and with comparing code, feature-ticket content, PRs and CI evidence to draft and organise this wiki. It also produced the Chinese translation for review. Relevant implementation and test changes are tracked in [PR #161](https://github.com/UQcsse3200/2026-studio-4/pull/161).
-
-The documentation was checked against the linked `521e21b` implementation and existing test assertions. The cited CI run supplies automated execution evidence. Eden remains responsible for reviewing the wording, confirming contribution boundaries and supplying actual manual-test records before submission.
-
-The Sprint 2 SAF AI disclosure should retain the actual prompts/interactions, incorporated outputs, relevant commits or PRs, and verification performed. This wiki summary supplements that record.
-
-Items requiring completion during review:
-
-* **TODO-MANUAL:** replace the awaiting-record entries with actual results, dates, tested commits and video or screenshot links.
-* **TODO-ASSET:** complete the missing source and licence records identified in the asset table.
-* **TODO-AI:** complete the SAF AI-use records and final review/sign-off required by the course.
-* **Coverage evidence:** if reporting a numerical percentage, attach the corresponding full-suite JaCoCo evidence and identify its revision.
-
-[fb-factory]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/entities/factories/FinalBossFactory.java
-[fb-stage-three]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageThreeComponent.java
-[fb-phases]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/components/boss/FinalBossPhaseControllerComponent.java
-[fb-room-manager]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/components/rooms/EnemyManagerComponent.java
-[fb-events-engine]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/events/EventHandler.java
-[fb-player-petrification]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/components/player/PlayerPetrificationComponent.java
-[fb-dialogue]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/components/boss/FinalBossEndingDialogueComponent.java
-[fb-boss-petrification]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/components/boss/FinalBossPetrificationComponent.java
-[fb-event-names]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/components/boss/FinalBossEvents.java
-[fb-player-factory]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/entities/factories/PlayerFactory.java
-[fb-player-actions]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/components/player/PlayerActions.java
-[fb-collision-test]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossStatueCollisionTest.java
-[test-phase]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossPhaseControllerComponentTest.java
-[test-health]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossHealthProgressionTest.java
-[test-entrance]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossStageOneEntranceTest.java
-[test-damage]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossDamageControllerComponentTest.java
-[test-summons]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossExplosiveSummonComponentTest.java
-[test-petrification]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossPetrificationStatusTest.java
-[test-petrification-flash]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/player/PlayerPetrificationFlashTest.java
-[test-damage-flash]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/player/PlayerDamageFlashComponentTest.java
-[test-volley]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossStageThreeVolleyTest.java
-[test-stage-three]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossStageThreeComponentTest.java
-[test-player-actions]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/player/PlayerActionsTest.java
-[test-evade]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossStatueEvadeTest.java
-[test-collision]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossStatueCollisionTest.java
-[test-slam]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossStageThreeSlamTest.java
-[test-jump]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/player/PlayerJumpTest.java
-[test-spacing]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossStatueSpacingTest.java
-[test-cross-spacing]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossTornadoSpacingIntegrationTest.java
-[test-tornado]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossTornadoControllerTest.java
-[test-tornado-integration]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossTornadoIntegrationTest.java
-[test-return]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossGrandpaReturnTest.java
-[test-assets]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossStageThreeAssetsTest.java
-[test-room-config]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/assets/configs/rooms.json
-[test-room-manager]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/components/rooms/EnemyManagerComponent.java
-[test-petrification-notes]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/docs/final-boss-petrification-status.md
-[test-workflow]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/.github/workflows/game_tests.yaml
-[test-build]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/build.gradle
-[design-feedback]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/docs/final-boss-feedback-tuning.md
-[design-tornado]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/docs/final-boss-tornado-finale.md
-[asset-manifest]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/assets/images/final-boss/ASSETS.md
-[asset-grandpa-license]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/assets/images/final-boss/grandpa-license.txt
-[asset-tornado]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/assets/images/final-boss/stage3/TORNADO-ASSET.md
-[asset-stage-three]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/docs/final-boss-stage3.md
-[asset-visual-loader]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/components/boss/FinalBossVisualAssets.java
+ChatGPT (Codex) assisted with parts of the Final Boss implementation and regression tests, and with comparing code, feature-ticket content, PRs and CI evidence to draft and organise this wiki.
