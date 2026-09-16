@@ -349,7 +349,7 @@ Tornado damage and further combat balance tuning are deferred to a later sprint.
 Stage 3 still coordinates several mechanics in one controller, so changes to its timings or cleanup can affect multiple behaviours. Further extraction should preserve the existing state and lifecycle contracts and their regression tests.
 
 
-## Assets and Attribution
+## Art resources
 
 - [Pixel Holy Spell Effect 32x32 Pack 3](https://bdragon1727.itch.io/pixel-holy-spell-effect-32x32-pack-3)
 - [Frostmere Depths — Pixel Art Ice Tiles & Enemies Asset Pack (32x32)](https://domecore.itch.io/frostmere-depths-pixel-art-ice-tiles-enemies-asset-pack-32x32)
