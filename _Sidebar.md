@@ -110,6 +110,7 @@
 </details>
 
 [UI](UI)
+ * [Inventory UI](https://github.com/UQcsse3200/2026-studio-4/wiki/Inventory-UI)
 
 [Animations](Animations)
 
