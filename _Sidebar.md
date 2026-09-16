@@ -61,6 +61,7 @@
   * [Bow](Bow)
   * [Rendering](Weapon-Rendering)
   * [Test Plan](Weapons-Test-Plan)
+  * [Upgrading Weapons](Weapons-Upgrade)
 </details>
 
 <details>
