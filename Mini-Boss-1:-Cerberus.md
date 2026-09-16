@@ -85,7 +85,12 @@ The component checks whether the player’s centre is inside the mist. Entering 
 
 The cooldown restarts when the mist expires. Head death, player death or component disposal clears an active mist and releases any current occupancy.
 
-**Pending dependency**: integration with Bob’s slow and increased incoming damage system. The mist component currently does not apply these stat changes itself.
+While the player remains inside the mist, `PlayerCerberusMistDebuffComponent` applies two shared status effects:
+
+- Movement speed is multiplied by `0.5`.
+- Incoming damage is doubled.
+
+The effects are removed immediately when the player leaves the mist, the mist expires, the left head dies, the player dies, or the player debuff component is disposed. Re-entering the same mist does not stack the effects.
 
 ### Middle Head: Lunge and Bite
 
@@ -247,6 +252,8 @@ CerberusEnrageVisualComponentTest | Aura activation, independent death and dispo
 CerberusAnimationControllerTest | Default and attack animation selection.
 ChainRestrictionComponentTest | Tether boundary behaviour.
 HeadAttachmentComponentTest | Relative head positioning.
+CerberusMistSlowEffectTest | Verifies that mist slows only movement speed.
+PlayerCerberusMistDebuffComponentTest | Verifies slow, doubled incoming damage, immediate cleanup, no stacking and independent mist sources.
 CerberusTest | Factory and entity component setup.
 
 From the source directory on Windows PowerShell:
