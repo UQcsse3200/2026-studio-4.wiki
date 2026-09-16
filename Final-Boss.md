@@ -271,3 +271,158 @@ Stage 3 still coordinates several mechanics in one controller, so changes to its
 [fb-player-factory]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/entities/factories/PlayerFactory.java
 [fb-player-actions]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/components/player/PlayerActions.java
 [fb-collision-test]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossStatueCollisionTest.java
+
+## Testing Strategy
+
+Testing combines automated component tests, integration tests using real game components and Box2D, and the manual gameplay plan below. The evidence refers to [main `521e21b`](https://github.com/UQcsse3200/2026-studio-4/commit/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8), merged through [PR #161](https://github.com/UQcsse3200/2026-studio-4/pull/161) on 16 September 2026.
+
+### Mocking and Repeatable Test Conditions
+
+JUnit tests use Mockito to control dependencies while exercising the behaviour under test:
+
+* **Controlled time:** mocked `GameTime` supplies specific timestamps and frame durations. Tests can check warning expiry, cooldowns and transitions without waiting for real time.
+* **Controlled collaborators:** phase and movement mocks select the required stage or isolate movement commands. Stage 1 entrance tests also use a scoped static factory mock to create simple summon entities while testing the real stage controller.
+* **Interaction verification:** `verify(..., times(1))` checks that completion is submitted once. `ArgumentCaptor` checks the movement impulses requested during petrification and after recovery; this verifies the commands sent to physics.
+* **Real physics with observation:** `spy(new PhysicsEngine())` retains real Box2D behaviour while allowing checks that a collision callback schedules removal and that body destruction occurs after the world unlocks.
+
+The petrification integration tests retain the real Boss petrification component, player adapter, combat stats and shared status-effect controller. Separate collision and movement tests run actual physics steps. See the [petrification tests][test-petrification], [Stage 1 entrance tests][test-entrance] and [statue collision test][test-collision].
+
+### Test Design
+
+The suite includes:
+
+* **Boundary cases:** updates immediately before and after timing thresholds; health just above a phase threshold and an oversized hit that reaches its floor.
+* **Negative and repeated inputs:** zero or negative statue damage, repeated contacts from the same attack source, and repeated completion or cleanup requests.
+* **Lifecycle cases:** player defeat, disposal, stage changes, interrupted attacks and preservation of effects or control locks owned by another component.
+* **Spatial cases:** camera edges, walls, crossing routes, blocked destinations and long frames. Statue movement tests use fixed seeds, including 7, 31 and 2026, and check movement and separation over multiple physics updates.
+
+For example, [FinalBossHealthProgressionTest][test-health] uses 1,000 maximum HP to check percentage-based progression: Stage 2 remains active at 601 HP, an oversized hit stops at 600, and the later Stage 3 hit stops at 200. This checks that progression scales with maximum health.
+
+## Automated Regression Tests
+
+The following groups identify the behaviour checked by existing test code. The CI result is recorded separately below.
+
+| Area | Behaviour checked | Test evidence |
+| --- | --- | --- |
+| Shared progression | Ordered phases, rejection of stale completion, protected transitions and health floors under oversized damage | [Phase controller][test-phase]; [health progression][test-health] |
+| Stage 1 sequence and protection | Entrance before spawning, wave counts, full break duration, 80% handover, shield behaviour and capped vulnerability | [Entrance][test-entrance]; [damage controller][test-damage] |
+| Explosive summons | Warning delay, explosion radius, ranged-triggered detonation, removal once and interactions with invisibility | [Explosive summons][test-summons] |
+| Petrification | Harmless warning period, position at expiry, slowdown and recovery, refresh without stacking, preservation of other effects and cleanup | [Status integration][test-petrification] |
+| Player feedback | Petrification blinking follows the effect lifetime; ordinary damage flashing responds to actual health loss | [Petrification flash][test-petrification-flash]; [damage flash][test-damage-flash] |
+| Stage 3 ice and freeze | Three-projectile fans, two-volley recovery, interrupted sequences, one strike, thaw and control-lock ownership | [Volley tests][test-volley]; [Stage 3 tests][test-stage-three]; [player actions][test-player-actions] |
+| Statue hits and evasion | Ten accepted hits, duplicate-source rejection, evasion on every third hit, interrupted slams and safe deferred physics changes | [Stage 3 tests][test-stage-three]; [evade tests][test-evade]; [collision test][test-collision] |
+| Slams and jumping | Shared attack cadence, one ring contact, long-frame crossing, correctly timed jumps, recovery and restoration of dash | [Slam tests][test-slam]; [player jump tests][test-jump] |
+| Actor movement and spacing | Actual statue movement, wall and route checks, camera containment, and moving statues and tornadoes together | [Statue spacing][test-spacing]; [combined spacing][test-cross-spacing] |
+| Tornado lifecycle | Four-remnant cap including queued spawns, pursuit and release, blocked-spawn retries, final dissolution and cleanup | [Tornado controller][test-tornado]; [Stage 3 integration][test-tornado-integration] |
+| Peaceful return | Return near the player's latest position, camera and obstacle handling, living invulnerable Grandpa and one completion notification | [Grandpa return][test-return]; [Stage 3 tests][test-stage-three] |
+| Assets | Texture loading, frame slicing within sheet bounds and selective tornado-background transparency | [Asset tests][test-assets] |
+
+### Regression Evidence Informing a Revision
+
+The [petrification implementation note][test-petrification-notes] records that the overlap regression failed against the earlier implementation and passed after the warning-timing fix. The corrected behaviour waits for the previous penalty to expire before starting another warning.
+
+`previousPenaltyShouldExpireBeforeNextWarningStarts()` preserves this case with a deliberately shortened cooldown. This protects the design requirement that the player can respond to a new warning without an earlier petrification penalty still active.
+
+Other regression cases protect the related integration decisions: effect removal preserves unrelated buffs, releasing freeze preserves other control locks, and physics callbacks defer unsafe body changes.
+
+## Verified CI Evidence
+
+The [Game Unit Tests run](https://github.com/UQcsse3200/2026-studio-4/actions/runs/35076923224) completed successfully on 16 September 2026 for `521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8`. Its **Run Unit Tests** step passed using JDK 21 and `./gradlew test` from the `source` directory. See the [workflow definition][test-workflow].
+
+This is automated-suite evidence for the merged revision. Visual readability, difficulty and complete gameplay interaction are evaluated through the manual plan below. Numerical coverage should be reported from an identified JaCoCo report for the same revision; CI success alone does not establish a coverage percentage.
+
+## Reproducing Automated Tests
+
+Use JDK 21 and run these commands from the repository's `source` directory.
+
+Run the full suite, as in CI:
+
+```bash
+./gradlew test
+```
+
+For focused work on the Final Boss and affected player behaviour:
+
+```bash
+./gradlew :core:test \
+  --tests '*FinalBoss*' \
+  --tests '*PlayerPetrificationFlashTest' \
+  --tests '*PlayerDamageFlashComponentTest' \
+  --tests '*PlayerJumpTest' \
+  --tests '*PlayerActionsTest'
+```
+
+The [core Gradle configuration][test-build] generates a JaCoCo report after testing. From `source`, inspect:
+
+* Test results: `core/build/reports/tests/test/index.html`.
+* Coverage report: `core/build/reports/jacoco/test/html/index.html`.
+
+Use the report from the full suite when recording overall coverage. A focused run produces evidence for its selected tests. Record the commit and command with any report or screenshot.
+
+## Manual Gameplay Test Plan
+
+### Setup and Evidence Record
+
+1. Record the tested commit, tester, date, operating system and any changed gameplay configuration.
+2. From `source`, launch the game with `./gradlew desktop:run` and start a new game.
+3. In **Dungeon Selection**, use the fourth bookshelf, `dungeonFourShelf`, at tile `(20, 6)`. In the documented [room configuration][test-room-config], it leads to `finalBossRoom`, which spawns `FINAL_BOSS` at `(20, 20)`.
+4. Keep the default configuration for the baseline run and record the equipped weapon and active player effects.
+
+**Record status: awaiting recorded manual results.** The table specifies expected behaviour. Each completed case must record the actual result, Pass/Fail, tester/date, tested commit and evidence link. A defect should link to its issue and subsequent retest.
+
+Use a video with timestamps for the multi-stage progression and combat sequences. Short screenshots can supplement checks of static presentation.
+
+### Gameplay Cases
+
+| ID | Steps | Expected result | Recorded result / evidence |
+| --- | --- | --- | --- |
+| M1 — Stage 1 progression | Observe the entrance, clear the first wave, attack during the break, then clear the second wave. | Transformation and casting precede combat; waves contain 8 and 16 summons. The break lasts seven seconds, damage is reduced and health stays at or above 90%. Wave 2 completion sets health to 80% and starts the protected handover. | Awaiting record. |
+| M2 — Escape the warning | In Wave 2, leave the flashing red circle before it ends. Return to the old location after resolution. | The circle stays at its captured position. No petrification penalty occurs during the warning or after this successful escape. | Awaiting record. |
+| M3 — Receive and recover from petrification | Remain inside a warning until expiry, then move while observing the player and stat display. Wait for recovery and the next warning. | The warning itself causes no slowdown. On resolution, movement is halved for two seconds and the player blinks red. Speed and feedback recover; the next warning does not overlap the previous penalty. | Awaiting record. |
+| M4 — Stage 2 handover | Observe charge and recovery behaviour, then continue attacking until the 60% threshold. | Stage 2 has attack and stationary recovery periods. At 60%, its charge is cancelled; the protected handover precedes Stage 3 ice combat. | Awaiting record. |
+| M5 — Ice sequence | Observe two volleys and recovery. In a separate cycle, allow an ice projectile to hit and attempt movement and new attacks. | Each fan contains three projectiles. Recovery follows two volleys. Freeze blocks new actions; the teleport sequence attempts one strike, releases freeze on an in-range strike and retreats. | Awaiting record. |
+| M6 — Statue hit counting | Reach 20% Boss health. After the charge, use separated weapon attacks on one statue and record accepted hits. | Five statues appear. Accepted hits 3, 6 and 9 request evasion; hit 10 breaks the statue. Evasion preserves its remaining hit count. | Awaiting record. |
+| M7 — Jump and shockwaves | During the statue wave, compare standing on the ground when a ring reaches the player with jumping early enough to clear its edge. Continue moving and attacking while airborne. | SPACE performs a jump. A grounded ring contact applies damage once; a sufficiently high jump avoids it. Landing inside an already-passed ring does not cause a delayed hit. | Awaiting record. |
+| M8 — Tornadoes and escalation | Break the first four statues one at a time. Observe survivors, then approach and move away from a tornado. Move near camera edges and other actors. | Up to four tornadoes appear, subject to clear spawn space. Survivors gather gradually and attack more frequently. Tornadoes wander, pursue nearby players and release distant targets; they apply no contact damage in Sprint 2. Movement remains readable and avoids obstacles where space permits. | Awaiting record. |
+| M9 — Peaceful ending | Break the last statue near a camera edge, observe the return, then advance all dialogue using Continue or Enter. | No fifth tornado appears. Existing tornadoes stop and dissolve; rings and shake clear. Grandpa returns nearby, visible, alive and invulnerable. Dialogue completes and controls become usable; SPACE returns to dash. | Awaiting record. |
+| M10 — Defeat and restart | During the statue wave with tornadoes present, allow player defeat, then restart and begin a new encounter. | Old hazards, jump mode, feedback and Boss-owned control locks do not carry into the new encounter. The new Boss starts its normal entrance sequence. | Awaiting record. |
+| M11 — Room completion integration | During a complete encounter, inspect the room manager at its `roomCleared` trigger using the debugger. | Completion is reached after the peaceful transformation through `finalBossEncounterCompleted`. The boss is removed from `activeEnemies`; the default boss-only room is cleared while Grandpa remains alive. | Awaiting record. |
+
+The integration inspection in M11 refers to [EnemyManagerComponent][test-room-manager]. The current Final Boss room has no configured exit, so room completion is checked through its state/event rather than an exit opening.
+
+For each gameplay run, also record whether warnings are distinguishable from active penalties, whether the player and attacks remain visible, and whether the later statue cadence leaves a usable opportunity to dodge. Record observed problems and the resulting design decision.
+
+## Maintaining the Test Plan
+
+When timings, health thresholds, weapon interactions or room geometry change, rerun the affected regression tests and repeat the corresponding manual cases. Run the full suite before final integration.
+
+Keep the original failing scenario when fixing a defect, add or update the smallest useful regression test, and record the retest against the fixing commit. This preserves a repeatable basis for later sprint evaluation.
+
+*ChatGPT (Codex) assisted with drafting this testing documentation from the linked code and CI evidence. Manual results and evidence links must be supplied from the actual test runs and included in the Sprint 2 SAF where applicable.*
+
+[test-phase]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossPhaseControllerComponentTest.java
+[test-health]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossHealthProgressionTest.java
+[test-entrance]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossStageOneEntranceTest.java
+[test-damage]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossDamageControllerComponentTest.java
+[test-summons]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossExplosiveSummonComponentTest.java
+[test-petrification]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossPetrificationStatusTest.java
+[test-petrification-flash]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/player/PlayerPetrificationFlashTest.java
+[test-damage-flash]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/player/PlayerDamageFlashComponentTest.java
+[test-volley]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossStageThreeVolleyTest.java
+[test-stage-three]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossStageThreeComponentTest.java
+[test-player-actions]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/player/PlayerActionsTest.java
+[test-evade]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossStatueEvadeTest.java
+[test-collision]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossStatueCollisionTest.java
+[test-slam]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossStageThreeSlamTest.java
+[test-jump]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/player/PlayerJumpTest.java
+[test-spacing]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossStatueSpacingTest.java
+[test-cross-spacing]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossTornadoSpacingIntegrationTest.java
+[test-tornado]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossTornadoControllerTest.java
+[test-tornado-integration]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossTornadoIntegrationTest.java
+[test-return]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossGrandpaReturnTest.java
+[test-assets]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/test/com/csse3200/game/components/boss/FinalBossStageThreeAssetsTest.java
+[test-room-config]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/assets/configs/rooms.json
+[test-room-manager]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/src/main/com/csse3200/game/components/rooms/EnemyManagerComponent.java
+[test-petrification-notes]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/docs/final-boss-petrification-status.md
+[test-workflow]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/.github/workflows/game_tests.yaml
+[test-build]: https://github.com/UQcsse3200/2026-studio-4/blob/521e21b69cd6ea1b5d7b6432a7711308fdfa3ad8/source/core/build.gradle
