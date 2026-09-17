@@ -5,7 +5,7 @@ This test plan covers the Weapons feature team's work across the sprint:
 - The shared weapon pipeline — stats, cooldown, damage scaling, and hitbox spawning ([Weapons](Weapons)).
 - The three weapons: [Knife](Knife), [Sword](Sword), and [Bow](Bow).
 - Weapon sprite rendering ([Weapon Rendering](Weapon-Rendering)).
-- [Weapon Upgrades](Weapon-Upgrades) — the shared upgrade system, and each weapon's heavy attack on `K`.
+- [Weapon Upgrades](Weapon-Upgrades) — the shared upgrade system, each weapon's heavy attack on `K`, and its upgraded sprite.
 - The fix for the game crashing when a weapon hitbox killed an enemy ([#56](https://github.com/UQcsse3200/2026-studio-4/pull/56)).
 
 Testing is divided into **automated unit tests** (what the code must do) and **manual gameplay tests** (what the player must see and feel). Every behaviour listed in the automated plan is enforced by a test in the repository — the test class is named above each table.
@@ -25,7 +25,87 @@ cd source
 ./gradlew :core:test
 ```
 
-Last verified run: 17 Sept 2026 on `main` (`28df7ba4`) — **1127 tests, 0 failures** across the whole project.
+Coverage is written to `source/core/build/reports/jacoco/test/html/index.html` by:
+
+```bash
+cd source
+./gradlew :core:jacocoTestReport
+```
+
+---
+
+# Coverage
+
+Last verified run: **17 Sept 2026** on `task/126-bow-sprite-change` — **1178 tests, 0 failures** project-wide, of which **184 tests across 17 classes** cover weapons.
+
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=UQcsse3200_2026-studio-4&metric=alert_status)](https://sonarcloud.io/project/overview?id=UQcsse3200_2026-studio-4)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=UQcsse3200_2026-studio-4&metric=coverage)](https://sonarcloud.io/component_measures?id=UQcsse3200_2026-studio-4&metric=coverage)
+
+Reference: **[SonarCloud project overview](https://sonarcloud.io/project/overview?id=UQcsse3200_2026-studio-4)** · **[coverage by component](https://sonarcloud.io/component_measures?id=UQcsse3200_2026-studio-4&metric=coverage)**
+
+The badges above are project-wide. The figures below are the weapons code only.
+
+## Per-file coverage
+
+Figures are from a local JaCoCo run of this branch, which is the same measurement SonarCloud consumes. SonarCloud's own published figures lag by one analysis until this branch is merged. Each file links to its SonarCloud measures page.
+
+| File | Lines | Line coverage | Branch coverage |
+|---|---|---|---|
+| [`weapons/WeaponComponent.java`](https://sonarcloud.io/component_measures?id=UQcsse3200_2026-studio-4&metric=coverage&selected=UQcsse3200_2026-studio-4%3Acore%2Fsrc%2Fmain%2Fcom%2Fcsse3200%2Fgame%2Fcomponents%2Fweapons%2FWeaponComponent.java) | 45 | 95.6% | 94.1% |
+| [`weapons/WeaponStatsComponent.java`](https://sonarcloud.io/component_measures?id=UQcsse3200_2026-studio-4&metric=coverage&selected=UQcsse3200_2026-studio-4%3Acore%2Fsrc%2Fmain%2Fcom%2Fcsse3200%2Fgame%2Fcomponents%2Fweapons%2FWeaponStatsComponent.java) | 40 | 100.0% | 100.0% |
+| [`weapons/WeaponUpgradeComponent.java`](https://sonarcloud.io/component_measures?id=UQcsse3200_2026-studio-4&metric=coverage&selected=UQcsse3200_2026-studio-4%3Acore%2Fsrc%2Fmain%2Fcom%2Fcsse3200%2Fgame%2Fcomponents%2Fweapons%2FWeaponUpgradeComponent.java) | 24 | 100.0% | 100.0% |
+| [`weapons/WeaponUpgradeStats.java`](https://sonarcloud.io/component_measures?id=UQcsse3200_2026-studio-4&metric=coverage&selected=UQcsse3200_2026-studio-4%3Acore%2Fsrc%2Fmain%2Fcom%2Fcsse3200%2Fgame%2Fcomponents%2Fweapons%2FWeaponUpgradeStats.java) | 4 | 100.0% | 100.0% |
+| [`weapons/SwordWeaponComponent.java`](https://sonarcloud.io/component_measures?id=UQcsse3200_2026-studio-4&metric=coverage&selected=UQcsse3200_2026-studio-4%3Acore%2Fsrc%2Fmain%2Fcom%2Fcsse3200%2Fgame%2Fcomponents%2Fweapons%2FSwordWeaponComponent.java) | 42 | 100.0% | 60.0% |
+| [`weapons/KnifeWeaponComponent.java`](https://sonarcloud.io/component_measures?id=UQcsse3200_2026-studio-4&metric=coverage&selected=UQcsse3200_2026-studio-4%3Acore%2Fsrc%2Fmain%2Fcom%2Fcsse3200%2Fgame%2Fcomponents%2Fweapons%2FKnifeWeaponComponent.java) | 87 | 100.0% | 100.0% |
+| [`weapons/BowWeaponComponent.java`](https://sonarcloud.io/component_measures?id=UQcsse3200_2026-studio-4&metric=coverage&selected=UQcsse3200_2026-studio-4%3Acore%2Fsrc%2Fmain%2Fcom%2Fcsse3200%2Fgame%2Fcomponents%2Fweapons%2FBowWeaponComponent.java) | 34 | 100.0% | 100.0% |
+| [`weapons/SweepComponent.java`](https://sonarcloud.io/component_measures?id=UQcsse3200_2026-studio-4&metric=coverage&selected=UQcsse3200_2026-studio-4%3Acore%2Fsrc%2Fmain%2Fcom%2Fcsse3200%2Fgame%2Fcomponents%2Fweapons%2FSweepComponent.java) | 25 | 100.0% | 100.0% |
+| [`weapons/FollowComponent.java`](https://sonarcloud.io/component_measures?id=UQcsse3200_2026-studio-4&metric=coverage&selected=UQcsse3200_2026-studio-4%3Acore%2Fsrc%2Fmain%2Fcom%2Fcsse3200%2Fgame%2Fcomponents%2Fweapons%2FFollowComponent.java) | 16 | 100.0% | 100.0% |
+| [`weapons/ProjectileComponent.java`](https://sonarcloud.io/component_measures?id=UQcsse3200_2026-studio-4&metric=coverage&selected=UQcsse3200_2026-studio-4%3Acore%2Fsrc%2Fmain%2Fcom%2Fcsse3200%2Fgame%2Fcomponents%2Fweapons%2FProjectileComponent.java) | 36 | 88.9% | 75.0% |
+| [`weapons/LifetimeComponent.java`](https://sonarcloud.io/component_measures?id=UQcsse3200_2026-studio-4&metric=coverage&selected=UQcsse3200_2026-studio-4%3Acore%2Fsrc%2Fmain%2Fcom%2Fcsse3200%2Fgame%2Fcomponents%2Fweapons%2FLifetimeComponent.java) | 29 | 69.0% | 50.0% |
+| [`weapons/WeaponSelectionComponent.java`](https://sonarcloud.io/component_measures?id=UQcsse3200_2026-studio-4&metric=coverage&selected=UQcsse3200_2026-studio-4%3Acore%2Fsrc%2Fmain%2Fcom%2Fcsse3200%2Fgame%2Fcomponents%2Fweapons%2FWeaponSelectionComponent.java) | 22 | 100.0% | 100.0% |
+| [`weapons/WeaponAssetsComponent.java`](https://sonarcloud.io/component_measures?id=UQcsse3200_2026-studio-4&metric=coverage&selected=UQcsse3200_2026-studio-4%3Acore%2Fsrc%2Fmain%2Fcom%2Fcsse3200%2Fgame%2Fcomponents%2Fweapons%2FWeaponAssetsComponent.java) | 10 | 100.0% | 50.0% |
+| [`factories/HitboxFactory.java`](https://sonarcloud.io/component_measures?id=UQcsse3200_2026-studio-4&metric=coverage&selected=UQcsse3200_2026-studio-4%3Acore%2Fsrc%2Fmain%2Fcom%2Fcsse3200%2Fgame%2Fentities%2Ffactories%2FHitboxFactory.java) | 41 | 100.0% | 100.0% |
+| [`factories/HitboxSpec.java`](https://sonarcloud.io/component_measures?id=UQcsse3200_2026-studio-4&metric=coverage&selected=UQcsse3200_2026-studio-4%3Acore%2Fsrc%2Fmain%2Fcom%2Fcsse3200%2Fgame%2Fentities%2Ffactories%2FHitboxSpec.java) | 49 | 100.0% | 88.9% |
+| [`rendering/RotatingTextureRenderComponent.java`](https://sonarcloud.io/component_measures?id=UQcsse3200_2026-studio-4&metric=coverage&selected=UQcsse3200_2026-studio-4%3Acore%2Fsrc%2Fmain%2Fcom%2Fcsse3200%2Fgame%2Frendering%2FRotatingTextureRenderComponent.java) | 26 | 100.0% | 100.0% |
+| [`commands/UpgradeCommand.java`](https://sonarcloud.io/component_measures?id=UQcsse3200_2026-studio-4&metric=coverage&selected=UQcsse3200_2026-studio-4%3Acore%2Fsrc%2Fmain%2Fcom%2Fcsse3200%2Fgame%2Fui%2Fterminal%2Fcommands%2FUpgradeCommand.java) | 17 | 100.0% | 100.0% |
+| [`commands/WeaponCommand.java`](https://sonarcloud.io/component_measures?id=UQcsse3200_2026-studio-4&metric=coverage&selected=UQcsse3200_2026-studio-4%3Acore%2Fsrc%2Fmain%2Fcom%2Fcsse3200%2Fgame%2Fui%2Fterminal%2Fcommands%2FWeaponCommand.java) | 11 | 100.0% | 75.0% |
+
+**Aggregate across all 18 classes** (JaCoCo, `source/core/build/reports/jacoco/test/html/index.html`):
+
+| Counter | Covered | Missed | Coverage |
+|---|---|---|---|
+| Instructions | 2389 | 46 | **98.1%** |
+| Branches | 211 | 21 | **90.9%** |
+| Lines | 543 | 15 | **97.3%** |
+| Methods | 149 | 2 | **98.7%** |
+| Classes | 18 | 0 | **100.0%** |
+
+Every weapon class, the upgrade system, the hitbox factory and both terminal commands are at 100% line coverage. The gaps are listed under [Known coverage gaps](#known-coverage-gaps).
+
+## Tests per class
+
+| Test class | Tests |
+|---|---|
+| `WeaponStatsComponentTest` | 21 |
+| `WeaponComponentTest` | 20 |
+| `KnifeWeaponComponentTest` | 20 |
+| `SwordWeaponComponentTest` | 19 |
+| `HitboxFactoryTest` | 17 |
+| `WeaponUpgradeComponentTest` | 12 |
+| `SweepComponentTest` | 11 |
+| `BowWeaponComponentTest` | 10 |
+| `ProjectileComponentTest` | 9 |
+| `RotatingTextureRenderComponentTest` | 8 |
+| `FollowComponentTest` | 8 |
+| `UpgradeCommandTest` | 7 |
+| `LifetimeComponentTest` | 7 |
+| `HitboxSpecTest` | 5 |
+| `WeaponSelectionComponentTest` | 4 |
+| `CollisionDisposalTest` | 3 |
+| `CollisionSpawnTest` | 3 |
+| **Total** | **184** |
+
+---
 
 # Automated Unit Test Plan
 
@@ -60,7 +140,9 @@ Every weapon shares the same stats, cooldown gate, and hitbox factory, so these 
 
 ## Weapon Upgrades
 
-An upgrade grants a weapon more light-attack damage, a heavy attack on `K`, and a longer shared cooldown when that heavy attack is used. Upgrade state lives on the player in `WeaponUpgradeComponent`, never in the weapon, so upgrading one weapon cannot buff another.
+An upgrade grants a weapon more light-attack damage, a heavy attack on `K`, a longer shared cooldown when that heavy attack is used, and a fancier sprite. Upgrade state lives on the player in `WeaponUpgradeComponent`, never in the weapon, so upgrading one weapon cannot buff another.
+
+Each upgraded sprite is an unedited crop of the same CC0 `steel-weapons.png` sheet, drawn at the same angle as the base sprite, with grid cells recorded in `core/assets/licenses/OPENGAMEART-ATTRIBUTION.md`.
 
 ### `WeaponUpgradeComponentTest`
 
@@ -71,7 +153,7 @@ An upgrade grants a weapon more light-attack damage, a heavy attack on `K`, and 
 | `shouldStayUpgradedWhenAppliedTwice` | Apply the same upgrade twice. | Applying is idempotent — no stacking. |
 | `shouldRevertUpgrade` / `shouldRevertBowUpgrade` | Turn an upgrade off. | The weapon returns to its unupgraded multipliers. |
 | `shouldNotAffectOtherWeapons` | Upgrade one weapon, then read the others. | Other weapons are untouched — the shared weapon stats are never modified. |
-| `shouldRejectWeaponWithoutUpgradeStats` | Upgrade a weapon with no upgrade defined. | Rejected rather than silently doing nothing. |
+| `shouldRejectWeaponWithoutUpgradeStats` | Upgrade a weapon with no upgrade defined (an explicit stats map with only the sword). | Rejected rather than silently doing nothing. |
 | `shouldTriggerEventOnlyWhenUpgradeStateChanges` | Apply, re-apply, then revert. | `weaponUpgraded` fires only on real changes — a hook for upgrade VFX. |
 | `shouldRejectNullStatsMap` / `shouldRejectNegativeUpgradeStats` | Construct with invalid values. | `IllegalArgumentException` is thrown. |
 
@@ -175,6 +257,7 @@ The bow's heavy attack fires three arrows at once: one along the aim direction a
 | `shouldFireThreeArrowsOnHeavyAttackWhenUpgraded` | Heavy attack while upgraded. | Three arrows spawn: one straight ahead and one 15° to each side. |
 | `shouldFireOnlySideArrowsWhenCentreSpawnBlockedOnHeavyAttack` | Heavy attack with the centre line blocked. | Each arrow is checked independently, so one blocked arrow does not cancel the other two. |
 | `shouldRevertToSprintOneBowWhenUpgradeRemoved` | Revert the upgrade, then fire. | Sprint 1 damage returns and `K` goes inert. |
+| `shouldUseTheBaseSpriteWhenNotUpgraded` / `shouldUseTheUpgradedSpriteForEveryArrowOnceUpgraded` | Check the sprite in each state. | The upgraded arrow is drawn for the single shot and for all three volley arrows, and the base sprite returns when reverted. |
 
 ### `ProjectileComponentTest`
 
@@ -280,6 +363,7 @@ Setup for every test below: run the game, open the debug terminal (`F1`), enter 
 | Aim is locked | Press `K`, then turn immediately. | All three strikes keep the direction faced when `K` was pressed. |
 | No sprite flash | Watch the player through the flurry. | No knife sprite appears on top of the player between strikes. |
 | Switching mid-combo | Press `K`, then change weapons on the hotbar straight away. | The remaining strikes never appear, including after switching back. |
+| Upgraded sprite on every strike | Watch a flurry while upgraded. | Both slashes and the finisher use the upgraded knife sprite, not just the stab. |
 | Upgraded sprite and revert | Compare the blade before and after `upgrade knife`, then run `upgrade knife off`. | The upgraded knife sprite is drawn while upgraded, and the base knife and inert `K` return afterwards. |
 
 ## Sword
@@ -308,7 +392,8 @@ Setup for every test below: run the game, open the debug terminal (`F1`), enter 
 | Heavy locked | Press `K` before upgrading. | The attack sound plays, but no arrow appears. |
 | Three-arrow volley | Run `upgrade bow`, then press `K`. | Three arrows fly out: one straight ahead and one angled to each side. |
 | Partly blocked volley | Heavy attack with a wall directly ahead. | The blocked arrow is skipped while the others still fly. |
-| Revert | Run `upgrade bow off`. | Single arrows return and `K` goes back to sound only. |
+| Upgraded sprite on every arrow | Fire `J` and `K` while upgraded. | The single shot and all three volley arrows use the upgraded arrow sprite, including the angled ones. |
+| Revert | Run `upgrade bow off`. | Single arrows with the base sprite return, and `K` goes back to sound only. |
 
 ## Rendering
 
@@ -317,6 +402,7 @@ Setup for every test below: run the game, open the debug terminal (`F1`), enter 
 | Sprite vs hitbox | Attack with `debug on`. | The sprite and the hitbox outline are independent: the outline is sized for collision, the sprite keeps its own square aspect ratio. |
 | Crisp pixel art | Attack in every direction and mid-sweep. | Sprites stay sharp at every angle (rotation happens at draw time, not by resampling the image). |
 | One sprite at a time | Spam attacks. | Old sprites disappear with their hitboxes; sprites never pile up. |
+| Upgraded sprites line up | Upgrade each weapon, then attack in every direction. | Upgraded sprites sit and rotate exactly like the base ones, since each is cut from the same sheet at the same angle. |
 | Abilities | Activate Invisibility, then attack with each weapon. | Weapon sprites, including every flurry strike and volley arrow, fade with the player. |
 
 ## Weapon Selection
@@ -324,7 +410,7 @@ Setup for every test below: run the game, open the debug terminal (`F1`), enter 
 | Test | Steps | Expected Result |
 |---|---|---|
 | Hotbar and terminal agree | Switch with the hotbar, then with `weapon <name>`. | Both change the same equipped weapon; only that weapon attacks. |
-| Upgrades are per weapon | Upgrade one weapon, then switch to another. | Each weapon keeps its own upgrade state; switching never grants or removes an upgrade. |
+| Upgrades are per weapon | Upgrade one weapon, then switch to another. | Each weapon keeps its own upgrade state and sprite; switching never grants or removes an upgrade. |
 | Cooldown is shared | Attack, then switch weapons immediately and attack again. | The shared cooldown still applies, so switching cannot be used to attack faster. |
 
 ## Stability
@@ -333,6 +419,20 @@ Setup for every test below: run the game, open the debug terminal (`F1`), enter 
 |---|---|---|
 | Kill on contact | Kill many enemies with each weapon, light and heavy, with and without `debug on`. | No Box2D crash when the killing blow lands. |
 | Split enemies | Hit a splitting enemy with a weapon. | It splits into two children without crashing, and the children die normally. |
+
+# Known Coverage Gaps
+
+Fifteen lines are uncovered, all of them defensive fallbacks or one untested attack axis:
+
+| Location | Uncovered | Why |
+|---|---|---|
+| `LifetimeComponent.removeNow()` | The whole method, plus the `expired` early return | The fallback used when no `EntityService` is registered. Every test and the game itself register one, so only the normal `runAfterUpdate` path is exercised. This is the largest gap in the feature. |
+| `ProjectileComponent.update()` / `onCollisionStart()` | Null-clock and paused-frame guards, and the "not my fixture" / "not a stopping layer" early returns | Guards against a missing clock, a paused game and collisions reported for other fixtures. The flight and wall-stop behaviour they protect is covered directly. |
+| `SwordWeaponComponent.spawnSweep()` | The vertical branch of the axis flip | `shouldSizeAndTransposeHitboxWithTheAttackAxis` only asserts a horizontal swing, so the transposed blade and reach for an up or down swing are never measured. Worth closing — the knife covers the same branch in both axes. |
+| `WeaponComponent.onWeaponAttack()` | The `!enabled` early return for the *light* attack | The heavy attack's equivalent guard is covered; the light one is only exercised through weapon selection rather than by a direct test. |
+| `HitboxSpec.visualScale()` / `visualOffset()` | The null branches of both setters | Clearing a visual override back to null never happens in production; the non-null paths are covered. |
+| `WeaponAssetsComponent.dispose()` | The null `ResourceService` branch | Guards disposal after the service is torn down. |
+| `WeaponCommand.action()` | Two branches of the equip guard | The missing-player and missing-selection paths; `WeaponSelectionComponentTest` covers equipping itself. |
 
 # Areas Not Covered by Automated Tests
 
