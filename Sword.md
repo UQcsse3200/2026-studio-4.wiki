@@ -52,3 +52,7 @@ Run the game, open the debug terminal (`F1`), type `weapon sword` and press Ente
 **Upgraded.** Reopen the terminal and type `upgrade sword` to apply the upgrade immediately — no pickup or shop needed. Attack with `J`: the same 90° arc, now drawn with the winged sprite and killing enemies in fewer hits. Press `K` while surrounded: the blade sweeps a full circle around the player, damaging enemies on every side, slowly enough to follow the whole turn. Press `J` straight after the spin and it is blocked until the longer cooldown ends.
 
 **Reverting.** Type `upgrade sword off` and attack again. The Sprint 1 blade, sprite and damage return, and `K` goes back to playing only the attack sound — confirming the upgrade is fully reversible and the base sword is untouched.
+
+
+**AI
+written using claude
