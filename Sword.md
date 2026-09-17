@@ -54,5 +54,6 @@ Run the game, open the debug terminal (`F1`), type `weapon sword` and press Ente
 **Reverting.** Type `upgrade sword off` and attack again. The Sprint 1 blade, sprite and damage return, and `K` goes back to playing only the attack sound — confirming the upgrade is fully reversible and the base sword is untouched.
 
 
-**AI
-written using claude
+## AI Declaration
+
+This page was written with LLM assistance (Claude Code on Opus 5), generated from the sword implementation and its test suite, and reviewed before publishing.
