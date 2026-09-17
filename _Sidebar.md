@@ -5,7 +5,7 @@
 <details>
   <summary>Team 2</summary>
 
-  * [Team 2 Test Plan Sprint 1](Team-2-test-plan-sprint-1)
+  * [Test Plan Sprint 2](test-plan-sprint-2)
 
 </details>
 
@@ -26,7 +26,7 @@
   * [PlayerStatsDisplay](Player-Stats-Display)
   * [PlayerAnimations](Player-Animations)
   * [Player Abilities and Status Effects](Player-Abilities-and-Status-Effects)
-  * [Team 2 Test Plan Sprint 1](Team-2-test-plan-sprint-1)
+  * [Team 2 Test Plan](Team-2-test-plan)
 
 </details>
 
