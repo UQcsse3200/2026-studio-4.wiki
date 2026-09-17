@@ -8,9 +8,9 @@
 |Giant Enemy: [Mummy](https://opengameart.org/content/mummies) {Egyptain} & [Cyclops](https://elthen.itch.io/2d-pixel-art-cyclops-sprites){Greek}|<img width="91" height="137" alt="image" src="https://github.com/user-attachments/assets/1335c475-bc41-4981-82e3-c2c807ac992d" /> <img width="90" height="150" alt="image" src="https://github.com/user-attachments/assets/dc910823-0bf3-4625-8ecf-488a23bde30d" />| 3 | Wanders slowly and then when near player chases at the same pace | 30 |`GiantEnemyConfig`, `NPCFactory`, `WanderTask`, `ChaseTask`, `EnemyAnimationController` |
 
 # Enemy Disposal
-All enemy types use `EnemyDeathComponent(hasDeathAnimation)`, the chase Enemy and flying enemy use `EnemyDeathComponent(hasDeathAnimation, isFlying)` to handle their death animations and disposal with the AITaskComponent and PhysicsMovementComponent. Bomb and Chase Enemies receive this component through `NPCFactory.createBaseNPC()`, while the Floating Demon receives it directly during creation.
+All NPC types (minibosses and small enemies) use `EnemyDeathComponent(hasDeathAnimation)`, the small enemies use `EnemyDeathComponent(hasDeathAnimation, isEnemy)` to handle their death animations and disposal with the AITaskComponent and PhysicsMovementComponent. 
 
-When `CombatStatsComponent` changes an enemy's health from above zero to zero, it triggers the `entityDied` event. `EnemyDeathComponent` listens for this event and triggers `dieAnimation`. The animation is then handled by `EnemyAnimationController`. Once the death animation finishes, the controller calls `ServiceLocator.getEntityService().scheduleDisposal(entity)` to safely remove the enemy.
+When `CombatStatsComponent` changes an enemy's health from above to zero, it triggers the `entityDied` event. `EnemyDeathComponent` listens for this event and triggers `dieAnimation`. The animation is then handled by `EnemyAnimationController`. Once the death animation finishes, the controller calls `ServiceLocator.getEntityService().scheduleDisposal(entity)` to safely remove the enemy.
 
 
 
