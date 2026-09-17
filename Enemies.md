@@ -12,7 +12,7 @@ All NPC types (minibosses and small enemies) use `EnemyDeathComponent(hasDeathAn
 
 When `CombatStatsComponent` changes an enemy's health from above to zero, it triggers the `entityDied` event. `EnemyDeathComponent` listens for this event and triggers `dieAnimation`. The animation is then handled by `EnemyAnimationController`. Once the death animation finishes, the controller calls `ServiceLocator.getEntityService().scheduleDisposal(entity)` to safely remove the enemy.
 
-<img width="1912" height="556" alt="image" src="https://github.com/user-attachments/assets/728542ce-6515-4abe-bda5-9297d73d083f" />
+<img width="1912" height="356" alt="image" src="https://github.com/user-attachments/assets/728542ce-6515-4abe-bda5-9297d73d083f" />
 
 
 
