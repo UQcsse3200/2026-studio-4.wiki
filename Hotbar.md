@@ -1,5 +1,3 @@
-# Hotbar
-
 ## Overview
 
 The hotbar is intended to allow players to maange their weapons and spells, and is independent of the inventory. Opening, closing, or changing inventory pages does not remove it. Inventory page handling remains the responsibility of `InventoryDisplay` and `InventoryActions`.
