@@ -37,5 +37,5 @@ Used JUnit testing and mostly got 100% coverage on instructions and branches
 
 3. Enemy health bar display -> When you start the game, go to any dungeon, enemy will spawn with its health bar and updates when get any damage
 4. When run the game you will find out the new MainMenuScreen 
-
+5. Player shield-> HUD display on the left bottom corner shows the bar of extra health provided, further getting deliberately hit by enemies shows how   both the shield options work.
 
