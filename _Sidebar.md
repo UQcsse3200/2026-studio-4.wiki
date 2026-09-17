@@ -77,6 +77,14 @@
 </details>
 
 <details>
+  <summary>Abilities & Spells</summary>
+
+  * [Test Plan](Abilities-&-Spells-Test-Plan)
+  * [Player Abilities and Status Effects](Player-Abilities-and-Status-Effects)
+  * [Status Effects](Status-Effects)
+</details>
+
+<details>
   <summary>Game Screens and Areas</summary>
 
   * [Game Screens](Game-Screens)
