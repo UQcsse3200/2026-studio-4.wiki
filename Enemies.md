@@ -12,6 +12,8 @@ All enemy types use `EnemyDeathComponent(hasDeathAnimation)`, the chase Enemy an
 When `CombatStatsComponent` changes an enemy's health from above zero to zero, it triggers the `entityDied` event. `EnemyDeathComponent` listens for this event and triggers `dieAnimation`. The animation is then handled by `EnemyAnimationController`. Once the death animation finishes, the controller calls `ServiceLocator.getEntityService().scheduleDisposal(entity)` to safely remove the enemy.
 
 
+
+
 # Extending Enemies
 
 New ground-based enemy types can be created by reusing `NPCFactory.createBaseNPC()`, which provides the common physics, movement, collision, hitbox, and death-handling components. A dedicated factory method can then add the new enemy's combat statistics, AI tasks, animations, and specialised behaviour components.
@@ -28,13 +30,10 @@ From the source directory, run the complete test suite:
 The enemy-specific unit and integration tests are listed in the Automated Verification section below.
 
 **2. Manual Verification**
-Ensure debug is on, to see the hitboxes collide and in rooms.json put `{ "type": "CHASE", "x": 6, "y": 22 },
-        { "type": "BOMB", "x": 8, "y": 21 }, { "type": "FLOATING_DEMON", "x": 8, "y": 21 }` to spawn in the enemies to test. 
 Launch the game and enter rooms containing the configured enemy types. Verify the following behaviours:
 
 * The Bomb Enemy wanders, chases the player, deals contact damage, and removes itself after colliding with the player.
-* The Chase Enemy follows the player and performs its telegraphed lunge attack.
-* On its first hit reaction, the original Chase Enemy is replaced by exactly two weaker children.
+* The Chase Enemy follows the player and performs its telegraphed lunge attack and is replaced by its children when killed
 * The split children do not split again when attacked.
 * The Floating Demon follows its triangular patrol route and fires three projectiles in a spread pattern.
 * Enemies play their death animations and are removed after their health reaches zero.
@@ -43,7 +42,7 @@ Launch the game and enter rooms containing the configured enemy types. Verify th
 
 # Current Status
 1. Implemented
-* Bomb Enemy, Chase Enemy, and Floating Demon creation through NPCFactory.
+* Bomb Enemy, Chase Enemy, Giant Enemy and Floating Demon creation through NPCFactory.
 * Room-configured enemy spawning and tracking through EnemyManagerComponent.
 * Enemy health, hit reactions, death events, death animations, and deferred disposal.
 * Chase Enemy lunge behaviour and split-on-hit behaviour.
@@ -63,6 +62,7 @@ The enemy implementation is covered by unit and integration tests, including:
 * RangedAttackTaskTest
 * BombEnemyTest
 * ChaseEnemyTest
+* GiantEnemyTest
 * FloatingDemonTest
 * FloatingDemonProjectileFactoryTest
 * CollisionSpawnTest
