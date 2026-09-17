@@ -1,6 +1,14 @@
 # Table of Contents
 [Home](./)
 
+## Test Plan
+<details>
+  <summary>Team 2</summary>
+
+  * [Team 2 Test Plan Sprint 1](Team-2-test-plan-sprint-1)
+
+</details>
+
 ## Features
 <details>
   <summary>Components</summary>
@@ -18,7 +26,8 @@
   * [PlayerStatsDisplay](Player-Stats-Display)
   * [PlayerAnimations](Player-Animations)
   * [Player Abilities and Status Effects](Player-Abilities-and-Status-Effects)
-  * [Team 2 Test Plan](Team-2-test-plan)
+  * [Team 2 Test Plan Sprint 1](Team-2-test-plan-sprint-1)
+
 </details>
 
 <details>
@@ -35,6 +44,7 @@
   <summary>Enemies</summary>
 
   * [Enemies](Enemies)
+  * [EnemyStatDisplay](Enemy-Stat-Display)
 </details>
 
 <details>
