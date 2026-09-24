@@ -1,5 +1,7 @@
 # Enemy Manager Component
 
+> **Current Room/item spawning contract:** [Spawning items from a room](Room-Item-Spawning) documents remote `items@1ec91e64` for draft PR #198, including explicit `spawnItem(...)` calls and automatic enemy drops. The reward-policy description below records an older baseline.
+
 ## Team 5 reward integration — remote items 9eb2186
 
 Current EnemyManager spawns configured room entries and tracks active enemy entities. The Team 5 integration accepts a defeat once per tracked entity, selects 5 Gold plus a 35% optional consumable through EnemyDropPolicy, then defers factory creation/registration safely and owns the resulting drops until room cleanup. The policy values are configurable defaults.
@@ -14,6 +16,6 @@ The original description below refers to an older random-spawn implementation. I
 
 # A room component that spawns enemies and signals when the room has been cleared.
 
-Each room entity carries an EnemyManagerComponent, which spawns enemies in the room on start, keeps a count of how many are alive and fires a "roomCleared" event when all enemies are dead. 
+Each room entity carries an EnemyManagerComponent, which spawns enemies in the room on start, keeps a count of how many are alive and fires a "roomCleared" event when all enemies are dead.
 
-On create(), spawnBombEnemies places a random number of enemies between 10 and 19 on random tiles. Each enemy is passed to track(), which increments the liveEnemies counter and calls onEnemyDefeated() on the enemie's "entityDied" event. As enemies die, the counter decrements and triggers "roomCleared" on the room when no live enemies remain. 
+On create(), spawnBombEnemies places a random number of enemies between 10 and 19 on random tiles. Each enemy is passed to track(), which increments the liveEnemies counter and calls onEnemyDefeated() on the enemie's "entityDied" event. As enemies die, the counter decrements and triggers "roomCleared" on the room when no live enemies remain.

@@ -1,5 +1,7 @@
 # Item system and Team 5 inventory contracts
 
+> **Current Room/item spawning contract:** [Spawning items from a room](Room-Item-Spawning) documents remote `items@1ec91e64` for draft PR #198. The older `createDrop`, `TypedItem`, and drop-policy examples below describe the dated baseline stated in this page and should not be used as the current `items` integration API.
+
 Updated 17 September 2026 against remote `items@9eb2186`. The generic Item abstraction also exists on main, but the Team 5 integration described here is not a claim of a completed items-to-main merge.
 
 ## Model

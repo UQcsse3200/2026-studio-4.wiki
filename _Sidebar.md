@@ -37,6 +37,7 @@
   * [Team 5 Controls and Integration Contracts](Team-5-Controls-and-Integration-Contracts)
   * [Team 5 Verification and Delivery Status](Team-5-Sprint-2-Verification)
   * [Item System](Item-System)
+  * [Spawning items from a room — items PR #198](Room-Item-Spawning)
   * [Items, Inventory, Pickup and Strength Charm — Sprint 1 archive](Item-Drop,-Pickup-and-Strength-Charm-—-Sprint-1)
   * [Hotbar](https://github.com/UQcsse3200/2026-studio-4/wiki/Hotbar)
 </details>
