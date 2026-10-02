@@ -50,6 +50,12 @@
 </details>
 
 <details>
+  <summary>Friendly NPCs</summary>
+
+  * [Friendly Npcs](Friendly-Npcs)
+</details>
+
+<details>
   <summary>Bosses</summary>
 
   * [Mini Boss 1: Cerberus](./Mini-Boss-1:-Cerberus)
