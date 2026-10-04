@@ -132,7 +132,6 @@ The final tuning follows the implementation and playtesting discussions rather t
 | Ground pickups vanished abruptly | Blue expiry and final-reserve ending effects |
 | Tornadoes lacked an active threat and could bunch together | Slow directional pursuit, spacing checks, shared 0.5-damage ticks and white feedback |
 
-Local player-health locks and shortcuts that skip encounter stages are not part of this feature.
 
 ## Implementation and design patterns
 
@@ -151,7 +150,7 @@ The fire, cover, pickup, player-ice and tornado controllers are ordinary helper 
 
 ### Class diagrams
 
-These focused views omit unrelated collaborators and method parameters. Solid diamonds denote owned helper objects; arrows denote calls or reads. The component labels identify the existing base class, rather than implying inheritance between sibling components.
+These focused views omit unrelated collaborators and method parameters. Solid diamonds denote owned helper objects.
 
 ```mermaid
 classDiagram
@@ -234,7 +233,7 @@ classDiagram
     FinalBossStageThreeVisualComponent ..> FinalBossStageThreeComponent : reads state
 ```
 
-### Sequence: collecting ice and damaging the shielded Boss
+### Sequence diagram: collecting ice and damaging the shielded Boss
 
 This sequence assumes active Stage 2, J already held and a valid shot origin. Existing projectiles advance before a new one is emitted. The hit occurs during a later update.
 
@@ -268,7 +267,7 @@ sequenceDiagram
 
 The private `iceDamageSource` is a reused damage source with one-use authorisation, not the visible projectile. `damageAttempted` is dispatched before the normal invulnerability check. The damage controller temporarily admits that source and restores protection conditionally, because a health callback can synchronously change the stage.
 
-### Sequence: shared tornado contact and white feedback
+### Sequence diagram: shared tornado contact and white feedback
 
 The example assumes unshielded contact and a surviving player. Half-point feedback is driven by the stage's timer; it does not require a health-change event.
 
@@ -304,9 +303,9 @@ The whole-damage branch emits `damageTaken` only when health actually decreases.
 
 ## Testing strategy
 
-A fresh complete-core test run on **4 October 2026**, at the pinned merge revision, passed **1,634 tests across 212 suites**, with zero failures, errors or skips. The repository's `formatCheck` also passed. These are full-suite results, not a claim that this feature introduced 1,634 tests.
+A fresh complete-core test run on **4 October 2026**, at the pinned merge revision, passed **1,634 tests across 212 suites**, with zero failures, errors or skips. The repository's `formatCheck` also passed.
 
-StageTwo-named suites contain 238 tests across 16 suites; StageThree/Tornado-named suites contain 118 across eight; the two configuration suites contain 26. These are subsets of the complete run, not additional tests to add to its total.
+StageTwo-named suites contain 238 tests across 16 suites; StageThree/Tornado-named suites contain 118 across eight; the two configuration suites contain 26. These are subsets of the complete run.
 
 Tests combine deterministic timing and controller checks, real Box2D collision integration, mocked services/input, asset-pixel checks and render-command assertions.
 
@@ -325,8 +324,7 @@ Additional tests exercise fractional damage, shields, long frames, synchronous d
 
 ### Measured coverage and scope
 
-Coverage comes from the full-suite JaCoCo XML. Each row below measures the **whole source file**, including nested classes, not just changed lines. Aggregates divide summed covered counts by summed totals; they do not average percentages. The figures are neither test pass rates nor Sonar new-code coverage.
-
+Coverage comes from the full-suite JaCoCo XML. Each row below measures the **whole source file**, including nested classes, not just changed lines. Aggregates divide summed covered counts by summed totals.
 The main scope is 14 active Stage 2 implementation files and four changed Stage 3 implementation files. The two configurations and nine shared integration files are reported separately. Stage 3's file-level results include retained code as well as the tornado changes.
 
 **Active Stage 2**
@@ -387,27 +385,6 @@ The 18-file implementation scope also reports these JaCoCo counters:
 
 The nine shared files are `FinalBossDamageControllerComponent`, `FinalBossMovementComponent`, `FinalBossPhaseControllerComponent`, `FinalBossVisualComponent`, `StatusEffectsControllerComponent`, `EnemyManagerComponent`, `FollowingCameraComponent`, `RoomAssets` and `FinalBossFactory`. Their individual counters are included in the evidence README. The class counter includes nested/anonymous classes, so its denominator differs from the source-file count.
 
-The disconnected `FinalBossStageTwoContactDamageComponent` is no longer attached by the factory. It remains visible in the raw report at **0/48 lines and 0/32 branches**. Including it changes the Stage 2 result to **1,441/1,527 lines (94.37%)** and **950/1,250 branches (76.00%)**. It has not been silently removed from JaCoCo instrumentation.
-
-The non-executable `PlacementQuery` interface has N/A coverage. Records or classes with no branches likewise have N/A branch coverage, not 100%.
-
-### Gaps and interpretation
-
-The main remaining gap is `FinalBossStageThreeVisualComponent`: **79/302 lines and 18/162 branches**. Its general update, tornado-renderer lifecycle, Boss/statue drawing and ground-effect methods were not executed by this run. The player-hit overlay tests do not establish coverage of the entire Stage 3 renderer.
-
-Stage 2 visual helper line coverage is high, but `FinalBossStageTwoVisualComponent.phaseChanged()` and `update()` remain unexecuted. Other remaining gaps include 37 branches in the ice-cover controller, 120 in the Stage 3 controller, 13 in the tornado controller, and parts of safe Grandpa-return placement. Shared movement coverage also includes older charge/retreat paths that are not part of the active Stage 2 remake.
-
-Graphics tests run headlessly with mocked OpenGL. They load real assets and check selected pixels, frame slicing, draw arguments, transforms, overlay order and rendering-state restoration. This supports asset and render-command correctness; it does not prove GPU appearance or replace visual playtesting.
-
-A useful manual regression checklist is:
-
-- Enter Stage 2 normally and check transformation, camera containment and fire-circle readability.
-- Dodge around nearby cover, observe expiry/shattering, and check that existing bullets continue during a firing pause.
-- Collect one and then two reserves, hold/release J, and verify bars, expiry effects and the protected Stage 3 handover.
-- In Stage 3 Wave 2, check distinct tornado approaches near walls and camera edges, shared tick frequency and white feedback.
-- Defeat the final statue and verify hazard cleanup, Grandpa's visible return and ending dialogue.
-
-These are checks to perform in the desktop game; no new manual playthrough is claimed by the coverage measurement.
 
 ### Reproducing the report
 
@@ -420,7 +397,9 @@ cd source
 
 Open `source/core/build/reports/tests/test/index.html` for tests and `source/core/build/reports/jacoco/test/html/index.html` for coverage, using paths relative to the repository root. Reproducing the exact figures requires the documented revision and an unmodified source/test checkout.
 
-The supplied `Final-Boss-Coverage-Evidence.zip` contains the HTML/XML reports, JUnit results, raw execution data, build log, CSV/JSON counters, source revision, extraction script and editable/rendered diagrams. Its README records the exact measurement environment: Gradle 8.5, JDK 21 and JaCoCo 0.8.9. The JaCoCo XML SHA-256 is `f57701b1f5933066b9d807522bb5784675c9fc1c9c9080bbbcd78e6fb7eac528`.
+The supplied `Final-Boss-Coverage-Evidence.zip` contains the HTML/XML reports, JUnit results, raw execution data, build log, CSV/JSON counters, source revision, extraction script and editable/rendered diagrams. Its README records the exact measurement environment: Gradle 8.5, JDK 21 and JaCoCo 0.8.9. 
+
+[Final-Boss-Coverage-Evidence.zip](https://github.com/user-attachments/files/33026493/Final-Boss-Coverage-Evidence.zip)
 
 
 ## Assets and sources
