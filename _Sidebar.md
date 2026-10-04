@@ -61,6 +61,7 @@
   * [Mini Boss 1: Cerberus](./Mini-Boss-1:-Cerberus)
   * [Mini Boss 2: Snake](./Mini-Boss-2:-Snake)
   * [Final Boss: Grandpa](./Final-Boss)
+  * [Mini Boss 2: Snake Remake](./Snake-Miniboss-Remake)
 </details>
 
 <details>
