@@ -331,36 +331,36 @@ The main scope is 14 active Stage 2 implementation files and four changed Stage 
 
 | Source file | Lines covered / total | Branches covered / total |
 | --- | ---: | ---: |
-| `FinalBossStageTwoArenaComponent.java` | 104/107 (97.20%) | 82/118 (69.49%) |
-| `FinalBossStageTwoAssets.java` | 58/59 (98.31%) | 18/20 (90.00%) |
-| `FinalBossStageTwoComponent.java` | 309/325 (95.08%) | 217/288 (75.35%) |
-| `FinalBossStageTwoFireController.java` | 133/135 (98.52%) | 100/122 (81.97%) |
-| `FinalBossStageTwoFireGeometry.java` | 1/1 (100.00%) | N/A |
-| `FinalBossStageTwoIceController.java` | 188/188 (100.00%) | 131/168 (77.98%) |
-| `FinalBossStageTwoIceInput.java` | 60/60 (100.00%) | 59/60 (98.33%) |
-| `FinalBossStageTwoIceVisuals.java` | 72/72 (100.00%) | 22/24 (91.67%) |
-| `FinalBossStageTwoPickupController.java` | 152/153 (99.35%) | 114/134 (85.07%) |
-| `FinalBossStageTwoPickupVisuals.java` | 86/86 (100.00%) | 40/54 (74.07%) |
-| `FinalBossStageTwoPlayerIceController.java` | 126/131 (96.18%) | 95/124 (76.61%) |
-| `FinalBossStageTwoPlayerIceVisuals.java` | 48/48 (100.00%) | 24/30 (80.00%) |
-| `FinalBossStageTwoProjectileTarget.java` | 6/6 (100.00%) | 8/16 (50.00%) |
-| `FinalBossStageTwoVisualComponent.java` | 98/108 (90.74%) | 40/60 (66.67%) |
+| [`FinalBossStageTwoArenaComponent.java`](https://github.com/UQcsse3200/2026-studio-4/blob/c18edb1fedf786260d2551373f1ea19d54733f52/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageTwoArenaComponent.java) | 104/107 (97.20%) | 82/118 (69.49%) |
+| [`FinalBossStageTwoAssets.java`](https://github.com/UQcsse3200/2026-studio-4/blob/c18edb1fedf786260d2551373f1ea19d54733f52/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageTwoAssets.java) | 58/59 (98.31%) | 18/20 (90.00%) |
+| [`FinalBossStageTwoComponent.java`](https://github.com/UQcsse3200/2026-studio-4/blob/c18edb1fedf786260d2551373f1ea19d54733f52/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageTwoComponent.java) | 309/325 (95.08%) | 217/288 (75.35%) |
+| [`FinalBossStageTwoFireController.java`](https://github.com/UQcsse3200/2026-studio-4/blob/c18edb1fedf786260d2551373f1ea19d54733f52/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageTwoFireController.java) | 133/135 (98.52%) | 100/122 (81.97%) |
+| [`FinalBossStageTwoFireGeometry.java`](https://github.com/UQcsse3200/2026-studio-4/blob/c18edb1fedf786260d2551373f1ea19d54733f52/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageTwoFireGeometry.java) | 1/1 (100.00%) | N/A |
+| [`FinalBossStageTwoIceController.java`](https://github.com/UQcsse3200/2026-studio-4/blob/c18edb1fedf786260d2551373f1ea19d54733f52/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageTwoIceController.java) | 188/188 (100.00%) | 131/168 (77.98%) |
+| [`FinalBossStageTwoIceInput.java`](https://github.com/UQcsse3200/2026-studio-4/blob/c18edb1fedf786260d2551373f1ea19d54733f52/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageTwoIceInput.java) | 60/60 (100.00%) | 59/60 (98.33%) |
+| [`FinalBossStageTwoIceVisuals.java`](https://github.com/UQcsse3200/2026-studio-4/blob/c18edb1fedf786260d2551373f1ea19d54733f52/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageTwoIceVisuals.java) | 72/72 (100.00%) | 22/24 (91.67%) |
+| [`FinalBossStageTwoPickupController.java`](https://github.com/UQcsse3200/2026-studio-4/blob/c18edb1fedf786260d2551373f1ea19d54733f52/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageTwoPickupController.java) | 152/153 (99.35%) | 114/134 (85.07%) |
+| [`FinalBossStageTwoPickupVisuals.java`](https://github.com/UQcsse3200/2026-studio-4/blob/c18edb1fedf786260d2551373f1ea19d54733f52/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageTwoPickupVisuals.java) | 86/86 (100.00%) | 40/54 (74.07%) |
+| [`FinalBossStageTwoPlayerIceController.java`](https://github.com/UQcsse3200/2026-studio-4/blob/c18edb1fedf786260d2551373f1ea19d54733f52/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageTwoPlayerIceController.java) | 126/131 (96.18%) | 95/124 (76.61%) |
+| [`FinalBossStageTwoPlayerIceVisuals.java`](https://github.com/UQcsse3200/2026-studio-4/blob/c18edb1fedf786260d2551373f1ea19d54733f52/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageTwoPlayerIceVisuals.java) | 48/48 (100.00%) | 24/30 (80.00%) |
+| [`FinalBossStageTwoProjectileTarget.java`](https://github.com/UQcsse3200/2026-studio-4/blob/c18edb1fedf786260d2551373f1ea19d54733f52/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageTwoProjectileTarget.java) | 6/6 (100.00%) | 8/16 (50.00%) |
+| [`FinalBossStageTwoVisualComponent.java`](https://github.com/UQcsse3200/2026-studio-4/blob/c18edb1fedf786260d2551373f1ea19d54733f52/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageTwoVisualComponent.java) | 98/108 (90.74%) | 40/60 (66.67%) |
 
 **Changed Stage 3 files**
 
 | Source file | Lines covered / total | Branches covered / total |
 | --- | ---: | ---: |
-| `FinalBossStageThreeAssets.java` | 29/30 (96.67%) | 9/10 (90.00%) |
-| `FinalBossStageThreeComponent.java` | 840/888 (94.59%) | 477/597 (79.90%) |
-| `FinalBossStageThreeVisualComponent.java` | 79/302 (26.16%) | 18/162 (11.11%) |
-| `FinalBossTornadoController.java` | 279/282 (98.94%) | 195/208 (93.75%) |
+| [`FinalBossStageThreeAssets.java`](https://github.com/UQcsse3200/2026-studio-4/blob/c18edb1fedf786260d2551373f1ea19d54733f52/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageThreeAssets.java) | 29/30 (96.67%) | 9/10 (90.00%) |
+| [`FinalBossStageThreeComponent.java`](https://github.com/UQcsse3200/2026-studio-4/blob/c18edb1fedf786260d2551373f1ea19d54733f52/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageThreeComponent.java) | 840/888 (94.59%) | 477/597 (79.90%) |
+| [`FinalBossStageThreeVisualComponent.java`](https://github.com/UQcsse3200/2026-studio-4/blob/c18edb1fedf786260d2551373f1ea19d54733f52/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageThreeVisualComponent.java) | 79/302 (26.16%) | 18/162 (11.11%) |
+| [`FinalBossTornadoController.java`](https://github.com/UQcsse3200/2026-studio-4/blob/c18edb1fedf786260d2551373f1ea19d54733f52/source/core/src/main/com/csse3200/game/components/boss/FinalBossTornadoController.java) | 279/282 (98.94%) | 195/208 (93.75%) |
 
 **Configuration files**
 
 | Source file | Lines covered / total | Branches covered / total |
 | --- | ---: | ---: |
-| `FinalBossStageThreeConfig.java` | 58/62 (93.55%) | 36/60 (60.00%) |
-| `FinalBossStageTwoConfig.java` | 116/119 (97.48%) | 138/148 (93.24%) |
+| [`FinalBossStageThreeConfig.java`](https://github.com/UQcsse3200/2026-studio-4/blob/c18edb1fedf786260d2551373f1ea19d54733f52/source/core/src/main/com/csse3200/game/entities/configs/FinalBossStageThreeConfig.java) | 58/62 (93.55%) | 36/60 (60.00%) |
+| [`FinalBossStageTwoConfig.java`](https://github.com/UQcsse3200/2026-studio-4/blob/c18edb1fedf786260d2551373f1ea19d54733f52/source/core/src/main/com/csse3200/game/entities/configs/FinalBossStageTwoConfig.java) | 116/119 (97.48%) | 138/148 (93.24%) |
 
 **Aggregate coverage**
 
