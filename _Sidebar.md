@@ -62,6 +62,7 @@
   * [Mini Boss 2: Snake](./Mini-Boss-2:-Snake)
   * [Final Boss: Grandpa](./Final-Boss)
   * [Mini Boss 2: Snake Remake](./Snake-Miniboss-Remake)
+  * [Final Boss Stage 2 Remake and Stage 3 Improvements](./Final-Boss-Stage-2-Remake-and-Stage-3-Improvements)
 </details>
 
 <details>
