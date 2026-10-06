@@ -350,15 +350,15 @@ Launch Desktop and enter a room configured to spawn DRAGON.
 
 ### Factory and Phase Structure
 
-<img width="2316"  alt="mermaid-diagram-2026-10-06-214704" src="https://github.com/user-attachments/assets/04debd51-977a-48b0-8b37-4a8436c1a69e" />
+<img width="2316" alt="mermaid-diagram-2026-10-06-214704" src="https://github.com/user-attachments/assets/04debd51-977a-48b0-8b37-4a8436c1a69e" />
 
 ### Attack Coordination
 
-<img width="2316"  alt="mermaid-diagram-2026-10-06-214704" src="https://github.com/user-attachments/assets/102c4e1f-f8a0-4972-a19f-23dd2d704662" />
+<img width="2248" alt="mermaid-diagram-2026-10-06-214734" src="https://github.com/user-attachments/assets/ecc74c4b-a9c8-4fef-bb03-829268e52534" />
 
 
 ### Cloud Dash Components
 
-<img width="2248" alt="mermaid-diagram-2026-10-06-214734" src="https://github.com/user-attachments/assets/fd8a2826-dcdd-4621-a465-19f5d69d0a8d" />
+<img width="1381" alt="mermaid-diagram-2026-10-06-214819" src="https://github.com/user-attachments/assets/b470cf53-c24a-4a8f-9d5a-a4bdbf050b2b" />
 
 
