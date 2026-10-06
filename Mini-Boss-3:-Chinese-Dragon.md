@@ -350,7 +350,7 @@ Launch Desktop and enter a room configured to spawn DRAGON.
 
 ### Factory and Phase Structure
 
-<img height="1539" alt="mermaid-diagram-2026-10-06-214704" src="https://github.com/user-attachments/assets/04debd51-977a-48b0-8b37-4a8436c1a69e" />
+<img width="2316"  alt="mermaid-diagram-2026-10-06-214704" src="https://github.com/user-attachments/assets/04debd51-977a-48b0-8b37-4a8436c1a69e" />
 
 ### Attack Coordination
 
