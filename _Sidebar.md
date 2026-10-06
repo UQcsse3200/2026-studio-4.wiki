@@ -56,6 +56,12 @@
 </details>
 
 <details>
+  <summary>Cutscenes and Dialogue</summary>
+
+  * [Cutscenes and Dialogue](Cutscenes-and-Dialogue)
+</details>
+
+<details>
   <summary>Bosses</summary>
 
   * [Mini Boss 1: Cerberus](./Mini-Boss-1:-Cerberus)
