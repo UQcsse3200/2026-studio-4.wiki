@@ -51,7 +51,7 @@ CutsceneEvents.playDialogue(player,
         .speaker("sage", "Old Sage", "images/ghost.atlas", "float")
         .line("sage", "Watch out for the traps!"));
 CutsceneEvents.playCutscene(player,
-    CutsceneScript.video("gate_opens", "videos/gate_opens.mp4").at(2f, "openGate", null));
+    CutsceneScript.ofVideo("gate_opens", "videos/gate_opens.mp4").at(2f, "openGate", null));
 
 // react when one ends
 player.getEvents().addListener(CutsceneEvents.CUTSCENE_FINISHED, (String id) -> openGate());
