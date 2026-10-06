@@ -18,7 +18,11 @@ The default combined health is 500.
 
 The middle head’s health and base attack are read from the cerberus configuration in NPCs.json. Each side head receives half the configured middle-head health.
 
-The default middle-head attack damage is 20. The right head supplies 10 as projectile damage. The mist currently provides area detection, visuals and integration events; the slow and increased incoming damage effects are pending integration.
+The default middle-head attack damage is 20. The right head supplies 10 as projectile damage. 
+
+The left head’s mist applies a movement-speed multiplier of 0.5 and doubles incoming damage while the player remains inside the area. CerberusMistComponent handles mist placement, duration, visuals, and entry/exit events. PlayerCerberusMistDebuffComponent connects those events to the player’s status effects.
+
+The effects are removed when the player leaves the mist or when the mist is cleared. Re-entering the same mist does not stack its effects.
 
 ## Main Classes
 
