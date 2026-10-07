@@ -67,6 +67,7 @@
   * [Mini Boss 1: Cerberus](./Mini-Boss-1:-Cerberus)
   * [Mini Boss 2: Snake](./Mini-Boss-2:-Snake)
   * [Mini Boss 3: Chinese-Dragon](./Mini-Boss-3:-Chinese-Dragon)
+  * [Mini Boss 4: Sleipnir]
   * [Final Boss: Grandpa](./Final-Boss)
   * [Mini Boss 2: Snake Remake](./Snake-Miniboss-Remake)
   * [Final Boss Stage 2 Remake and Stage 3 Improvements](./Final-Boss-Stage-2-Remake-and-Stage-3-Improvements)
