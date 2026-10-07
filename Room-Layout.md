@@ -1,5 +1,5 @@
 # **Introduction**
-`rooms.json` is the main file created and used to make the creation of new room layouts, and placement of enemies, traps, easy.
+`rooms.json` is the main file created and used to make the creation of new room layouts, and placement of enemies, traps, easy. Utilised is a declarative definition that gets loaded into Java config objects, and `RoomFactory` uses those objects to construct the actual Entity.
 ## **Resource Management**
 Assets are curated through `DreamlandTile.java` where each tile from the tile set is given an ID which makes creating a room layout in `rooms.json` easier to visualize. 
 ## **Usage**
@@ -110,3 +110,9 @@ To add another room, simply add another entry into the rooms list and follow the
 Certain guidelines do apply to keep a consistent game feel, and validate rules applied such as two doors having each other as their exit instead of allowing one door to lead to a door and that door to lead to another. These can be found in the `WorldConfig.java` file.
 
 One addition was that to ensure walls are not all the same time and are displayed differently depending on its surroundings `spawnWall` was created and edited to check a walls neighboring tiles, and based off that which wall tile to display 
+
+## UML
+
+<img width="912" height="821" alt="image" src="https://github.com/user-attachments/assets/2c5599a2-0642-498f-a65d-11ba87056a59" />
+<img width="907" height="797" alt="image" src="https://github.com/user-attachments/assets/f2456e86-4efc-4747-aede-a9177445ce55" />
+
