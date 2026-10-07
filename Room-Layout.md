@@ -104,6 +104,9 @@ One thing to note is the room layout is mirrored, as in however it is created, w
           "                                         "
         ]`
 
+
+To add another room, simply add another entry into the rooms list and follow the same framework as the examples above. 
+
 Certain guidelines do apply to keep a consistent game feel, and validate rules applied such as two doors having each other as their exit instead of allowing one door to lead to a door and that door to lead to another. These can be found in the `WorldConfig.java` file.
 
 One addition was that to ensure walls are not all the same time and are displayed differently depending on its surroundings `spawnWall` was created and edited to check a walls neighboring tiles, and based off that which wall tile to display 
