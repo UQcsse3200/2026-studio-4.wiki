@@ -33,7 +33,7 @@ Open the [Debug Terminal](Debug-Terminal) with `F1`:
 
 Give the file name with or without `.json`. The terminal stays open if the file is not found.
 
-Controls while something is playing: **SPACE / ENTER / left click** advance a dialogue line (the first press finishes the typewriter, the second goes to the next line) or skip a skippable cutscene. **ESC** skips a cutscene. `F1` still opens the terminal.
+Controls while something is playing: **SPACE / ENTER / left click** advance a dialogue line (the first press finishes the typewriter, the second goes to the next line) or skip a skippable cutscene. **ESC** leaves the dialogue entirely (the remaining lines are not shown; talk to the NPC again to restart it), or skips the cutscene if no dialogue is open. `F1` still opens the terminal, and while the terminal is open it gets all the input, so typing a command (including spaces) never advances a dialogue.
 
 The Friendly NPCs in the hub (Travelling Merchant, Wandering Spirit) also play these: press `E` next to one and its dialogue and cutscene run through this system.
 
@@ -69,6 +69,7 @@ player.getEvents().addListener(CutsceneEvents.CUTSCENE_FINISHED, (String id) -> 
 | Notification (listen) | Arguments |
 |---|---|
 | `DIALOGUE_STARTED`, `DIALOGUE_FINISHED` | `(String dialogueId)` |
+| `DIALOGUE_SKIPPED` | `(String dialogueId)`, sent when the player presses ESC; followed by `DIALOGUE_FINISHED` |
 | `DIALOGUE_LINE_SHOWN` | `(String dialogueId, Integer lineIndex)` |
 | `DIALOGUE_CUTSCENE_CUE` | `(String dialogueId)`, sent when a line marked `"cue": true` appears |
 | `CUTSCENE_STARTED`, `CUTSCENE_FINISHED` | `(String cutsceneId)` |
