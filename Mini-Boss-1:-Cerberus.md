@@ -308,17 +308,18 @@ Launch Desktop and enter a room configured to spawn Cerberus.
 
 ## UML Overview
 
-### overview
+### Creation and Visuals
 
-<img width="3073" alt="mermaid-diagram-2026-09-15-150433" src="https://github.com/user-attachments/assets/d5e4fc27-a556-49ee-9af0-298c6bbfbd43" />
+<img width="4543" alt="mermaid-diagram-2026-10-07-233042" src="https://github.com/u
 
 ### Attack And Phases
 
-<img width="4352" alt="mermaid-diagram-2026-09-15-153008" src="https://github.com/user-attachments/assets/50028261-4b79-47f7-b82e-c861516cf9fc" />
+<img width="4280" alt="mermaid-diagram-2026-10-07-233109" src="https://github.com/user-attachments/assets/ecc8c5b4-936e-4ba0-b4ec-17fcf1e366f1" />
+ser-attachments/assets/52cb62af-a96f-46a1-9166-8332cf4af936" />
 
 ### ECS, Death And Movement
 
-<img width="4906" alt="mermaid-diagram-2026-09-15-161202" src="https://github.com/user-attachments/assets/574084f2-ae97-4f01-8dfa-94c764d63a89" />
+<img width="3755" alt="mermaid-diagram-2026-10-07-233121" src="https://github.com/user-attachments/assets/50314f67-8804-4513-a679-923278ae2636" />
 
 ## Design Decisions and Changes
 
