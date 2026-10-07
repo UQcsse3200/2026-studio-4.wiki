@@ -8,7 +8,7 @@ The Norse miniboss is modelled after Sleipnir (8 legged horse), it implements th
 ## Manual Testing
 Automatic Testing: `StampedeTaskTest`, `OneAttackTaskTest`, `EarthquakeTaskTest` & `PatrolTaskTest`
 
-To test `EnemyAnimationController` used by Norse Miniboss, Sleipnir's sprite should run in the direction it is moving in both phases.
+To test `EnemyAnimationController` used by Norse Miniboss, Sleipnir's sprite should run in the direction it is moving in both phases. Sleipnir should also have an attack animation in phase two from `EarthquakeAtack`.
 
 ## UML Diagrams - Miniboss Lifespan
 <img width="1047" height="892" alt="image" src="https://github.com/user-attachments/assets/7e381031-98f5-40e7-baf5-de13eabcb86a" />
