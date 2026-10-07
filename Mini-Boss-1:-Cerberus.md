@@ -39,11 +39,13 @@ CerberusProjectileComponent | Controls projectile cooldown, deferred creation an
 HomingProjectileMovementComponent | Moves projectiles towards the target with a travel-distance limit.
 CerberusPhaseComponent | Detects the combined-health threshold and starts Phase 2.
 CerberusAttackCoordinator | Controls sequential attacks in Phase 1 and concurrent attacks in Phase 2.
-CerberusAnimationController | Controls the middle head’s default and attack animations.
 CerberusEnrageVisualComponent | Renders a red aura around each living, enraged head.
 CerberusMistSlowEffect | Applies a 0.5 multiplier to effective movement speed while the mist remains active.
 PlayerCerberusMistDebuffComponent | Listens for mist entry/exit events and adds or removes the player's mist effects.
-
+CerberusLayeredRenderComponent | Renders the body and three head layers, controls their animations and hides dead heads independently.
+CerberusProjectileFactory | Creates animated homing fireballs with the existing movement, lifetime and contact-damage behaviour.
+CerberusChainComponent | Stores the fixed wall anchor and calculates the attachment point on the moving body.
+CerberusChainRenderComponent | Draws repeated chain links along a sagging path between the wall and body. Unregisters when the main entity is disposed.
 
 Cerberus-specific components are grouped in the com.csse3200.game.components.miniboss.cerberus package.
 
@@ -60,20 +62,25 @@ Side heads use EnemyDeathComponent(false) for their own disposal. A dying head a
 
 ## Movement and Attachment
 
-The main body follows the player within a circular area centred on a fixed anchor. The current tether radius is 3 world units.
+The main body follows the player within a circular area centred on a fixed movement anchor. The current movement radius is 3 world units.
 
 CerberusMovementComponent limits the pursuit destination, while ChainRestrictionComponent corrects positions outside the boundary and removes outward velocity.
 
-The room spawning code currently derives the anchor from Cerberus’s configured spawn position. It does not follow the player. If a room requires Cerberus to guard a gate, its spawn position should be placed accordingly.
+The visible chain uses a separate wall anchor. This anchor controls where the chain is drawn; it does not replace the existing movement anchor or change the movement boundary.
 
-Current side-head offsets relative to the body are:
+The main body uses a 2×2 world-unit scale. Side-head entities retain independent health and hitboxes, while their images are drawn by the main body's layered renderer.
+
+Current side-head position offsets relative to the main entity's bottom-left position are:
 
 Head | Offset
 -- | --
-Left | (-0.3f, 0.15f)
-Right | (0.3f, 0.15f)
+Left | (0.2825f, 0.95f)
+right | (1.1575f, 0.95f)
+-- | --
 
-With debug rendering enabled, a cyan circle shows the movement boundary and a yellow line connects the anchor to the body.
+The chain attaches to the body at 50% of its width and 40% of its height. Its wall endpoint remains fixed while its body endpoint follows movement.
+
+The chain remains after the middle head dies if either side head is still alive. It disappears when all three heads have died and the main entity is disposed.
 
 ## Attacks
 
@@ -130,11 +137,13 @@ Maximum travel distance | 7 world units
 Projectile lifetime | 1.8 seconds
 Default projectile damage | 10
 
-Projectile creation is deferred through EntityService.schedule(). Only one shot may be pending at a time. Before creation, the component rechecks whether the head and target are alive and whether the component has been disposed.
+Keep the existing projectile statistics and deferred-creation explanation. Replace the old factory reference with:
 
-The implementation reuses FloatingDemonProjectileFactory.createHomingProjectile().
+The right head creates fireballs through CerberusProjectileFactory.createHomingProjectile(). The factory uses images/cerberus/cerberus-fireball.atlas and retains HomingProjectileMovementComponent for tracking.
 
-Projectiles retain the existing hitbox contact-damage behaviour. They are not implemented as projectiles that immediately disappear on their first successful hit.
+The projectile animation loops during flight. Reaching the travel-distance limit triggers projectileHit; this event is not a collision callback.
+
+Fireballs retain the existing hitbox contact-damage behaviour. They do not automatically disappear on their first successful hit.
 
 ## Phase Behaviour
 
@@ -173,31 +182,34 @@ During Phase 2:
 
 ## Animation and Visuals
 
-The factory uses cerberus.atlas and cerberus.png.
+Cerberus uses images/cerberus/cerberus-modular.atlas and cerberus-modular.png.
 
-* idle is the default looping animation.
-* lunge is used for the middle head’s bite animation.
-* Side heads currently loop the default animation.
-* The mist is rendered as a purple area.
-* The enrage aura follows each head and disappears when that head dies.
+CerberusLayeredRenderComponent draws four layers: body, left head, middle head and right head. Each layer has its own animation state. The factory connects the body's attackStart and default events to the body and middle-head lunge and idle animations.
 
-The aura and mist generate their textures procedurally. They do not require additional image assets or changes to the shared AnimationRenderComponent.
+Each head layer is connected to its corresponding CombatStatsComponent. A dead head becomes invisible independently, while the body remains visible until the complete boss is disposed.
+
+Fireballs use a dedicated atlas containing flight and impact animations. The wall chain uses images/cerberus/cerberus-chain.atlas and repeated textured links.
+
+The mist remains a purple area, and living enraged heads display pulsing red auras. Mist and aura textures are generated procedurally. The visual changes do not require modifications to the shared AnimationRenderComponent.
 
 ## Usage and Main Methods
 
 ### Factory
 
-CerberusFactory.createCerberus(
-    target,
-    anchorPoint,
-    sideHeadSpawner,
-    "images/cerberus.atlas");
+**Entity cerberus = CerberusFactory.createCerberus(**
+    **target,**
+    **anchorPoint,**
+    **wallAnchor,**
+    **sideHeadSpawner,**
+    **"images/cerberus/cerberus-modular.atlas");**
 
-This returns the middle-head/body entity and passes the side heads to sideHeadSpawner.
+anchorPoint is the centre of the existing movement restriction. wallAnchor is the fixed attachment point used by the visible chain.
 
-The callback must spawn and track the side heads. The caller must also spawn and track the returned main entity. Normal room integration handles this through EnemyManagerComponent.
+The factory returns the main body and passes both side heads to sideHeadSpawner. The caller must spawn and track all three entities.
 
-The overload without a target creates the three-head structure without attaching the target-dependent movement and attack components.
+The overload without wallAnchor creates Cerberus without a visible chain. The overload without a target creates the three-head structure without target-dependent movement and attack components.
+
+The room must load the modular, fireball and chain atlases before spawning the boss.
 
 ### Attack Coordinator
 
@@ -236,6 +248,12 @@ projectileRangeReached | Projectile | Signals that its travel-distance limit has
 
 ### Room Integration
 
+Cerberus currently spawns in Dungeon 1's end room. The visible chain attaches to the lower edge of wall tile (27, 32), centred horizontally within that tile.
+
+This coordinate belongs to the current room layout. If the room layout changes, the wall attachment should be reviewed alongside the spawn position.
+
+The chain is a render component on the main body, not a separate enemy, and does not affect the room's enemy count.
+
 EnemyManagerComponent tracks all three heads as enemies. Each head is removed from enemy tracking when it dies.
 
 Projectiles are spawned through a separate event callback and are not added to the active-enemy count. They therefore do not need to be defeated to clear the room.
@@ -256,22 +274,24 @@ CerberusMistComponentTest | Duration, occupancy, cleanup and attack coordination
 CerberusProjectileComponentTest | Deferred firing, cooldown, cancellation and coordination.
 HomingProjectileMovementComponentTest | Homing movement and travel limits.
 CerberusEnrageVisualComponentTest | Aura activation, independent death and disposal.
-CerberusAnimationControllerTest | Default and attack animation selection.
+CerberusLayeredRenderComponentTest | Layered animation state and independent head visibility.
+CerberusProjectileFactoryTest | Dedicated fireball construction and component setup.
+CerberusChainComponentTest | Fixed wall anchor, defensive copying, body attachment and endpoint distance.
+CerberusChainRenderComponentTest | Chain endpoints, approximate length, straight-path fallback and renderer disposal.
+CerberusStatusEffectsTest | Shared enemy status-effect support on Cerberus parts.
 ChainRestrictionComponentTest | Tether boundary behaviour.
 HeadAttachmentComponentTest | Relative head positioning.
 CerberusMistSlowEffectTest | Verifies that mist slows only movement speed.
 PlayerCerberusMistDebuffComponentTest | Verifies slow, doubled incoming damage, immediate cleanup, no stacking and independent mist sources.
-CerberusTest | Factory and entity component setup.
+CerberusTest | Factory setup, animation events, head positioning and optional chain attachment.
 
 From the source directory on Windows PowerShell:
 
-.\gradlew.bat :core:test --tests "com.csse3200.game.components.miniboss.cerberus.*" --tests "com.csse3200.game.entities.enemy.CerberusTest" --tests "com.csse3200.game.components.ChainRestrictionComponentTest" --tests "com.csse3200.game.components.HeadAttachmentComponentTest"
+.\gradlew.bat :core:test --tests "com.csse3200.game.components.miniboss.cerberus.*" --tests "com.csse3200.game.entities.enemy.CerberusTest" --tests "com.csse3200.game.entities.factories.CerberusProjectileFactoryTest" --tests "com.csse3200.game.entities.factories.CerberusStatusEffectsTest" --tests "com.csse3200.game.components.ChainRestrictionComponentTest" --tests "com.csse3200.game.components.HeadAttachmentComponentTest" --tests "com.csse3200.game.components.player.PlayerCerberusMistDebuffComponentTest"
 
 Run the complete core test suite with:
 
 .\gradlew.bat :core:test
-
-The aura tests verify lifecycle behaviour. They do not verify rendered pixels, GPU texture cleanup or batch-colour restoration.
 
 ## Manual Verification
 
@@ -302,10 +322,8 @@ Launch Desktop and enter a room configured to spawn Cerberus.
 
 ## Design Decisions and Changes
 
-The original approach treated the middle head as the Cerberus body and allowed its normal death handling to dispose the entity immediately. This conflicted with independent side-head survival because both side heads use the body as their attachment parent. The design was changed so the body remains until all three heads have died.
+The previous separate wolf sprites were replaced with a layered Cerberus appearance while retaining the independent three-head combat system. Side heads remain separate gameplay entities, and the main renderer combines their visuals into one boss.
 
-The phase threshold was also changed from the middle head’s health to combined health across all three heads. This better represents a three-head mini boss and prevents Phase 2 from starting solely because the middle head has taken damage.
+A dedicated projectile factory separates Cerberus's fireball appearance from the ordinary ranged-enemy projectile factory.
 
-For the enrage visual, the team avoided changing the shared `AnimationRenderComponent`. A Cerberus-specific render component was used instead, preventing the miniboss feature from changing rendering behaviour for unrelated entities.
-
-
+The visible wall chain communicates the existing movement restriction. Its wall attachment and the movement-boundary centre remain separate so that adding the visual does not alter the established combat movement.
