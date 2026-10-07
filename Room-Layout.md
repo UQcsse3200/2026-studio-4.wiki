@@ -35,7 +35,7 @@ As seen in the example below each room needs an id, title, and size. Furthermore
         `},`
 
 ### Example 2:
-As seen below is the main method of creating a room layout. As previously stated tiles are given IDs in `DreamlandTile.java` and because of this, room layouts are simply writing the tile ids wanted in the layout desired.
+As seen below is the main method of creating a room layout and is put where spawns is located in the example above. As previously stated tiles are given IDs in `DreamlandTile.java` and because of this, room layouts are simply writing the tile ids wanted in the layout desired.
 
 One thing to note is the room layout is mirrored, as in however it is created, whenever the room is loaded in game the bottom half becomes the top half and vice versa (0,0 top left when writing in `rooms.json` but top right becomes 0,0 in game)
 
