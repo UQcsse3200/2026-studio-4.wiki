@@ -33,13 +33,13 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Weapons Test Plan](Weapons-Test-Plan)
 * Game Screens and Areas
   * [Game Screens](Game-Screens)
-  * [Game Area](Game-Areas)
 * Room System
   * [Enemy Manager Component](Enemy-Manager-Component)
   * [Room Entity](Room-Entity)
   * [Room Manager](Room-Manager)
   * [Entity Manager Component](Entity-Manager-Component)
   * [Obstacle Component](Obstacle-Component)
+  * [Room Layout](Room-Layout)
 * [Terrain](Terrain)
 * [Concurrency & Threading](Concurrency-&-Threading): General-purpose multi-threading through the Job System.
 * [Settings](Settings): The Settings Screen.
