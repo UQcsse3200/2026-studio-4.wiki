@@ -50,7 +50,7 @@
 </details>
 
 <details>
-  <summary>Friendly NPCs</summary>
+  <summary>Interactable NPCs</summary>
 
   * [Friendly Npcs](Friendly-Npcs)
 </details>
