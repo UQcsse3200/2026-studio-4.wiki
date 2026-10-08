@@ -70,6 +70,7 @@
 <details>
   <summary>Music</summary>
 
+  * [Music](Music)
   * [Test Plan](Music-Test-Plan)
 </details>
 
