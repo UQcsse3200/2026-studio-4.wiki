@@ -1,6 +1,15 @@
 # Minimap Component
+## Usage
+The minimap is a UIComponenet that can be given to the player, to then be rendered by the `RenderService`
 
-## UML Diagram
+```java
+  void attachMinimap() {
+    var minimap = new Minimap(currentConfig, clearedRoomIds);
+    player.addComponent(minimap);
+  }
+```
+
+## UML Class Diagram
 ```mermaid
 classDiagram
     PlayerEntity "1" *-- "0..1" Minimap
@@ -29,6 +38,12 @@ classDiagram
         - List~Actor~ Children
         + void clearChildren()
     }
+    
+    UIComponent <|-- Minimap
+    class UIComponent {
+        # Stage stage
+        + void draw()
+    }
 
 
     Actor <|-- ShapeActor
@@ -41,4 +56,19 @@ classDiagram
     class ShapeActor {
         - ShapeRenderer shape
     }
+```
+
+## Sequence Diagram
+```mermaid
+sequenceDiagram
+    actor Player
+    Player->>RenderService: Starts Game
+
+    Player->>RoomManager: Interacts with room
+    RoomManager->>EventManager: trigger("RoomChanged", destinationRoom)
+    EventManager->>Minimap: onRoomChange(destinationRoom)
+    Minimap->>Table: clearChildren()
+    Table->>RenderService: draw()
+    
+    RenderService->>Player: updates screen
 ```
