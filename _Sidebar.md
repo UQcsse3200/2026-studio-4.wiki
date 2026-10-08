@@ -53,6 +53,7 @@
   <summary>Interactable NPCs</summary>
 
   * [Interactable NPCs](Interactable-NPCs)
+  * [Test Plan](Interactable-NPCs-Test-Plan)
 </details>
 
 <details>
