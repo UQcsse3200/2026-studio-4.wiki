@@ -1,7 +1,7 @@
 # Minimap Component
 
 ## UML Diagram
-```mermain
+```mermaid
 classDiagram
     PlayerEntity "1" *-- "0..1" Minimap
     Minimap "1" *-- "3" Table
