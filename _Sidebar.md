@@ -68,6 +68,12 @@
 </details>
 
 <details>
+  <summary>Music</summary>
+
+  * [Test Plan](Music-Test-Plan)
+</details>
+
+<details>
   <summary>Bosses</summary>
 
   * [Mini Boss 1: Cerberus](./Mini-Boss-1:-Cerberus)
