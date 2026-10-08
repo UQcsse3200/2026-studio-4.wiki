@@ -52,7 +52,7 @@
 <details>
   <summary>Interactable NPCs</summary>
 
-  * [Friendly Npcs](Friendly-Npcs)
+  * [Interactable Npcs](Interactable NPCs)
 </details>
 
 <details>
