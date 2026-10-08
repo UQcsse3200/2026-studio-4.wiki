@@ -52,7 +52,7 @@
 <details>
   <summary>Interactable NPCs</summary>
 
-  * [Interactable Npcs](Interactable NPCs)
+  * [Interactable NPCs](Interactable NPCs)
 </details>
 
 <details>
