@@ -2,7 +2,7 @@
 
 **Task:** [#190](https://github.com/UQcsse3200/2026-studio-4/issues/190)  
 **PR:** [#231](https://github.com/UQcsse3200/2026-studio-4/pull/231)  
-**Builds on:** [Friendly Npcs](Friendly-Npcs) (#191, PR #216)
+**Builds on:** [Interactable NPCs](Interactable-NPCs) (#191, PR #216)
 
 Reusable dialogue boxes and video cutscenes for story sequences. Content lives in JSON files and is started by sending an event on the player, so adding a new conversation or cutscene needs no new code.
 
@@ -35,7 +35,7 @@ Give the file name with or without `.json`. The terminal stays open if the file 
 
 Controls while something is playing: **SPACE / ENTER / left click** advance a dialogue line (the first press finishes the typewriter, the second goes to the next line) or skip a skippable cutscene. **ESC** leaves the dialogue entirely (the remaining lines are not shown; talk to the NPC again to restart it), or skips the cutscene if no dialogue is open. `F1` still opens the terminal, and while the terminal is open it gets all the input, so typing a command (including spaces) never advances a dialogue.
 
-The Friendly NPCs in the hub (Travelling Merchant, Wandering Spirit) also play these: press `E` next to one and its dialogue and cutscene run through this system.
+The Interactable NPCs in the hub (Travelling Merchant, Wandering Spirit) also play these: press `E` next to one and its dialogue and cutscene run through this system.
 
 ## Starting one from game code
 
@@ -75,7 +75,7 @@ player.getEvents().addListener(CutsceneEvents.CUTSCENE_FINISHED, (String id) -> 
 | `CUTSCENE_STARTED`, `CUTSCENE_FINISHED` | `(String cutsceneId)` |
 | `CUTSCENE_SKIPPED` | `(String cutsceneId)`, followed by `CUTSCENE_FINISHED` |
 
-`START_DIALOGUE`, `START_CUTSCENE`, `DIALOGUE_FINISHED`, `CUTSCENE_FINISHED` and `DIALOGUE_CUTSCENE_CUE` are the same events the Friendly NPC system uses (`NpcInteractionEvents`), so an NPC's `dialogueId` and `cutsceneId` in `friendlyNpcs.json` are just script file names.
+`START_DIALOGUE`, `START_CUTSCENE`, `DIALOGUE_FINISHED`, `CUTSCENE_FINISHED` and `DIALOGUE_CUTSCENE_CUE` are the same events the Interactable NPC system uses (`NpcInteractionEvents`), so an NPC's `dialogueId` and `cutsceneId` in `friendlyNpcs.json` are just script file names.
 
 `EventHandler` casts every listener of an event name to one argument count, so keep to the signatures above.
 
@@ -173,9 +173,12 @@ sequenceDiagram
 
 ## Tests
 
+Full plan, coverage and manual QA steps: [Cutscenes and Dialogue Test Plan](Cutscenes-and-Dialogue-Test-Plan).
+
 - `DialogueRunnerTest`
 - `NarrativeManagerComponentTest`
 - `NarrativeInputComponentTest`
 - `ScriptLoadingTest`
+- `Mp4VideoPlayerTest`
 - `EntityServiceFreezeTest`
 - `NarrativeCommandsTest`

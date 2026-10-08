@@ -60,6 +60,7 @@
   <summary>Cutscenes and Dialogue</summary>
 
   * [Cutscenes and Dialogue](Cutscenes-and-Dialogue)
+  * [Test Plan](Cutscenes-and-Dialogue-Test-Plan)
 </details>
 
 <details>
