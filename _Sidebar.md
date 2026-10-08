@@ -6,6 +6,7 @@
   <summary>Team 2</summary>
 
   * [Test Plan Sprint 2](test-plan-sprint-2)
+  * [Test Plan Sprint 3](test-plan-sprint-3)
 
 </details>
 
@@ -15,6 +16,9 @@
 
   * [CombatStatsComponent](Combat-Stat-Component)
   * [Player Abilities and Status Effects](Player-Abilities-and-Status-Effects)
+  * [Achievements](achievements)
+  * [AchievementService](achievements-service)
+  
 </details>
 
 <details>
