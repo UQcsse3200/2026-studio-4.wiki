@@ -69,7 +69,8 @@ The system doesn't display dialogue or play cutscenes itself. It asks the narrat
 8. [[Event contract](https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#event-contract)](#event-contract)
 9. [[Design decisions](https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#design-decisions)](#design-decisions)
 10. [[Testing plan](https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#testing-plan)](#testing-plan)
-11. [[Known limitations and future work](https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#known-limitations-and-future-work)](#known-limitations-and-future-work)
+11. [Tutorial NPC](#tutorial-npc)
+12. [[Known limitations and future work](https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#known-limitations-and-future-work)](#known-limitations-and-future-work)
 
 ---
 
@@ -697,6 +698,54 @@ All events go through the **player** entity's event handler. Constants live in `
 | **Room-cleared check via `BooleanSupplier`** | The NPC asks "is my room cleared?" without depending on `EnemyManagerComponent`. The manager supplies the answer, and tests can supply a simple flag. |
 | **Fail loudly on bad config** | Unknown NPC ids, missing animations or an unreadable `friendlyNpcs.json` throw on load with a clear message, instead of producing NPCs that silently don't appear. |
 | **NPC before items before exits on E** | Standing between an NPC and a door must never change rooms mid-conversation, and starting a conversation shouldn't also pick up an item underfoot. |
+
+---
+
+## Tutorial NPC
+
+The **Old Sage** is the first friendly NPC a new player meets. He stands in the Dungeon Selection room, a few tiles from where the player spawns, and teaches the basics of playing in one short dialogue. He is built entirely with the steps in [Adding an NPC](#adding-an-npc): config, dialogue and art only, with no Java changes.
+
+| File | What it adds |
+|---|---|
+| `configs/friendlyNpcs.json` | The `tutorialGuide` definition |
+| `configs/rooms.json` | Spawn at tile (12, 22) in the `selection` room, next to the `start` entry point (16, 21) |
+| `configs/dialogues/tutorial_guide.json` | The tutorial dialogue between the Sage and the player |
+| `images/tutorial_guide.atlas` | The old wizard at `96, 128` on `rogues.png`, the same sheet the Merchant and Hecate use |
+
+**What he teaches**
+
+| Topic | Keys / where |
+|---|---|
+| Moving and dashing | W A S D, Space |
+| Attacking | J (quick), K (heavy) |
+| Switching weapons | 1 sword, 2 knife, 3 bow |
+| Talking, picking up loot, using doorways | E |
+| Inventory and potions | I, Tab to cycle, Q to use |
+| Buying upgrades and potions | Travelling Merchant |
+| Abilities | Hecate, then L to use |
+| Reaching the dungeons | The bookshelves in the hall |
+
+**Design choices**
+
+- **Repeatable, no conditions.** `once`, `requiresRoomCleared` and `requiresCompleted` stay at their defaults, so a player who forgets a control can walk back and ask again.
+- **Dialogue only.** The player reads at their own pace: Space or J advances, Esc leaves early.
+- **Movement locked while talking**, so the player can't walk off mid-explanation.
+- **Placed by the spawn point**, so he's the first NPC the player sees, and kept clear of the Merchant (16, 16) and Hecate (11, 18).
+
+**Testing**
+
+| Check | Verified by |
+|---|---|
+| Defined as a dialogue-only NPC using `tutorial_guide`, with movement locked | `guideIsDefinedAsADialogueOnlyNpc` |
+| Repeatable, with no once-only, room-cleared or prerequisite gating | `guideCanBeRevisitedAnyTime` |
+| Spawns in the starting room | `guideStandsInTheStartingRoom` |
+| Dialogue loads, opens with the Sage, and every line has a known speaker and text | `tutorialDialogueLoadsAndOpensWithTheSage` |
+| Atlas and region exist; no two NPCs share a tile | Existing `FriendlyNpcAssetsTest`, `InteractableNpcConfigsTest` |
+| Prompt shows **Press E — Talk to Old Sage**, dialogue plays, controls return, can talk again | Manual |
+
+The first four tests are in `TutorialGuideConfigTest`.
+
+**Limitation:** the keys in the dialogue are plain text. If a keybind changes in `KeyboardPlayerInputComponent`, `tutorial_guide.json` needs updating to match.
 
 ---
 
