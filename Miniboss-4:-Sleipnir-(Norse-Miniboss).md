@@ -3,7 +3,7 @@ The Norse miniboss is modelled after Sleipnir (8 legged horse), it implements th
 
 | Horse Sprite | Health | Phase One | Phase Two Attacks| Classes Used |
 -- | -- | -- | -- | --
-|<img width="100" height="100" alt="image" src="https://github.com/user-attachments/assets/4e0cc5ed-cce3-44a2-aeb0-d5a2331e6dbe" /> [Sleipnir Default Sprite](https://opengameart.org/content/flare-model-horse) | 250 | `PatrolTask` used to wander four corners of room & `OneAttackTask` used to attack enemy when within 2f and cooldown once outside (have the given width) | `EarthquakeAttackTask` 5f ranged attack to player twice & `StampedeTask` which takes 10 from player every rotation by circling the player from 3 | `NPCFactory` `StampedeTaskTest` `OneAttackTaskTest` `EarthquakeTaskTest` `PatrolTaskTest` `EnemyAnimationController` `BossPhaseComponent`
+|<img width="100" height="80" alt="image" src="https://github.com/user-attachments/assets/4e0cc5ed-cce3-44a2-aeb0-d5a2331e6dbe" /> [Sleipnir Default Sprite](https://opengameart.org/content/flare-model-horse) | 250 | `PatrolTask` used to wander four corners of room & `OneAttackTask` used to attack enemy when within 2f and cooldown once outside (have the given width) | `EarthquakeAttackTask` 5f ranged attack to player twice & `StampedeTask` which takes 10 from player every rotation by circling the player from 3 | `NPCFactory` `StampedeTaskTest` `OneAttackTaskTest` `EarthquakeTaskTest` `PatrolTaskTest` `EnemyAnimationController` `BossPhaseComponent`
 
 ## Manual Testing
 Automatic Testing: `StampedeTaskTest`, `OneAttackTaskTest`, `EarthquakeTaskTest` & `PatrolTaskTest`
