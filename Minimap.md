@@ -9,6 +9,13 @@ The minimap is a UIComponenet that can be given to the player, to then be render
   }
 ```
 
+For the minimap to work you are required to provide a RoomConfig, and a reference to the cleared dungeonIds. Both should be provided by the `RoomManager`
+
+The minimap also gives the player a listener to the event `RoomChanged` which is triggered by the `RoomManager` (or whoever owns the lifetime of the player)
+
+> [!NOTE]
+> The minimap is not given to the room entities, since it lifetime should stay with the player since rooms are destroyed after it is switched out.
+
 ## UML Class Diagram
 ```mermaid
 classDiagram
