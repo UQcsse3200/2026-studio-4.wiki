@@ -12,6 +12,7 @@ You can use the navigation bar on the right to find the page you're looking for.
       * [Mini-boss 2 (Snake - Greek)](https://github.com/UQcsse3200/2026-studio-4/wiki/Mini-Boss-2:-Snake)
       * [Mini-boss 3 (Chinese Dragon)](https://github.com/UQcsse3200/2026-studio-4/wiki/Mini-Boss-3:-Chinese-Dragon)
       * [Mini-boss 4 (Sleipnir - Norse)](https://github.com/UQcsse3200/2026-studio-4/wiki/Miniboss-4:-Sleipnir-(Norse-Miniboss))
+      * [Final Boss - Grandpa](https://github.com/UQcsse3200/2026-studio-4/wiki/Final-Boss-Stage-2-Remake-and-Stage-3-Improvements)
   * [Components](Components)
   * [Configuring Entities](Configuring-Entities)
   * [Events](Event-System)
