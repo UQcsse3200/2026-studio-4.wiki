@@ -15,6 +15,6 @@ To test `EnemyAnimationController` used by Norse Miniboss, Sleipnir's sprite sho
 
 <img width="1027" height="847" alt="image" src="https://github.com/user-attachments/assets/48415f5e-5d00-4517-b609-53c036206b6b" />
 
-<img width="2668" height="2624" alt="NPCFactory" src="https://github.com/user-attachments/assets/2ef2e679-2d85-46cc-bd5a-ef780b8975b7" />
+<img width="2668" height="1100" alt="NPCFactory" src="https://github.com/user-attachments/assets/2ef2e679-2d85-46cc-bd5a-ef780b8975b7" />
 
 
