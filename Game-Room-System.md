@@ -20,6 +20,12 @@ A public string constant should be used as the event name then provide it an Exi
 entity.getEvents.trigger(RoomSelector.SWITCH_ROOM, exitConfig)
 ```
 
+### Notification events
+Events triggered by the `RoomSelector` to the room entity
+| Event | Trigger condition | Params | 
+| --- | --- | --- |
+| ROOM_SWITCHED_EVENT | Triggered on the new room switched into | `RoomConfig oldConfig, RoomConfig newConfig` |
+
 ## How it works internally
 The RoomSelector should only do one thing which is switch the current room. 
 To do this it will perform the following steps which it does in `setRoom()`:
