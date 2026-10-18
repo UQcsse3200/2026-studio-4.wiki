@@ -310,12 +310,11 @@ Launch Desktop and enter a room configured to spawn Cerberus.
 
 ### Creation and Visuals
 
-<img width="4543" alt="mermaid-diagram-2026-10-07-233042" src="https://github.com/u
+<img width="4543" alt="mermaid-diagram-2026-10-07-233042" src="https://github.com/user-attachments/assets/52cb62af-a96f-46a1-9166-8332cf4af936" />
 
 ### Attack And Phases
 
 <img width="4280" alt="mermaid-diagram-2026-10-07-233109" src="https://github.com/user-attachments/assets/ecc8c5b4-936e-4ba0-b4ec-17fcf1e366f1" />
-ser-attachments/assets/52cb62af-a96f-46a1-9166-8332cf4af936" />
 
 ### ECS, Death And Movement
 
