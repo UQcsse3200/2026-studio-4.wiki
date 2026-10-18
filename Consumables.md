@@ -2,14 +2,14 @@
 
 Consumables restore health, provide temporary protection or stat boosts, affect enemies, and attract nearby items. Each successful use removes one item from the player's inventory.
 
-Items are identified through `ItemCatalog`. The inventory stores their quantities and four hotbar assignments, while the selection and effect components handle choosing and using them.
+Items are identified through `ItemCatalog`. The inventory stores their quantities and four consumable-slot assignments, while the selection and effect components handle choosing and using them.
 
 ## Usage
 
 1. Collect a nearby ground item with **E**, or buy supplies from the [Merchant](https://github.com/UQcsse3200/2026-studio-4/wiki/Merchant).
 2. Press **I** to open the inventory book. On its Consumables page, select an item and press **Space** to equip or unequip it.
 3. Close the book with **I** or **Escape**.
-4. Press **Tab** to select a hotbar slot, then **Q** to use its item.
+4. Press **Tab** to select a consumable slot, then **Q** to use its item.
 
 | Context | Control | Action |
 | --- | --- | --- |
@@ -23,7 +23,7 @@ Items are identified through `ItemCatalog`. The inventory stores their quantitie
 
 The four slots hold assignable item types. Picking up a newly owned consumable type fills the first empty slot when one is available. Additional types remain in the backpack. Shop purchases and Item Draw rewards add stock without automatically assigning a slot; equip a newly purchased type through the book.
 
-Using the last copy clears that item's slot. Selection remains on the same slot until the player cycles again. Unequipping an item keeps its inventory quantity. See [Inventory UI](https://github.com/UQcsse3200/2026-studio-4/wiki/Inventory-UI) and [Hotbar](https://github.com/UQcsse3200/2026-studio-4/wiki/Hotbar) for the shared UI systems.
+Using the last copy clears that item's slot. Selection remains on the same slot until the player cycles again. Unequipping an item keeps its inventory quantity. See [Inventory UI (Team Five)](https://github.com/UQcsse3200/2026-studio-4/wiki/Inventory-UI-%28Team-Five%29) for book equipment controls and [Consumable Slots](https://github.com/UQcsse3200/2026-studio-4/wiki/Consumable-Slots) for the four-slot display and selection behaviour.
 
 ## Consumable effects
 
@@ -77,7 +77,7 @@ These events use the **player entity's event handler**:
 
 | Event | Parameters | Purpose |
 | --- | --- | --- |
-| `cycleConsumable` | None | Advance the selected hotbar index. |
+| `cycleConsumable` | None | Advance the selected consumable-slot index. |
 | `selectedConsumableChanged` | `String itemId` | Notify observers of the selected type; the ID can be `null` for an empty slot. |
 | `useSelectedConsumable` | None | Resolve the selected slot and request use of its item. |
 | `useConsumable` | `String itemId` | Request validation and use through `ConsumableEffectComponent`. |
@@ -126,7 +126,7 @@ The effect component exposes `long getRemainingMs(String id)` and `float getRema
 
 ## HUD and feedback
 
-The consumable hotbar displays four slots, item icons, quantities, the selected slot and the **Tab / Q** hints. Its Speed Potion ring reads the actual remaining fraction from `ConsumableEffectComponent`.
+The [Consumable Slots](https://github.com/UQcsse3200/2026-studio-4/wiki/Consumable-Slots) display shows four equipped positions along the bottom of the screen, with item icons, quantities, selection and **Tab / Q** hints. Its Speed Potion ring reads the actual remaining fraction from `ConsumableEffectComponent`; the ring is shown only while that type remains assigned to a slot.
 
 `PlayerFactory` attaches the following feedback components:
 
@@ -168,5 +168,5 @@ The consumable implementation and its integration with inventory and UI include 
 - [ConsumableSelectionComponent](https://github.com/UQcsse3200/2026-studio-4/blob/c6afd29db971ad2812bf366eaf1302ea237eeebd/source/core/src/main/com/csse3200/game/components/player/ConsumableSelectionComponent.java)
 - [Status effects](https://github.com/UQcsse3200/2026-studio-4/tree/c6afd29db971ad2812bf366eaf1302ea237eeebd/source/core/src/main/com/csse3200/game/components/statuseffects)
 - [Merchant](https://github.com/UQcsse3200/2026-studio-4/wiki/Merchant)
-- [Inventory UI](https://github.com/UQcsse3200/2026-studio-4/wiki/Inventory-UI)
-- [Hotbar](https://github.com/UQcsse3200/2026-studio-4/wiki/Hotbar)
+- [Inventory UI (Team Five)](https://github.com/UQcsse3200/2026-studio-4/wiki/Inventory-UI-%28Team-Five%29)
+- [Consumable Slots](https://github.com/UQcsse3200/2026-studio-4/wiki/Consumable-Slots)
