@@ -98,7 +98,7 @@ Enemy reward creation uses `ItemCatalog.createItems` to keep consumables and cur
 - Picking up more of an already owned type increases its count. It does not assign another slot or automatically re-equip a type that was manually unequipped.
 - Unequipping clears the slot assignment without removing stock. Using the final copy clears that type's slot.
 
-The bottom HUD contains **three weapon slots and four consumable slots**. `HotbarDisplay` renders the weapon group; `ConsumableHotbarDisplay` renders the consumable group. Both use `BottomHotbarLayout` for aligned, responsive sizing. Pickup changes inventory data, and the UI reads that shared state.
+The four [Consumable Slots](https://github.com/UQcsse3200/2026-studio-4/wiki/Consumable-Slots) display equipped item types and their quantities along the bottom of the screen. Pickup changes inventory data, and the display reads that shared state. Use [Inventory UI (Team Five)](https://github.com/UQcsse3200/2026-studio-4/wiki/Inventory-UI-%28Team-Five%29) for equipment controls and slot assignment through the book.
 
 Item use is handled separately by `ConsumableSelectionComponent` and `ConsumableEffectComponent`. See [Consumables](https://github.com/UQcsse3200/2026-studio-4/wiki/Consumables) for selection, use requests and effects.
 
@@ -148,6 +148,7 @@ The pickup implementation and its integration with inventory and input include t
 - [InventoryComponent](https://github.com/UQcsse3200/2026-studio-4/blob/c6afd29db971ad2812bf366eaf1302ea237eeebd/source/core/src/main/com/csse3200/game/components/player/InventoryComponent.java)
 - [KeyboardPlayerInputComponent](https://github.com/UQcsse3200/2026-studio-4/blob/c6afd29db971ad2812bf366eaf1302ea237eeebd/source/core/src/main/com/csse3200/game/components/player/KeyboardPlayerInputComponent.java)
 - [MagnetEffect](https://github.com/UQcsse3200/2026-studio-4/blob/c6afd29db971ad2812bf366eaf1302ea237eeebd/source/core/src/main/com/csse3200/game/components/statuseffects/MagnetEffect.java)
-- [Shared bottom hotbar layout](https://github.com/UQcsse3200/2026-studio-4/blob/c6afd29db971ad2812bf366eaf1302ea237eeebd/source/core/src/main/com/csse3200/game/components/maingame/BottomHotbarLayout.java)
+- [Consumable Slots](https://github.com/UQcsse3200/2026-studio-4/wiki/Consumable-Slots)
+- [Inventory UI (Team Five)](https://github.com/UQcsse3200/2026-studio-4/wiki/Inventory-UI-%28Team-Five%29)
 - [Consumables](https://github.com/UQcsse3200/2026-studio-4/wiki/Consumables)
 - [Merchant](https://github.com/UQcsse3200/2026-studio-4/wiki/Merchant)
