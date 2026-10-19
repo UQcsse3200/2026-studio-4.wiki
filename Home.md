@@ -46,6 +46,14 @@ You can use the navigation bar on the right to find the page you're looking for.
   * [Obstacle Component](Obstacle-Component)
   * [Room Layout](Room-Layout)
 * [Terrain](Terrain)
+* Items and Inventory
+  * [Consumables](https://github.com/UQcsse3200/2026-studio-4/wiki/Consumables)
+  * [Consumable Slots](https://github.com/UQcsse3200/2026-studio-4/wiki/Consumable-Slots)
+  * [Item Pickup](https://github.com/UQcsse3200/2026-studio-4/wiki/Item-Pickup)
+  * [Item Drops](https://github.com/UQcsse3200/2026-studio-4/wiki/Item-Drops)
+  * [Inventory UI (Team Five)](https://github.com/UQcsse3200/2026-studio-4/wiki/Inventory-UI-%28Team-Five%29)
+  * [Merchant](https://github.com/UQcsse3200/2026-studio-4/wiki/Merchant)
+  * [Items Test Plan](https://github.com/UQcsse3200/2026-studio-4/wiki/Items-Test-Plan)
 * [Concurrency & Threading](Concurrency-&-Threading): General-purpose multi-threading through the Job System.
 * [Settings](Settings): The Settings Screen.
 
