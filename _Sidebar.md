@@ -37,13 +37,16 @@
 <details>
   <summary>Items and Inventory</summary>
 
-  * [Consumables, Currency and Combat HUD — Sprint 2](Consumable-Items,-Currency-and-Combat-HUD-—-Sprint-2)
-  * [Team 5 Controls and Integration Contracts](Team-5-Controls-and-Integration-Contracts)
-  * [Team 5 Verification and Delivery Status](Team-5-Sprint-2-Verification)
+ 
   * [Item System](Item-System)
-  * [Spawning items from a room — items PR #198](Room-Item-Spawning)
-  * [Items, Inventory, Pickup and Strength Charm — Sprint 1 archive](Item-Drop,-Pickup-and-Strength-Charm-—-Sprint-1)
   * [Hotbar](https://github.com/UQcsse3200/2026-studio-4/wiki/Hotbar)
+  * [Consumables](https://github.com/UQcsse3200/2026-studio-4/wiki/Consumables)
+  * [Consumable Slots](https://github.com/UQcsse3200/2026-studio-4/wiki/Consumable-Slots)
+  * [Item Pickup](https://github.com/UQcsse3200/2026-studio-4/wiki/Item-Pickup)
+  * [Item Drops](https://github.com/UQcsse3200/2026-studio-4/wiki/Item-Drops)
+  * [Inventory UI (Team Five)](https://github.com/UQcsse3200/2026-studio-4/wiki/Inventory-UI-%28Team-Five%29)
+  * [Merchant](https://github.com/UQcsse3200/2026-studio-4/wiki/Merchant)
+  * [Test Plan](https://github.com/UQcsse3200/2026-studio-4/wiki/Items-Test-Plan)
 </details>
 
 <details>
