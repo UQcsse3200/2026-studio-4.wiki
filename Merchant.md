@@ -234,6 +234,6 @@ The merchant implementation includes the following test classes:
 - [Shop components and interfaces](https://github.com/UQcsse3200/2026-studio-4/tree/c6afd29db971ad2812bf366eaf1302ea237eeebd/source/core/src/main/com/csse3200/game/components/shop)
 - [Inventory transactions](https://github.com/UQcsse3200/2026-studio-4/blob/c6afd29db971ad2812bf366eaf1302ea237eeebd/source/core/src/main/com/csse3200/game/components/player/InventoryComponent.java)
 - [Item Draw services](https://github.com/UQcsse3200/2026-studio-4/tree/c6afd29db971ad2812bf366eaf1302ea237eeebd/source/core/src/main/com/csse3200/game/shop)
-- [Inventory UI](https://github.com/UQcsse3200/2026-studio-4/wiki/Inventory-UI)
+- [Inventory UI (Team Five)](https://github.com/UQcsse3200/2026-studio-4/wiki/Inventory-UI-%28Team-Five%29)
 - [Interactable NPCs](https://github.com/UQcsse3200/2026-studio-4/wiki/Interactable-NPCs)
 - [Upgrading Weapons](https://github.com/UQcsse3200/2026-studio-4/wiki/Upgraded-Weapons)
