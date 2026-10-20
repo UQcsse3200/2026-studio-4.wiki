@@ -35,8 +35,15 @@ A recommended starting place is [Getting Started](Getting-Started).
 <summary>Components</summary>
 
 * [CombatStatsComponent](Combat-Stat-Component)
-* [Achievements](achievements)
-* [AchievementService](achievements-service)
+
+<details>
+  <summary>Achievements</summary>
+
+  * [Achievements](achievements)
+  * [AchievementService](achievements-service)
+  * [Achievements Test Plan](achievements-test-plan)
+
+</details>
 
 </details>
 
