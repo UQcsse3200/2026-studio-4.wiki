@@ -6,6 +6,21 @@
 <p>Friendly NPCs are kept <strong>separate from enemies</strong> at every level: their own config file, room field, manager component and physics layer. They can't be damaged, targeted by spells, or block a room from being cleared.</p>
 <p>The system doesn't display dialogue or play cutscenes itself. It asks the narrative system (<code>NarrativeManagerComponent</code>) to play them by id, using events, and waits to be told they have finished.</p>
 
+**Contents**
+
+1. [[Player guide]](#player-guide)
+2. [[Acceptance criteria]](#acceptance-criteria)
+3. [[Adding an NPC]](#adding-an-npc)
+4. [[Architecture]](#architecture)
+5. [[UML class diagram]](#uml-class-diagram)
+6. [[Interaction state machine]](#interaction-state-machine)
+7. [[Sequence diagrams]](#sequence-diagrams)
+8. [[Event contract]](#event-contract)
+9. [[Design decisions]](#design-decisions)
+10. [[Testing plan]](#testing-plan)
+11. [Tutorial NPC](#tutorial-npc)
+12. [[Known limitations and future work]](#known-limitations-and-future-work)
+
 <hr>
 <h2>Player guide</h2>
 <ul>
@@ -43,21 +58,6 @@ The system is **data-driven**: every NPC uses the same code, and what makes one 
 Friendly NPCs are kept **separate from enemies** at every level: their own config file, room field, manager component and physics layer. They can't be damaged, targeted by spells, or block a room from being cleared.
 
 The system doesn't display dialogue or play cutscenes itself. It asks the narrative system (`NarrativeManagerComponent`) to play them by id, using events, and waits to be told they have finished.
-
-**Contents**
-
-1. [[Player guide]](#player-guide)
-2. [[Acceptance criteria]](#acceptance-criteria)
-3. [[Adding an NPC]](#adding-an-npc)
-4. [[Architecture]](#architecture)
-5. [[UML class diagram]](#uml-class-diagram)
-6. [[Interaction state machine]](#interaction-state-machine)
-7. [[Sequence diagrams]](#sequence-diagrams)
-8. [[Event contract]](#event-contract)
-9. [[Design decisions]](#design-decisions)
-10. [[Testing plan]](#testing-plan)
-11. [Tutorial NPC](#tutorial-npc)
-12. [[Known limitations and future work]](#known-limitations-and-future-work)
 
 ---
 
