@@ -3,15 +3,40 @@
 
 [Getting Started](Getting-Started)
 
-## Test Plans
-<details>
-  <summary>Team 2</summary>
 
-  * [Test Plan Sprint 2](test-plan-sprint-2)
-  * [Test Plan Sprint 3](test-plan-sprint-3)
-  * [Team 2 Test Plan](Team-2-test-plan)
+## Game Engine
+
+<details>
+  <summary>Entities and Components</summary>
+
+  * [Entity Component System (ECS)](Entity-Component-System-%28ECS%29)
+  * [Entities](Entities)
+  * [Components](Components)
+  * [Configuring Entities](Configuring-Entities)
+  * [Events](Event-System)
 
 </details>
+
+<details>
+  <summary>Input Handling</summary>
+
+  * [Input Handling Overview](Input-Handling-Overview)
+  * [Using the Input System](Using-the-Input-System)
+
+</details>
+
+* [Service Locator](Service-Locator)
+* [Loading Resources](Loading-Resources)
+* [Logging](Logging)
+* [Unit Testing](Unit-Testing)
+* [Debug Terminal](Debug-Terminal)
+* [Animations](Animations)
+* [Audio](Audio-System)
+* [AI](AI)
+* [Physics](Physics)
+* [Terrain](Terrain)
+* [Concurrency & Threading](Concurrency-&-Threading)
+* [Settings](Settings)
 
 ## Features
 
@@ -153,39 +178,15 @@
 
 </details>
 
-## Game Engine
-
+## Test Plans
 <details>
-  <summary>Entities and Components</summary>
+  <summary>Team 2</summary>
 
-  * [Entity Component System (ECS)](Entity-Component-System-%28ECS%29)
-  * [Entities](Entities)
-  * [Components](Components)
-  * [Configuring Entities](Configuring-Entities)
-  * [Events](Event-System)
+  * [Test Plan Sprint 2](test-plan-sprint-2)
+  * [Test Plan Sprint 3](test-plan-sprint-3)
+  * [Team 2 Test Plan](Team-2-test-plan)
 
 </details>
-
-<details>
-  <summary>Input Handling</summary>
-
-  * [Input Handling Overview](Input-Handling-Overview)
-  * [Using the Input System](Using-the-Input-System)
-
-</details>
-
-* [Service Locator](Service-Locator)
-* [Loading Resources](Loading-Resources)
-* [Logging](Logging)
-* [Unit Testing](Unit-Testing)
-* [Debug Terminal](Debug-Terminal)
-* [Animations](Animations)
-* [Audio](Audio-System)
-* [AI](AI)
-* [Physics](Physics)
-* [Terrain](Terrain)
-* [Concurrency & Threading](Concurrency-&-Threading)
-* [Settings](Settings)
 
 ## Troubleshooting
 
