@@ -1,6 +1,6 @@
-# AchievementService
+# Achievements Service
 
-Part of [Achievements](achievements) · [Achievements Test Plan](achievements-test-plan)
+Part of [Achievements](Achievements) · [Achievements Test Plan](Achievements-Test-Plan)
 
 `AchievementService` (`com.csse3200.game.services`) is the single registry for all `Achievement` objects. It receives `AchievementContext` updates from reporter components, dispatches unlock events, and exposes state for the UI and the save system.
 
