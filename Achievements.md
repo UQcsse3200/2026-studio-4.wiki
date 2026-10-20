@@ -1,6 +1,6 @@
 # Achievements
 
-Related pages: [AchievementService](achievements-service) · [Achievements Test Plan](achievements-test-plan)
+Related pages: [Achievements Service](Achievements-Service) · [Achievements Test Plan](Achievements-Test-Plan)
 
 ## 1. Overview
 
@@ -18,7 +18,7 @@ Design goals:
 | `AchievementsFactory` | Turns a config into an `Achievement` by switching on `config.type`. |
 | `Achievement` | Name, description, condition (`Predicate<AchievementContext>`), progress, target, category, unlocked flag. |
 | `AchievementContext` | A "something just happened" message. Reporters fill in only the fields relevant to the event. |
-| `AchievementService` | Registry and dispatcher, accessed via `ServiceLocator`. See [AchievementService](achievements-service). |
+| `AchievementService` | Registry and dispatcher, accessed via `ServiceLocator`. See [Achievements Service](Achievements-Service). |
 | Reporter components | Listen to game events, build a context, call `AchievementService.update`. |
 | `AchievementDisplay` | UI toast that listens for `achievementUnlocked`. |
 | `RunTimer` | Supplies dungeon completion time for speed-run achievements. |
@@ -280,7 +280,7 @@ entity.getEvents().addListener("potionUsed", (String id) -> {
 
 ## 8. Testing
 
-See [Achievements Test Plan](achievements-test-plan).
+See [Achievements Test Plan](Achievements-Test-Plan).
 
 ## 9. Reflection
 
