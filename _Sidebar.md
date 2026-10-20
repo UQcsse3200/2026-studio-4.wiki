@@ -48,9 +48,9 @@
 <details>
   <summary>Achievements</summary>
 
-  * [Achievements](achievements)
-  * [AchievementService](achievements-service)
-  * [Achievements Test Plan](achievements-test-plan)
+  * [Achievements](Achievements)
+  * [AchievementService](Achievements-Service)
+  * [Achievements Test Plan](Achievements-Test-Plan)
 
 </details>
   
