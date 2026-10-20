@@ -3,16 +3,31 @@ Welcome to the Studio 4 wiki!
 You can use the navigation bar on the right to find the page you're looking for.
 A recommended starting place is [Getting Started](Getting-Started).
 
-## Test Plans
 
-* Team 2: [Sprint 2](test-plan-sprint-2), [Sprint 3](test-plan-sprint-3), [Team 2 Test Plan](Team-2-test-plan)
-* [Items Test Plan](Items-Test-Plan)
-* [Interactable NPCs Test Plan](Interactable-NPCs-Test-Plan)
-* [Cutscenes and Dialogue Test Plan](Cutscenes-and-Dialogue-Test-Plan)
-* [Music Test Plan](Music-Test-Plan)
-* [Weapons Test Plan](Weapons-Test-Plan)
-* [Abilities & Spells Test Plan](Abilities-&-Spells-Test-Plan)
-* [Team 4 Rooms and Dungeons Test Plan](Team-4-Rooms-and-Dungeons-Test-Plan)
+## Game Engine
+
+* Entities and Components
+   * [Entity Component System (ECS)](Entity-Component-System-%28ECS%29)
+   * [Entities](Entities)
+   * [Components](Components)
+   * [Configuring Entities](Configuring-Entities)
+   * [Events](Event-System)
+* [Service Locator](Service-Locator)
+* [Loading Resources](Loading-Resources): Batch loading game resources through the Resource Service.
+* [Logging](Logging)
+* [Unit Testing](Unit-Testing)
+* [Debug Terminal](Debug-Terminal)
+* Input Handling
+   * [Input Handling Overview](Input-Handling-Overview)
+   * [Using the Input System](Using-the-Input-System)
+* [Animations](Animations): Adding animations to entities.
+* [Audio](Audio-System): Playing audio.
+* [AI](AI): Adding AI to entities.
+* [Physics](Physics): The physics engine.
+* [Terrain](Terrain)
+* [Concurrency & Threading](Concurrency-&-Threading): General-purpose multi-threading through the Job System.
+* [Settings](Settings): The Settings Screen.
+
 
 ## Features
 
@@ -82,29 +97,17 @@ A recommended starting place is [Getting Started](Getting-Started).
    * [[Petrification status and HUD]]
    * [[Combat HUD cleanup and low-health warning]]
 
-## Game Engine
 
-* Entities and Components
-   * [Entity Component System (ECS)](Entity-Component-System-%28ECS%29)
-   * [Entities](Entities)
-   * [Components](Components)
-   * [Configuring Entities](Configuring-Entities)
-   * [Events](Event-System)
-* [Service Locator](Service-Locator)
-* [Loading Resources](Loading-Resources): Batch loading game resources through the Resource Service.
-* [Logging](Logging)
-* [Unit Testing](Unit-Testing)
-* [Debug Terminal](Debug-Terminal)
-* Input Handling
-   * [Input Handling Overview](Input-Handling-Overview)
-   * [Using the Input System](Using-the-Input-System)
-* [Animations](Animations): Adding animations to entities.
-* [Audio](Audio-System): Playing audio.
-* [AI](AI): Adding AI to entities.
-* [Physics](Physics): The physics engine.
-* [Terrain](Terrain)
-* [Concurrency & Threading](Concurrency-&-Threading): General-purpose multi-threading through the Job System.
-* [Settings](Settings): The Settings Screen.
+## Test Plans
+
+* Team 2: [Sprint 2](test-plan-sprint-2), [Sprint 3](test-plan-sprint-3), [Team 2 Test Plan](Team-2-test-plan)
+* [Items Test Plan](Items-Test-Plan)
+* [Interactable NPCs Test Plan](Interactable-NPCs-Test-Plan)
+* [Cutscenes and Dialogue Test Plan](Cutscenes-and-Dialogue-Test-Plan)
+* [Music Test Plan](Music-Test-Plan)
+* [Weapons Test Plan](Weapons-Test-Plan)
+* [Abilities & Spells Test Plan](Abilities-&-Spells-Test-Plan)
+* [Team 4 Rooms and Dungeons Test Plan](Team-4-Rooms-and-Dungeons-Test-Plan)
 
 ## Troubleshooting
 
