@@ -39,9 +39,9 @@ A recommended starting place is [Getting Started](Getting-Started).
 <details>
   <summary>Achievements</summary>
 
-  * [Achievements](achievements)
-  * [AchievementService](achievements-service)
-  * [Achievements Test Plan](achievements-test-plan)
+  * [Achievements](Achievements)
+  * [Achievements Service](Achievements-Service)
+  * [Achievements Test Plan](Achievements-Test-Plan)
 
 </details>
 
