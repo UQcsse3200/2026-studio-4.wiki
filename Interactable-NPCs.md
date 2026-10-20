@@ -5,20 +5,7 @@
 <p>The system is <strong>data-driven</strong>: every NPC uses the same code, and what makes one NPC different from another (name, sprite, range, dialogue, cutscene, conditions) lives in <code>configs/friendlyNpcs.json</code>. NPCs are placed in rooms through <code>configs/rooms.json</code>. Adding an NPC needs no Java changes.</p>
 <p>Friendly NPCs are kept <strong>separate from enemies</strong> at every level: their own config file, room field, manager component and physics layer. They can't be damaged, targeted by spells, or block a room from being cleared.</p>
 <p>The system doesn't display dialogue or play cutscenes itself. It asks the narrative system (<code>NarrativeManagerComponent</code>) to play them by id, using events, and waits to be told they have finished.</p>
-<p><strong>Contents</strong></p>
-<ol>
-<li><a href="https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#player-guide">Player guide</a></li>
-<li><a href="https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#acceptance-criteria">Acceptance criteria</a></li>
-<li><a href="https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#adding-an-npc">Adding an NPC</a></li>
-<li><a href="https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#architecture">Architecture</a></li>
-<li><a href="https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#uml-class-diagram">UML class diagram</a></li>
-<li><a href="https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#interaction-state-machine">Interaction state machine</a></li>
-<li><a href="https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#sequence-diagrams">Sequence diagrams</a></li>
-<li><a href="https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#event-contract">Event contract</a></li>
-<li><a href="https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#design-decisions">Design decisions</a></li>
-<li><a href="https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#testing-plan">Testing plan</a></li>
-<li><a href="https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#known-limitations-and-future-work">Known limitations and future work</a></li>
-</ol>
+
 <hr>
 <h2>Player guide</h2>
 <ul>
@@ -59,18 +46,18 @@ The system doesn't display dialogue or play cutscenes itself. It asks the narrat
 
 **Contents**
 
-1. [[Player guide](https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#player-guide)](#player-guide)
-2. [[Acceptance criteria](https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#acceptance-criteria)](#acceptance-criteria)
-3. [[Adding an NPC](https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#adding-an-npc)](#adding-an-npc)
-4. [[Architecture](https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#architecture)](#architecture)
-5. [[UML class diagram](https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#uml-class-diagram)](#uml-class-diagram)
-6. [[Interaction state machine](https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#interaction-state-machine)](#interaction-state-machine)
-7. [[Sequence diagrams](https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#sequence-diagrams)](#sequence-diagrams)
-8. [[Event contract](https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#event-contract)](#event-contract)
-9. [[Design decisions](https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#design-decisions)](#design-decisions)
-10. [[Testing plan](https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#testing-plan)](#testing-plan)
+1. [[Player guide]](#player-guide)
+2. [[Acceptance criteria]](#acceptance-criteria)
+3. [[Adding an NPC]](#adding-an-npc)
+4. [[Architecture]](#architecture)
+5. [[UML class diagram]](#uml-class-diagram)
+6. [[Interaction state machine]](#interaction-state-machine)
+7. [[Sequence diagrams]](#sequence-diagrams)
+8. [[Event contract]](#event-contract)
+9. [[Design decisions]](#design-decisions)
+10. [[Testing plan]](#testing-plan)
 11. [Tutorial NPC](#tutorial-npc)
-12. [[Known limitations and future work](https://claude.ai/chat/96a9049d-0f80-4a48-b6f6-e852d7d6b14b#known-limitations-and-future-work)](#known-limitations-and-future-work)
+12. [[Known limitations and future work]](#known-limitations-and-future-work)
 
 ---
 
@@ -89,25 +76,6 @@ In the current build, the Dungeon Selection room has three NPCs:
 | Travelling Merchant | Dialogue, then cutscene. Repeatable. | Dialogue + cutscene |
 | Wandering Spirit | Dialogue, then cutscene. Once only. | Once-only interaction |
 | Sealed Guardian | Cutscene only. Needs the room cleared and the Spirit completed first. | Cutscene-only, conditions, prerequisites |
-
----
-
-## Acceptance criteria
-
-| Acceptance criterion | How it is met | Verified by |
-|---|---|---|
-| Player can detect when they are within interaction range of an NPC | `NpcInteractableComponent.isInRange` compares centre distances against the NPC's `interactionRange`; `FriendlyNpcManagerComponent.findNearestInRange` picks the closest | `detectsRangeFromCentres`, `spawnsOnRoomCreatedAndFindsNearestInRange` |
-| A visual indicator is displayed when an NPC can be interacted with | `NpcInteractionIndicatorComponent` draws a marker above the nearest available NPC; the HUD prompt shows the action | `showsIndicatorOnlyOnNearestAvailableNpc`, `indicatorEventsFireOnlyOnChange`, manual M1 |
-| Player can interact using the designated input | **E** → `RoomManager.interact()` → `NpcInteractableComponent.interact()` | `npcInRangeConsumesTheKeyPress`, manual M2 |
-| Interacting initiates the NPC's dialogue | `NpcInteractionSequence` sends `startDialogue(dialogueId, npc)` | `interactingStartsDialogue`, `runsDialogueThenCutsceneAndRestoresControls` |
-| NPCs can trigger a cutscene after or during dialogue | `cutsceneTiming`: `AFTER_DIALOGUE`, `BEFORE_DIALOGUE`, `DURING_DIALOGUE` (via `dialogueCutsceneCue`) | `cutsceneAfterDialogue…`, `cutsceneBeforeDialogue`, `duringDialogueCue…` |
-| Player movement is disabled when required | `PlayerActions.setControlsLocked`, only while a step whose `lockMovementDuring…` flag is set is running | `onlyLocksForStepsThatAskForIt`, `neverLocksWhenNothingAsksForIt` |
-| Player controls are restored when the sequence finishes | The lock is released on finish, cancel, death and dispose | `runsDialogueThenCutsceneAndRestoresControls`, `dyingCancelsAndUnlocksWithoutCompleting`, `disposeReleasesLock` |
-| NPCs can have different dialogue and cutscenes | Per-NPC `dialogueId` / `cutsceneId` in JSON | `shippedDefinitionsCoverDialogueOnlyCutsceneOnlyAndBoth` |
-| Configured without modifying core code | All per-NPC behaviour comes from `InteractableNpcConfig`; placement from `npcSpawns` | `shippedDefinitionsLoadAndValidate`, `everyRoomSpawnNamesADefinedNpc` |
-| NPCs can trigger an interaction only once | `once: true`, tracked in `NpcInteractorComponent` | `onceOnlyNpcCannotBeRepeated`, `repeatableNpcCanBeTalkedToAgain` |
-| Handles dialogue-only and cutscene-only NPCs | The sequence only queues the steps that are configured | `dialogueOnlyNpcLocksUntilDialogueFinishes`, `cutsceneOnlyNpcPlaysCutsceneWithoutDialogue` |
-| NPCs registered separately from enemies | `FriendlyNpcManagerComponent`, `npcSpawns`, `PhysicsLayer.FRIENDLY_NPC` | `roomClearedConditionReadsTheEnemyManager` |
 
 ---
 
