@@ -31,71 +31,136 @@ A recommended starting place is [Getting Started](Getting-Started).
 
 ## Features
 
-* Components
-   * [CombatStatsComponent](Combat-Stat-Component)
-   * [Achievements](achievements)
-   * [AchievementService](achievements-service)
-* Player
-   * [PlayerActions](Player-Actions)
-   * [PlayerCamera](Player-Camera)
-   * [PlayerAnimationController](Player-Animation-Controller)
-   * [PlayerStatsDisplay](Player-Stats-Display)
-   * [PlayerAnimations](Player-Animations)
-   * [Player Abilities and Status Effects](Player-Abilities-and-Status-Effects)
-* Items and Inventory
-   * [Item System](Item-System)
-   * [Hotbar](Hotbar)
-   * [Consumables](Consumables)
-   * [Consumable Slots](Consumable-Slots)
-   * [Item Pickup](Item-Pickup)
-   * [Item Drops](Item-Drops)
-   * [Inventory UI (Team Five)](Inventory-UI-%28Team-Five%29)
-   * [Merchant](Merchant)
-* Enemies
-   * [Enemies](Enemies)
-   * [EnemyStatDisplay](Enemy-Stat-Display)
-* Bosses
-   * [Mini Boss 1: Cerberus (Egyptian)](Mini-Boss-1:-Cerberus)
-   * [Mini Boss 2: Snake (Greek)](Mini-Boss-2:-Snake)
-   * [Mini Boss 2: Snake Remake](Snake-Miniboss-Remake)
-   * [Mini Boss 3: Chinese Dragon](Mini-Boss-3:-Chinese-Dragon)
-   * [Mini Boss 4: Sleipnir (Norse)](Miniboss-4:-Sleipnir-%28Norse-Miniboss%29)
-   * [Final Boss: Grandpa (Stage 2 Remake and Stage 3 Improvements)](Final-Boss-Stage-2-Remake-and-Stage-3-Improvements)
-* Interactable NPCs
-   * [Interactable NPCs](Interactable-NPCs)
-* Cutscenes and Dialogue
-   * [Cutscenes and Dialogue](Cutscenes-and-Dialogue)
-* Music
-   * [Music](Music)
-* Weapons
-   * [Weapons](Weapons): The weapons system.
-   * [Knife](Knife)
-   * [Sword](Sword)
-   * [Bow](Bow)
-   * [Weapon Rendering](Weapon-Rendering)
-   * [Upgrading Weapons](Upgraded-Weapons)
-* Abilities & Spells
-   * [Player Abilities and Status Effects](Player-Abilities-and-Status-Effects)
-   * [Status Effects](Status-Effects)
-* Rooms and Dungeons
-   * [Room Entity](Room-Entity)
-   * [Room Manager](Room-Manager)
-   * [Room Layout](Room-Layout)
-   * [Entity Manager Component](Entity-Manager-Component)
-   * [Enemy Manager Component](Enemy-Manager-Component)
-   * [Obstacle Component](Obstacle-Component)
-   * [Dungeon Generation](Dungeon-Generation)
-   * [Dungeon JSON Schema](Dungeon-JSON-Schema)
-* Game Screens and Areas
-   * [Game Screens](Game-Screens)
-   * [Game Area](Game-Areas)
-* UI
-   * [UI](UI): Rendering UI elements on the game screen.
-   * [Inventory UI](Inventory-UI)
-   * [[Interactable popups]]
-   * [[Invisibility potion HUD]]
-   * [[Petrification status and HUD]]
-   * [[Combat HUD cleanup and low-health warning]]
+<details>
+<summary>Components</summary>
+
+* [CombatStatsComponent](Combat-Stat-Component)
+* [Achievements](achievements)
+* [AchievementService](achievements-service)
+
+</details>
+
+<details>
+<summary>Player</summary>
+
+* [PlayerActions](Player-Actions)
+* [PlayerCamera](Player-Camera)
+* [PlayerAnimationController](Player-Animation-Controller)
+* [PlayerStatsDisplay](Player-Stats-Display)
+* [PlayerAnimations](Player-Animations)
+* [Player Abilities and Status Effects](Player-Abilities-and-Status-Effects)
+
+</details>
+
+<details>
+<summary>Items and Inventory</summary>
+
+* [Item System](Item-System)
+* [Hotbar](Hotbar)
+* [Consumables](Consumables)
+* [Consumable Slots](Consumable-Slots)
+* [Item Pickup](Item-Pickup)
+* [Item Drops](Item-Drops)
+* [Inventory UI (Team Five)](Inventory-UI-%28Team-Five%29)
+* [Merchant](Merchant)
+
+</details>
+
+<details>
+<summary>Enemies</summary>
+
+* [Enemies](Enemies)
+* [EnemyStatDisplay](Enemy-Stat-Display)
+
+</details>
+
+<details>
+<summary>Bosses</summary>
+
+* [Mini Boss 1: Cerberus (Egyptian)](Mini-Boss-1:-Cerberus)
+* [Mini Boss 2: Snake (Greek)](Mini-Boss-2:-Snake)
+* [Mini Boss 2: Snake Remake](Snake-Miniboss-Remake)
+* [Mini Boss 3: Chinese Dragon](Mini-Boss-3:-Chinese-Dragon)
+* [Mini Boss 4: Sleipnir (Norse)](Miniboss-4:-Sleipnir-%28Norse-Miniboss%29)
+* [Final Boss: Grandpa (Stage 2 Remake and Stage 3 Improvements)](Final-Boss-Stage-2-Remake-and-Stage-3-Improvements)
+
+</details>
+
+<details>
+<summary>Interactable NPCs</summary>
+
+* [Interactable NPCs](Interactable-NPCs)
+
+</details>
+
+<details>
+<summary>Cutscenes and Dialogue</summary>
+
+* [Cutscenes and Dialogue](Cutscenes-and-Dialogue)
+
+</details>
+
+<details>
+<summary>Music</summary>
+
+* [Music](Music)
+
+</details>
+
+<details>
+<summary>Weapons</summary>
+
+* [Weapons](Weapons): The weapons system.
+* [Knife](Knife)
+* [Sword](Sword)
+* [Bow](Bow)
+* [Weapon Rendering](Weapon-Rendering)
+* [Upgrading Weapons](Upgraded-Weapons)
+
+</details>
+
+<details>
+<summary>Abilities & Spells</summary>
+
+* [Player Abilities and Status Effects](Player-Abilities-and-Status-Effects)
+* [Status Effects](Status-Effects)
+
+</details>
+
+<details>
+<summary>Rooms and Dungeons</summary>
+
+* [Room Entity](Room-Entity)
+* [Room Manager](Room-Manager)
+* [Room Layout](Room-Layout)
+* [Entity Manager Component](Entity-Manager-Component)
+* [Enemy Manager Component](Enemy-Manager-Component)
+* [Obstacle Component](Obstacle-Component)
+* [Dungeon Generation](Dungeon-Generation)
+* [Dungeon JSON Schema](Dungeon-JSON-Schema)
+
+</details>
+
+<details>
+<summary>Game Screens and Areas</summary>
+
+* [Game Screens](Game-Screens)
+* [Game Area](Game-Areas)
+
+</details>
+
+<details>
+<summary>UI</summary>
+
+* [UI](UI): Rendering UI elements on the game screen.
+* [Inventory UI](Inventory-UI)
+* [[Interactable popups]]
+* [[Invisibility potion HUD]]
+* [[Petrification status and HUD]]
+* [[Combat HUD cleanup and low-health warning]]
+
+</details>
+
 
 
 ## Test Plans
