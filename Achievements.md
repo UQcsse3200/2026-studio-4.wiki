@@ -109,7 +109,7 @@ sequenceDiagram
 
 ### 3.1 Achievement definitions (JSON)
 
-Location: `TODO: path to achievements JSON` · Loaded in: `TODO: class that reads the JSON and calls AchievementsFactory.build + AchievementService.register`
+Location: `configs/achievements.json`, read with `FileLoader.readClass(AchievementConfig[].class, "configs/achievements.json")` · Registered in: `TODO: class that calls AchievementsFactory.build + AchievementService.register`
 
 ```json
 { "type": "enemyKillCount", "category": "Monsters", "enemyType": "WOLF",
