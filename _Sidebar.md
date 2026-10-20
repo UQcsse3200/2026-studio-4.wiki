@@ -45,8 +45,15 @@
 
   * [CombatStatsComponent](Combat-Stat-Component)
   * [Player Abilities and Status Effects](Player-Abilities-and-Status-Effects)
+<details>
+  <summary>Achievements</summary>
+
   * [Achievements](achievements)
   * [AchievementService](achievements-service)
+  * [Achievements Test Plan](achievements-test-plan)
+
+</details>
+  
 
 </details>
 
