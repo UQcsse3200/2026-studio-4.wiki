@@ -1,6 +1,6 @@
 # Achievements Test Plan
 
-Part of [Achievements](achievements) · [AchievementService](achievements-service)
+Part of [Achievements](Achievements) · [AchievementsService](Achievements-Service)
 
 ## Strategy
 
