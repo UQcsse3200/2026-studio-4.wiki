@@ -1,61 +1,111 @@
-# Welcome to the Studio 4 wiki!
+Welcome to the Studio 4 wiki!
+
 You can use the navigation bar on the right to find the page you're looking for.
+A recommended starting place is [Getting Started](Getting-Started).
 
-**A recommended starting place is [Getting Started](Getting-Started).**
+## Test Plans
 
-## Game Engine Links:
+* Team 2: [Sprint 2](test-plan-sprint-2), [Sprint 3](test-plan-sprint-3), [Team 2 Test Plan](Team-2-test-plan)
+* [Items Test Plan](Items-Test-Plan)
+* [Interactable NPCs Test Plan](Interactable-NPCs-Test-Plan)
+* [Cutscenes and Dialogue Test Plan](Cutscenes-and-Dialogue-Test-Plan)
+* [Music Test Plan](Music-Test-Plan)
+* [Weapons Test Plan](Weapons-Test-Plan)
+* [Abilities & Spells Test Plan](Abilities-&-Spells-Test-Plan)
+* [Team 4 Rooms and Dungeons Test Plan](Team-4-Rooms-and-Dungeons-Test-Plan)
+
+## Features
+
+* Components
+   * [CombatStatsComponent](Combat-Stat-Component)
+   * [Achievements](achievements)
+   * [AchievementService](achievements-service)
+* Player
+   * [PlayerActions](Player-Actions)
+   * [PlayerCamera](Player-Camera)
+   * [PlayerAnimationController](Player-Animation-Controller)
+   * [PlayerStatsDisplay](Player-Stats-Display)
+   * [PlayerAnimations](Player-Animations)
+   * [Player Abilities and Status Effects](Player-Abilities-and-Status-Effects)
+* Items and Inventory
+   * [Item System](Item-System)
+   * [Hotbar](Hotbar)
+   * [Consumables](Consumables)
+   * [Consumable Slots](Consumable-Slots)
+   * [Item Pickup](Item-Pickup)
+   * [Item Drops](Item-Drops)
+   * [Inventory UI (Team Five)](Inventory-UI-%28Team-Five%29)
+   * [Merchant](Merchant)
+* Enemies
+   * [Enemies](Enemies)
+   * [EnemyStatDisplay](Enemy-Stat-Display)
+* Bosses
+   * [Mini Boss 1: Cerberus (Egyptian)](Mini-Boss-1:-Cerberus)
+   * [Mini Boss 2: Snake (Greek)](Mini-Boss-2:-Snake)
+   * [Mini Boss 2: Snake Remake](Snake-Miniboss-Remake)
+   * [Mini Boss 3: Chinese Dragon](Mini-Boss-3:-Chinese-Dragon)
+   * [Mini Boss 4: Sleipnir (Norse)](Miniboss-4:-Sleipnir-%28Norse-Miniboss%29)
+   * [Final Boss: Grandpa (Stage 2 Remake and Stage 3 Improvements)](Final-Boss-Stage-2-Remake-and-Stage-3-Improvements)
+* Interactable NPCs
+   * [Interactable NPCs](Interactable-NPCs)
+* Cutscenes and Dialogue
+   * [Cutscenes and Dialogue](Cutscenes-and-Dialogue)
+* Music
+   * [Music](Music)
+* Weapons
+   * [Weapons](Weapons): The weapons system.
+   * [Knife](Knife)
+   * [Sword](Sword)
+   * [Bow](Bow)
+   * [Weapon Rendering](Weapon-Rendering)
+   * [Upgrading Weapons](Upgraded-Weapons)
+* Abilities & Spells
+   * [Player Abilities and Status Effects](Player-Abilities-and-Status-Effects)
+   * [Status Effects](Status-Effects)
+* Rooms and Dungeons
+   * [Room Entity](Room-Entity)
+   * [Room Manager](Room-Manager)
+   * [Room Layout](Room-Layout)
+   * [Entity Manager Component](Entity-Manager-Component)
+   * [Enemy Manager Component](Enemy-Manager-Component)
+   * [Obstacle Component](Obstacle-Component)
+   * [Dungeon Generation](Dungeon-Generation)
+   * [Dungeon JSON Schema](Dungeon-JSON-Schema)
+* Game Screens and Areas
+   * [Game Screens](Game-Screens)
+   * [Game Area](Game-Areas)
+* UI
+   * [UI](UI): Rendering UI elements on the game screen.
+   * [Inventory UI](Inventory-UI)
+   * [[Interactable popups]]
+   * [[Invisibility potion HUD]]
+   * [[Petrification status and HUD]]
+   * [[Combat HUD cleanup and low-health warning]]
+
+## Game Engine
+
 * Entities and Components
-  * [Entity Component System (ECS)](Entity-Component-System-(ECS))
-  * [Entities](Entities)
-  * [Enemies](Enemies)
-      * [Mini-boss 1 (Cerberus - Egyptian)](https://github.com/UQcsse3200/2026-studio-4/wiki/Mini-Boss-1:-Cerberus)
-      * [Mini-boss 2 (Snake - Greek)](https://github.com/UQcsse3200/2026-studio-4/wiki/Mini-Boss-2:-Snake)
-      * [Mini-boss 3 (Chinese Dragon)](https://github.com/UQcsse3200/2026-studio-4/wiki/Mini-Boss-3:-Chinese-Dragon)
-      * [Mini-boss 4 (Sleipnir - Norse)](https://github.com/UQcsse3200/2026-studio-4/wiki/Miniboss-4:-Sleipnir-(Norse-Miniboss))
-      * [Final Boss - Grandpa](https://github.com/UQcsse3200/2026-studio-4/wiki/Final-Boss-Stage-2-Remake-and-Stage-3-Improvements)
-  * [Components](Components)
-  * [Configuring Entities](Configuring-Entities)
-  * [Events](Event-System)
+   * [Entity Component System (ECS)](Entity-Component-System-%28ECS%29)
+   * [Entities](Entities)
+   * [Components](Components)
+   * [Configuring Entities](Configuring-Entities)
+   * [Events](Event-System)
 * [Service Locator](Service-Locator)
 * [Loading Resources](Loading-Resources): Batch loading game resources through the Resource Service.
-* [Logging](Logging): 
+* [Logging](Logging)
 * [Unit Testing](Unit-Testing)
 * [Debug Terminal](Debug-Terminal)
 * Input Handling
-  * [Input Handling Overview](Input-Handling-Overview)
-  * [Using the Input System](Using-the-Input-System)
-* [UI](UI): Rendering UI elements on the game screen.
-  * [Inventory UI](https://github.com/UQcsse3200/2026-studio-4/wiki/Inventory-UI)
+   * [Input Handling Overview](Input-Handling-Overview)
+   * [Using the Input System](Using-the-Input-System)
 * [Animations](Animations): Adding animations to entities.
 * [Audio](Audio-System): Playing audio.
 * [AI](AI): Adding AI to entities.
-* [Physics](Physics): The physics Engine.
-* [Weapons](Weapons): The weapons system.
-  * [Knife](Knife)
-  * [Sword](Sword)
-  * [Bow](Bow)
-  * [Weapon Rendering](Weapon-Rendering)
-  * [Weapons Test Plan](Weapons-Test-Plan)
-* Game Screens and Areas
-  * [Game Screens](Game-Screens)
-* Room System
-  * [Enemy Manager Component](Enemy-Manager-Component)
-  * [Room Entity](Room-Entity)
-  * [Room Manager](Room-Manager)
-  * [Entity Manager Component](Entity-Manager-Component)
-  * [Obstacle Component](Obstacle-Component)
-  * [Room Layout](Room-Layout)
+* [Physics](Physics): The physics engine.
 * [Terrain](Terrain)
-* Items and Inventory
-  * [Consumables](https://github.com/UQcsse3200/2026-studio-4/wiki/Consumables)
-  * [Consumable Slots](https://github.com/UQcsse3200/2026-studio-4/wiki/Consumable-Slots)
-  * [Item Pickup](https://github.com/UQcsse3200/2026-studio-4/wiki/Item-Pickup)
-  * [Item Drops](https://github.com/UQcsse3200/2026-studio-4/wiki/Item-Drops)
-  * [Inventory UI (Team Five)](https://github.com/UQcsse3200/2026-studio-4/wiki/Inventory-UI-%28Team-Five%29)
-  * [Merchant](https://github.com/UQcsse3200/2026-studio-4/wiki/Merchant)
-  * [Items Test Plan](https://github.com/UQcsse3200/2026-studio-4/wiki/Items-Test-Plan)
 * [Concurrency & Threading](Concurrency-&-Threading): General-purpose multi-threading through the Job System.
 * [Settings](Settings): The Settings Screen.
 
+## Troubleshooting
 
-
+* [MacOS Setup Guide](MacOS-Setup-Guide)
