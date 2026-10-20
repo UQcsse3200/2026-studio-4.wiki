@@ -49,7 +49,7 @@
   <summary>Achievements</summary>
 
   * [Achievements](Achievements)
-  * [AchievementService](Achievements-Service)
+  * [Achievement Service](Achievements-Service)
   * [Achievements Test Plan](Achievements-Test-Plan)
 
 </details>
