@@ -29,8 +29,6 @@ Boss reporters (`SnakeAchievementComponent`, `FinalBossAchievementComponent`) de
 
 `src/test/java/com/csse3200/game/components/achievements/AchievementReportersTest.java`
 
-These tests fire entity events and check the `AchievementCont# Achievements Test Plan
-
 Part of [Achievements](achievements) · [AchievementService](achievements-service)
 
 ## Strategy
