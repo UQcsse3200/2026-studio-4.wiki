@@ -56,3 +56,62 @@ MainGameExitDisplay | Displays save and delete exit choices
 </div></div></div><pre dir="ltr"><code></code></pre><!--EndFragment-->
 </body>
 </html>
+
+
+
+```mermaid
+classDiagram
+    class GameSaveData {
+        +int version
+        +float playTimeSeconds
+        +Map dungeonTimesSeconds
+        +ResumePosition resumePosition
+        +PlayerData playerData
+        +List unlockedAchievements
+        +Map achievementProgress
+    }
+
+    class ResumePosition {
+        +String roomId
+        +float x
+        +float y
+    }
+
+    class PlayerData {
+        +int health
+        +int gold
+        +Map inventory
+        +List charms
+        +List consumableSlots
+        +List upgradedWeapons
+        +String selectedWeapon
+    }
+
+    class GameSaveMapper {
+        +capture(player) GameSaveData
+        +restore(player, save)
+        +restore(player, save, atCheckpoint)
+        +restoreAchievements(save)
+    }
+
+    class FileLoader {
+        +save(saveData, slot)
+        +load(slot) GameSaveData
+        +saveExists(slot) boolean
+        +savePreview(slot)
+        +getSavePreview(slot)
+        +deleteSaveSlot(slot)
+        +getNextSaveSlot() int
+    }
+
+    class LocalSaveFiles {
+        +save_slot_N.json
+        +save_slot_N_preview.png
+    }
+
+    GameSaveData *-- ResumePosition
+    GameSaveData *-- PlayerData
+    GameSaveMapper ..> GameSaveData : captures/restores
+    FileLoader ..> GameSaveData : serializes JSON
+    FileLoader ..> LocalSaveFiles : reads/writes/deletes
+```
