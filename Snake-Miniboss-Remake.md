@@ -1,6 +1,8 @@
 ## Overview
 
-This page documents the Dungeon 2 Snake miniboss rework in [PR #223](https://github.com/UQcsse3200/2026-studio-4/pull/223), based on revision `16a98c0`.
+> **Current implementation:** checked against `main` at [78c7cd4](https://github.com/UQcsse3200/2026-studio-4/tree/78c7cd45309ed5839565af43eb3f34874f66313d) on 21 October 2026. Values below are defaults before room difficulty scaling unless stated otherwise.
+
+This page documents the current Egyptian Dungeon 2 Snake encounter. The original rework was merged in [#223](https://github.com/UQcsse3200/2026-studio-4/pull/223); subsequent achievement and obstacle-navigation changes are described below. The coverage tables retain their original `16a98c0` measurement baseline.
 
 The [original Snake miniboss page](https://github.com/UQcsse3200/2026-studio-4/wiki/Mini-Boss-2:-Snake) remains a record of the earlier implementation. This rework replaces its coil and poison-pool attacks with a two-phase encounter built around burrowing, aimed poison volleys and collectible shields.
 
@@ -73,6 +75,8 @@ Added assets provide poison formation, flight and fading, green hit feedback, ro
 | Component | Responsibility |
 | --- | --- |
 | `SnakeBurrowComponent` / `SnakeBurrowArena` | Phase progression, burrow timing, emergence attacks and safe positions |
+| `SnakeBurrowNavigator` / `SnakeBurrowCollision` | Collider-aware underground routing and wall-safe movement |
+| `SnakeAchievementComponent` | Encounter-scoped shield-pickup, exposed-hit and no-pickup achievements |
 | `SnakeBurrowVisualComponent` / `SnakePlayerHitVisualComponent` | Dust, trails, warnings and damage feedback |
 | `SnakePoisonVolleyComponent` / `SnakePoisonCollision` | Mouth aiming, volleys and projectile collisions |
 | `SnakeShieldPickupComponent` / `SnakeGemSpawnArea` | Visible gem placement, collection and healing |
@@ -84,7 +88,7 @@ Existing enemy death, item drops and room-clear handling are retained. Death or 
 
 ## Design choices and patterns
 
-The rework builds on the game's existing component framework. `NPCFactory.createSnakeMiniBoss(target)` assembles a normal `Entity`; there is no `Snake` entity subclass. All six Snake components belong to that entity, including the shield, gems and hit effect that act around the player. Projectiles and gems are private `Shot` and `Gem` objects held by their components, rather than independently registered entities.
+The rework builds on the game's existing component framework. `NPCFactory.createSnakeMiniBoss(target)` assembles a normal `Entity`; there is no `Snake` entity subclass. The Snake behaviour components, including the subsequently added achievement reporter, belong to that entity, including the shield, gems and hit effect that act around the player. Projectiles and gems are private `Shot` and `Gem` objects held by their components, rather than independently registered entities.
 
 | Design choice | Application and reason | Tradeoff |
 | --- | --- | --- |
@@ -270,7 +274,26 @@ sequenceDiagram
 
 Here the later attack is poison, but emergence calls the same shield's `tryBlock()`. The final durability point still blocks its attack. Healing and projectile damage continue to use the player's existing `CombatStatsComponent`; the shield changes the decision to call damage, rather than replacing the combat system.
 
+## Current navigation and achievements
+
+The Snake currently spawns in `dungeonTwoEnd`. `SnakeBurrowNavigator` plans underground routes around room obstacles using the Snake's collider footprint, and `SnakeBurrowCollision` checks movement against walls. Routes can be replanned when blocked. Warning positions must be safely reachable; an obstructed emergence is cancelled instead of forcing the Snake through a wall. This extends the original room-bounds and safe-emergence checks.
+
+The current character atlas is `images/snake-miniboss/snake.atlas`. Poison, gems and shield effects remain encounter-owned objects with their own cleanup. Ordinary magnetic room pickup does not collect shield gems.
+
+| Achievement | Trigger and boundary |
+| --- | --- |
+| Serpent Slayer | Defeat the Snake; reported through the room's `SNAKE_MINI_BOSS` kill event. |
+| What are those green things? | Defeat the Snake while the player is alive without collecting a shield gem during that encounter. Any gem pickup invalidates this attempt. |
+| Green bubble | First green shield-gem pickup during Phase 2. |
+| Whack-a-Mole | A damaging player attack during the post-emergence `EXPOSED` pause in either phase, before poison-spitting begins. A lethal hit qualifies; blocked/ineffective hits do not. |
+
+`SnakeAchievementComponent` reports the three challenge IDs through the shared achievement context/service. Progress is scoped to the current encounter and cleaned up on disposal. Being above ground during poison windup or firing is not sufficient for Whack-a-Mole.
+
+Sources: [SnakeBurrowNavigator.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/miniboss/snake/SnakeBurrowNavigator.java), [SnakeBurrowCollision.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/miniboss/snake/SnakeBurrowCollision.java), [SnakeAchievementComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/miniboss/snake/SnakeAchievementComponent.java). Merged updates: [#291](https://github.com/UQcsse3200/2026-studio-4/pull/291), [#296](https://github.com/UQcsse3200/2026-studio-4/pull/296), [#299](https://github.com/UQcsse3200/2026-studio-4/pull/299), [#371](https://github.com/UQcsse3200/2026-studio-4/pull/371). See [Enemy AI and Navigation](Enemy-AI-and-Navigation) and the [Team 1 Test Plan](Team-1-Enemies-and-Bosses-Test-Plan).
+
 ## Testing and coverage
+
+**Historical measurement:** the counts and percentages below describe the stated 4 October revision, not the latest `main`. Current navigation regression classes include `SnakeBurrowNavigatorTest`, `SnakeBurrowWallCollisionTest` and `SnakeBurrowRoomTraversalTest`. The three dedicated Snake achievement test classes added with the feature are absent after the later test consolidation; the current manual achievement cases are recorded in the Team 1 Test Plan.
 
 Coverage was measured on **4 October 2026**, using a clean checkout of `16a98c009727d651c15d94195082cc8c0d2b8422` with Gradle 8.5, JDK 21 and JaCoCo 0.8.9. The full core suite passed **1,767 tests**, with no failures, errors or skipped tests. The Snake package contains **124 tests across nine test classes**; `NPCFactoryTest` adds 11 factory tests, six of which specifically exercise Snake integration.
 
