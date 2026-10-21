@@ -3,6 +3,7 @@
 ## Overview
 
 The game stores each run in a numbered local save slot. Save data includes player progress, checkpoint information, inventory, upgrades, selected weapon, cleared rooms and dungeons and play time.
+Note:- When loads the player spawn in the saved room with the enemies again with their full health, he can only save cleared rooms progress.
 
 ## Save File Structure
 
