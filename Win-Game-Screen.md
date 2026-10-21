@@ -43,3 +43,24 @@ WinScreen | Displays the victory animation and music
 </body></html><!--EndFragment-->
 </body>
 </html>
+
+
+```mermaid
+sequenceDiagram
+    actor Player
+    participant Main as MainGameScreen
+    participant Game as GdxGame
+    participant Win as WinScreen
+
+    Main->>Main: stop run timer
+    Main->>Main: disable saveOnDispose
+    Main->>Game: schedule WIN_SCREEN transition
+    Game->>Main: dispose current screen
+    Note over Main: Completed run is not saved as resumable
+    Game->>Win: create WinScreen
+    Win->>Win: load GIF frames and play looping music
+    Win-->>Player: display animated victory screen
+
+    Player->>Win: click Main Menu
+    Win->>Game: setScreen(MAIN_MENU)
+```
