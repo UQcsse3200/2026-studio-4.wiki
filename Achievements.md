@@ -109,7 +109,7 @@ sequenceDiagram
 
 ### 3.1 Achievement definitions (JSON)
 
-Location: `configs/achievements.json`, read with `FileLoader.readClass(AchievementConfig[].class, "configs/achievements.json")` · Registered in: `TODO: class that calls AchievementsFactory.build + AchievementService.register`
+Location: `configs/achievements.json`, read with `FileLoader.readClass(AchievementConfig[].class, "configs/achievements.json")` · Registered in: `source/core/src/main/com/csse3200/game/screens/MainGameScreen.java`
 
 ```json
 { "type": "enemyKillCount", "category": "Monsters", "enemyType": "WOLF",
@@ -137,7 +137,7 @@ An unknown `type` throws `IllegalArgumentException` at build time.
 
 | Field | Set by | Read by |
 |---|---|---|
-| `enemyKilled` | `TODO: enemy death reporter` | `enemyKillCount`, `killStreak`, `enemySet` |
+| `enemyKilled` | `EnemyManagerComponent` | `enemyKillCount`, `killStreak`, `enemySet` |
 | `playerDamaged` | `AchievementProgressComponent` | `killStreak` |
 | `goldCollected` | `AchievementProgressComponent` | `gold` |
 | `dungeonEnteredId` | `RoomAcheivements` | `dungeonReached` |
@@ -161,7 +161,7 @@ ServiceLocator.getAchievementService().update(context);
 | `RoomAcheivements` | Room entity | `RoomClearService.DUNGEON_CLEARED`, `RoomSelector.ROOM_SWITCHED_EVENT` | Dungeon completed, with time from `RunTimer`, and dungeon entered. It also stops and starts the `RunTimer` dungeon clock on a dungeon change. |
 | `SnakeAchievementComponent` | Snake miniboss | Boss and player events | Snake challenge IDs |
 | `FinalBossAchievementComponent` | Final boss | Stage events | Final boss challenge IDs |
-| `TODO: enemy kill reporter` | | | `enemyKilled` |
+| `EnemyManagerComponent` | | | `enemyKilled` |
 
 ### Speed runs
 
@@ -205,10 +205,14 @@ Shared pattern in both boss reporters:
         └────────────────────────────────┘
 ```
 
-**Screenshots (TODO):**
+**Screenshots:**
 
-- `![Unlock toast](TODO: toast screenshot)`: the toast shown on unlock.
-- `![Achievements screen](TODO: screenshot)`: the achievements list screen grouped by category.
+- The toast shown on unlock: 
+<img width="466" height="77" alt="image" src="https://github.com/user-attachments/assets/20533a7d-00b4-422e-9bde-ace9ce31c714" />
+
+- The achievements list screen grouped by category: 
+<img width="823" height="586" alt="image" src="https://github.com/user-attachments/assets/0d727243-89bd-44c1-8c05-e435a46d8501" />
+
 
 ## 6. Extending the system
 
@@ -284,4 +288,15 @@ See [Achievements Test Plan](Achievements-Test-Plan).
 
 ## 9. Reflection
 
-> TODO (team): how the design changed during the project and why. Suggested points: hardcoded vs JSON-driven achievements, how boss achievements were added, issues found in testing.
+**Original plan.** We first built achievements as a component with a manager registered on each room. Rooms would trigger achievements and display the unlock notification.
+
+**Why it changed.** Achievements are triggered from all over the game: enemy kills, gold pickups, boss encounters and dungeon progress. With the room-based design, every one of these sources would have needed a dependency on the room's manager, and rooms would have needed extra wiring for each new achievement type. It also tied the notification to room code, so it would have broken whenever rooms were refactored.
+
+**What we did instead.**
+- Moved achievements into an `AchievementService` accessed through `ServiceLocator`, so any component can report an event without knowing about rooms.
+- Introduced `AchievementContext`, so gameplay code reports what happened and each achievement decides whether it counts.
+- Made achievements data-driven: they are defined in `configs/achievements.json` and built by `AchievementsFactory`, so most new achievements need no Java.
+- Made `AchievementDisplay` listen to the service directly, independent of rooms.
+- Handled boss challenges with string IDs reported by small encounter components, because their logic was too specific for a generic type.
+
+**Trade-offs.** The service locator gives global access, which we used sparingly and null-check in every reporter. Every context is offered to every achievement, which is cheap at about 50 achievements but means each condition must ignore contexts that aren't about it. 
