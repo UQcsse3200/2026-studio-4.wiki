@@ -85,10 +85,10 @@ A recommended starting place is [Getting Started](Getting-Started).
 <details>
 <summary>Bosses</summary>
 
-* [Cerberus (Greek)](Mini-Boss-1:-Cerberus)
+* [Cerberus (Greek)](https://github.com/UQcsse3200/2026-studio-4/wiki/Mini-Boss-1:-Cerberus)
 * [Snake (Egyptian)](Snake-Miniboss-Remake)
-* [Sleipnir (Norse)](Miniboss-4:-Sleipnir-%28Norse-Miniboss%29)
-* [Chinese Dragon](Mini-Boss-3:-Chinese-Dragon)
+* [Sleipnir (Norse)](https://github.com/UQcsse3200/2026-studio-4/wiki/Miniboss-4:-Sleipnir-%28Norse-Miniboss%29)
+* [Chinese Dragon](https://github.com/UQcsse3200/2026-studio-4/wiki/Mini-Boss-3:-Chinese-Dragon)
 * [Final Boss: Grandpa](Final-Boss-Grandpa)
 * [Final Boss: Stage 2 Remake and Stage 3 Improvements](Final-Boss-Stage-2-Remake-and-Stage-3-Improvements)
 
