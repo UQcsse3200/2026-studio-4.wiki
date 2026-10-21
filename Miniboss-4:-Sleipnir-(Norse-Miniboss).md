@@ -46,8 +46,8 @@ Manual checks:
 ## UML Diagrams & Sequence Diagrams - Miniboss Lifespan
 <img width="961" height="885" alt="image" src="https://github.com/user-attachments/assets/000c725e-3fd1-4e1b-b634-1236720bb344" />
 
+<img width="1172" height="832" alt="image" src="https://github.com/user-attachments/assets/9e403921-a2d6-48e9-9daa-79e7ec015155" />
 
-<img width="1027" height="847" alt="image" src="https://github.com/user-attachments/assets/48415f5e-5d00-4517-b609-53c036206b6b" />
 
 <img width="2668" height="1100" alt="NPCFactory" src="https://github.com/user-attachments/assets/2ef2e679-2d85-46cc-bd5a-ef780b8975b7" />
 
