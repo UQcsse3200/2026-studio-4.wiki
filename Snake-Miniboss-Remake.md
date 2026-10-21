@@ -1,12 +1,12 @@
 ## Overview
 
-> **Current implementation:** checked against `main` at [78c7cd4](https://github.com/UQcsse3200/2026-studio-4/tree/78c7cd45309ed5839565af43eb3f34874f66313d) on 21 October 2026. Values below are defaults before room difficulty scaling unless stated otherwise.
+> **Current implementation:** checked against `main` at [77e0b9b2](https://github.com/UQcsse3200/2026-studio-4/tree/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8) on 21 October 2026. Values below are defaults before room difficulty scaling unless stated otherwise.
 
-This page documents the current Egyptian Dungeon 2 Snake encounter. The original rework was merged in [#223](https://github.com/UQcsse3200/2026-studio-4/pull/223); subsequent achievement and obstacle-navigation changes are described below. The coverage tables retain their original `16a98c0` measurement baseline.
+This page documents the current Egyptian Dungeon 2 Snake encounter. The original rework was merged in [#223](https://github.com/UQcsse3200/2026-studio-4/pull/223); subsequent achievement, navigation and PR #388 balance changes are described below. Current test results and screenshots are in the [Team 1 Test Plan](Team-1-Enemies-and-Bosses-Test-Plan#test-coverage). The historical coverage tables on this page retain their original `16a98c0` measurement baseline.
 
 The [original Snake miniboss page](https://github.com/UQcsse3200/2026-studio-4/wiki/Mini-Boss-2:-Snake) remains a record of the earlier implementation. This rework replaces its coil and poison-pool attacks with a two-phase encounter built around burrowing, aimed poison volleys and collectible shields.
 
-The Snake retains 150 maximum health and uses the existing character artwork. Its size is increased to 2 × 2 world units. The encounter gives players short attack opportunities between burrow strikes, then adds projectile avoidance and gem collection at half health.
+The Snake has **250 base maximum health** and uses the existing character artwork at **3 × 3 world units**. Its ground collider is 90% of the sprite width and 40% of its height, aligned to the bottom centre: **2.7 × 1.2 world units** at this size. Room difficulty can increase maximum health; Phase 2 begins at half of the actual maximum, or 125 HP in an unscaled encounter. The encounter gives players short attack opportunities between burrow strikes, then adds projectile avoidance and gem collection at half health.
 
 ## Phase 1: Burrow and emerge
 
@@ -68,6 +68,12 @@ Actual damage triggers a green impact effect alongside the player's existing red
 
 The existing Snake sprite sheet is credited to Shravika in `NPCFactory`. The horizontal spit pose is an existing single-frame region, rotated to aim at the player. Burrow dust, trails and the ground warning are drawn in code.
 
+### Larger sprite and ground-aligned dust (PR #388)
+
+The initial burrow cloud, moving trail and emergence burst follow the **ground collider centre**, rather than the centre of the enlarged sprite. Dust particle size and spread are scaled by 1.5. Each particle's full rendered size, including pixel-grid rounding, is checked against walls and room bounds before emission and along its movement path. Blocked particles stop on clear ground and fade; a slow frame cannot move them through a thin wall.
+
+The warning circle keeps its existing attack centre and 0.9-unit radius. The larger dust effect does not enlarge the damaging area. Underground routes and emergence checks use the enlarged collider footprint.
+
 Added assets provide poison formation, flight and fading, green hit feedback, rotating gems, gem appearance and the translucent shield. Sources and attribution notes are recorded in [ASSETS.md](https://github.com/UQcsse3200/2026-studio-4/blob/16a98c009727d651c15d94195082cc8c0d2b8422/source/core/assets/images/snake-miniboss/ASSETS.md).
 
 ## Implementation and integration
@@ -82,7 +88,7 @@ Added assets provide poison formation, flight and fading, green hit feedback, ro
 | `SnakeShieldPickupComponent` / `SnakeGemSpawnArea` | Visible gem placement, collection and healing |
 | `SnakeShieldComponent` | Shared shield durability and rendering |
 
-`NPCFactory.createSnakeMiniBoss` connects these components. `EnemyManagerComponent` supplies room bounds and the gameplay camera, while `RoomAssets` manages textures. Default tuning is held in `SnakeMiniBossConfig`.
+`NPCFactory.createSnakeMiniBoss` connects these components. Its room-aware overload accepts the arena bounds and gameplay camera from `EnemyManagerComponent`, while `RoomAssets` manages textures. Encounter timing and attack settings are held in `SnakeMiniBossConfig`; gameplay health is loaded from the `snakeMiniBoss` entry in `configs/NPCs.json`, currently 250.
 
 Existing enemy death, item drops and room-clear handling are retained. Death or room disposal clears encounter effects, projectiles, gems and the shield. Player health locking and the local shortcut to the miniboss room are excluded from this rework.
 
@@ -209,7 +215,7 @@ sequenceDiagram
     B->>B: setCentre(warningCentre)
     B->>B: setUnderground(false)
     B->>V: hideWarning()
-    B->>V: startEmergence(warningCentre)
+    B->>V: startEmergence(groundCentre(warningCentre))
     alt Player alive and centre inside attack radius
         B->>S: tryBlock()
         alt Shield has durability
@@ -289,9 +295,15 @@ The current character atlas is `images/snake-miniboss/snake.atlas`. Poison, gems
 
 `SnakeAchievementComponent` reports the three challenge IDs through the shared achievement context/service. Progress is scoped to the current encounter and cleaned up on disposal. Being above ground during poison windup or firing is not sufficient for Whack-a-Mole.
 
-Sources: [SnakeBurrowNavigator.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/miniboss/snake/SnakeBurrowNavigator.java), [SnakeBurrowCollision.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/miniboss/snake/SnakeBurrowCollision.java), [SnakeAchievementComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/miniboss/snake/SnakeAchievementComponent.java). Merged updates: [#291](https://github.com/UQcsse3200/2026-studio-4/pull/291), [#296](https://github.com/UQcsse3200/2026-studio-4/pull/296), [#299](https://github.com/UQcsse3200/2026-studio-4/pull/299), [#371](https://github.com/UQcsse3200/2026-studio-4/pull/371). See [Enemy AI and Navigation](Enemy-AI-and-Navigation) and the [Team 1 Test Plan](Team-1-Enemies-and-Bosses-Test-Plan).
+Sources: [SnakeBurrowNavigator.java](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/src/main/com/csse3200/game/components/miniboss/snake/SnakeBurrowNavigator.java), [SnakeBurrowCollision.java](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/src/main/com/csse3200/game/components/miniboss/snake/SnakeBurrowCollision.java), [SnakeAchievementComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/src/main/com/csse3200/game/components/miniboss/snake/SnakeAchievementComponent.java). Merged updates: [#291](https://github.com/UQcsse3200/2026-studio-4/pull/291), [#296](https://github.com/UQcsse3200/2026-studio-4/pull/296), [#299](https://github.com/UQcsse3200/2026-studio-4/pull/299), [#371](https://github.com/UQcsse3200/2026-studio-4/pull/371). See [Enemy AI and Navigation](Enemy-AI-and-Navigation) and the [Team 1 Test Plan](Team-1-Enemies-and-Bosses-Test-Plan).
 
 ## Testing and coverage
+
+The full core report for `88c3393` records **185 passing tests** in the Snake test package, with **97% instruction coverage and 82% branch coverage** for the production Snake package. PR #388 adds three ground-anchor tests in `SnakeBurrowDustAnchorTest` and three wall/boundary tests in `SnakeBurrowVisualComponentTest`; those classes record 3/3 and 10/10 passes. `SnakeBurrowRoomTraversalTest` uses the enlarged footprint and passes all 10 tests. Screenshots and the complete-suite result are in the [Team 1 Test Plan](Team-1-Enemies-and-Bosses-Test-Plan).
+
+Current size and dust changes: [PR #388](https://github.com/UQcsse3200/2026-studio-4/pull/388), [NPCs.json](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/assets/configs/NPCs.json), [NPCFactory.java](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/src/main/com/csse3200/game/entities/factories/NPCFactory.java), [SnakeBurrowComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/src/main/com/csse3200/game/components/miniboss/snake/SnakeBurrowComponent.java) and [SnakeBurrowVisualComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/src/main/com/csse3200/game/components/miniboss/snake/SnakeBurrowVisualComponent.java).
+
+### Original rework evidence
 
 **Historical measurement:** the counts and percentages below describe the stated 4 October revision, not the latest `main`. Current navigation regression classes include `SnakeBurrowNavigatorTest`, `SnakeBurrowWallCollisionTest` and `SnakeBurrowRoomTraversalTest`. The three dedicated Snake achievement test classes added with the feature are absent after the later test consolidation; the current manual achievement cases are recorded in the Team 1 Test Plan.
 
