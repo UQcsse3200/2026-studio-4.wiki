@@ -129,7 +129,7 @@ sequenceDiagram
     participant Files as FileLoader
     participant Disk as Local save files
 
-    rect rgb(32, 42, 54)
+    rect rgba(32, 42, 54, 0.15)
         Note over Player,Disk: Starting a new run and saving
         Player->>Menu: Click Start
         Menu->>Files: getNextSaveSlot()
@@ -146,7 +146,7 @@ sequenceDiagram
         Files->>Disk: Write save_slot_N_preview.png
     end
 
-    rect rgb(36, 46, 43)
+    rect rgba(36, 46, 43, 0.15)
         Note over Player,Disk: Loading an existing save
         Player->>Game: Open Load Game screen
         Game->>Files: saveExists(slot)
@@ -161,7 +161,7 @@ sequenceDiagram
         Game->>Main: Start gameplay in selected slot
     end
 
-    rect rgb(48, 42, 35)
+    rect rgba(48, 42, 35, 0.15)
         Note over Player,Disk: Deleting a save
         Player->>Files: Confirm delete slot
         Files->>Disk: Delete save_slot_N.json
