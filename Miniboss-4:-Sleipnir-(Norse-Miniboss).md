@@ -48,9 +48,7 @@ Manual checks:
 
 <img width="1172" height="832" alt="image" src="https://github.com/user-attachments/assets/9e403921-a2d6-48e9-9daa-79e7ec015155" />
 
-<img width="2668" height="1100" alt="NPCFactory" src="https://github.com/user-attachments/assets/2ef2e679-2d85-46cc-bd5a-ef780b8975b7" />
-
-
+<img width="3592" height="1000" alt="NPCFactory" src="https://github.com/user-attachments/assets/1cd43ccf-fd63-434f-853c-b34a007fe444" />
 
 
 ## Sources and merged work
