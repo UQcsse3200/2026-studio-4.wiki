@@ -1,129 +1,122 @@
-# Team 1 — Enemies and Bosses Test Plan
+Testing is divided into automated unit tests and manual gameplay tests.
 
-> **Implementation baseline:** `main` at [78c7cd4](https://github.com/UQcsse3200/2026-studio-4/tree/78c7cd45309ed5839565af43eb3f34874f66313d), checked on 21 October 2026.
+This plan covers Team 1 enemies, minibosses, the Final Boss and ordinary-drop magnetic pickup. Shared systems are checked where they interact with these features.
 
-## Scope and evidence status
+**Version:** `main` at [78c7cd4](https://github.com/UQcsse3200/2026-studio-4/tree/78c7cd45309ed5839565af43eb3f34874f66313d), 21 October 2026.
 
-This plan covers Team 1 regular enemies, minibosses, Final Boss stages, boss challenge reporters, and the Team 1 ordinary-drop pickup contribution. Shared room, status, item, achievement and UI systems are integration dependencies; ownership of those systems remains with their contributing teams.
+# Automated Unit Testing
 
-**This update inventories tests present in the documented source revision and defines manual checks. It does not claim that a new automated suite, coverage run or playtest was executed.** Existing coverage reports remain linked from the Snake and Final Boss remake pages with their original dates/revisions. Record new results against the commit actually tested.
-
-Related: [Enemies](Enemies) · [Enemy AI and Navigation](Enemy-AI-and-Navigation) · [EnemyStatDisplay](Enemy-Stat-Display) · [Final Boss: Grandpa](Final-Boss-Grandpa).
-
-## Current automated regression inventory
-
-The table lists representative existing test classes by feature. Source links are pinned to the baseline so removed/renamed tests are not mistaken for current tests. Visual-component tests check state/lifecycle; they do not establish visual quality or game balance.
-
-| Feature | Current test classes | Verification scope |
-| --- | --- | --- |
-| Regular enemy lifecycle and splitting | [EnemyDeathComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/EnemyDeathComponentTest.java), [EnemyAnimationDisposalTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/npc/EnemyAnimationDisposalTest.java), [SplitComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/SplitComponentTest.java), [EnemyManagerComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/rooms/EnemyManagerComponentTest.java) | Death animation/disposal, one split into two children, no recursive split and room tracking. |
-| Ground movement and attacks | [GroundChaseTaskTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/tasks/GroundChaseTaskTest.java), [ObstacleNavigationTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/ai/movement/ObstacleNavigationTest.java), [LungeAttackTaskTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/tasks/LungeAttackTaskTest.java), [MedusaHitRecoveryComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/npc/MedusaHitRecoveryComponentTest.java) | Collider clearance, pursuit recovery, attack cancellation and Medusa recovery. |
-| Minotaur combat integration | [MinotaurCombatIntegrationTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/entities/enemy/MinotaurCombatIntegrationTest.java), [MinotaurAnimationControllerTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/npc/MinotaurAnimationControllerTest.java), [MinotaurAttackRenderComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/rendering/MinotaurAttackRenderComponentTest.java), [MinotaurDashTrailComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/rendering/MinotaurDashTrailComponentTest.java) | Attack timing, one-hit windows, directional rendering and dash feedback. |
-| Flying enemies | [FlyingEnemyPatrolComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/npc/FlyingEnemyPatrolComponentTest.java), [PatrolTaskTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/tasks/PatrolTaskTest.java), [RangedAttackTaskTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/tasks/RangedAttackTaskTest.java), [ProjectileMovementComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/npc/ProjectileMovementComponentTest.java), [FloatingDemonProjectileFactoryTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/entities/factories/FloatingDemonProjectileFactoryTest.java) | Spawn-relative patrol, spread attacks, projectile resources, movement and wall checks. |
-| Stats, factories and health bars | [EnemyStatDisplayTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/npc/EnemyStatDisplayTest.java), [NPCFactoryTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/entities/factories/NPCFactoryTest.java), [DragonPhaseComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/miniboss/dragon/DragonPhaseComponentTest.java), [CerberusStatusEffectsTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/entities/factories/CerberusStatusEffectsTest.java) | Component assembly, health/max-health updates, scaling/phase boundaries and shared status support. |
-| Snake navigation and attacks | [SnakeBurrowNavigatorTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/miniboss/snake/SnakeBurrowNavigatorTest.java), [SnakeBurrowWallCollisionTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/miniboss/snake/SnakeBurrowWallCollisionTest.java), [SnakeBurrowRoomTraversalTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/miniboss/snake/SnakeBurrowRoomTraversalTest.java), [SnakeBurrowComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/miniboss/snake/SnakeBurrowComponentTest.java), [SnakePoisonVolleyComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/miniboss/snake/SnakePoisonVolleyComponentTest.java) | Underground routes, footprint collision, traversal, phase timing, immunity and volleys. |
-| Snake shields and pickups | [SnakeShieldComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/miniboss/snake/SnakeShieldComponentTest.java), [SnakeShieldPickupComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/miniboss/snake/SnakeShieldPickupComponentTest.java), [SnakeGemSpawnAreaTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/miniboss/snake/SnakeGemSpawnAreaTest.java) | Shield durability, refill/healing, visibility/bounds and safe gem placement. |
-| Cerberus lifecycle | [CerberusTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/entities/enemy/CerberusTest.java), [CerberusDeathComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/miniboss/cerberus/CerberusDeathComponentTest.java), [CerberusPhaseComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/miniboss/cerberus/CerberusPhaseComponentTest.java), [CerberusProjectileComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/miniboss/cerberus/CerberusProjectileComponentTest.java) | Three-head assembly, independent death, combined-health phases and projectile lifecycle. |
-| Dragon skills | [DragonTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/entities/enemy/DragonTest.java), [DragonAttackCoordinatorComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/miniboss/dragon/DragonAttackCoordinatorComponentTest.java), [DragonCloudDashMovementComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/miniboss/dragon/DragonCloudDashMovementComponentTest.java), [DragonStormZoneComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/miniboss/dragon/DragonStormZoneComponentTest.java), [ThunderOrbHitComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/miniboss/dragon/ThunderOrbHitComponentTest.java) | Phase plans, obstacle-safe dash, delayed zones and single-hit projectile behaviour. |
-| Sleipnir | [SleipnirEnemyTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/miniboss/SleipnirEnemyTest.java), [OneAttackTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/tasks/OneAttackTest.java), [EarthquakeAttackTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/tasks/EarthquakeAttackTest.java), [StampedeTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/tasks/StampedeTest.java) | Factory/task behaviour and the two combat phases. |
-| Final Boss progression | [FinalBossStageOneEntranceTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/boss/FinalBossStageOneEntranceTest.java), [FinalBossHealthProgressionTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/boss/FinalBossHealthProgressionTest.java), [FinalBossPhaseControllerComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/boss/FinalBossPhaseControllerComponentTest.java), [FinalBossPetrificationComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/boss/FinalBossPetrificationComponentTest.java), [FinalBossGrandpaReturnTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/boss/FinalBossGrandpaReturnTest.java) | Entrance, scripted health boundaries, phase protection, petrification and peaceful ending. |
-| Final Boss Stage 2 | [FinalBossStageTwoFireIntegrationTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/boss/FinalBossStageTwoFireIntegrationTest.java), [FinalBossStageTwoIceIntegrationTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/boss/FinalBossStageTwoIceIntegrationTest.java), [FinalBossStageTwoPlayerIceIntegrationTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/boss/FinalBossStageTwoPlayerIceIntegrationTest.java), [FinalBossStageTwoPickupIntegrationTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/boss/FinalBossStageTwoPickupIntegrationTest.java), [FinalBossStageTwoIceInputTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/boss/FinalBossStageTwoIceInputTest.java) | Fire/walls, cover, fractional player ice damage, pickups and input cleanup. |
-| Final Boss Stage 3 | [FinalBossStageThreeVolleyTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/boss/FinalBossStageThreeVolleyTest.java), [FinalBossStageThreeSlamTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/boss/FinalBossStageThreeSlamTest.java), [FinalBossStatueCollisionTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/boss/FinalBossStatueCollisionTest.java), [FinalBossTornadoSpacingIntegrationTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/boss/FinalBossTornadoSpacingIntegrationTest.java), [FinalBossTornadoDamageIntegrationTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/boss/FinalBossTornadoDamageIntegrationTest.java) | Volley/strike timing, slams, statue walls, tornado spacing and shared damage. |
-| Boss achievement regression | [FinalBossAchievementComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/boss/FinalBossAchievementComponentTest.java) | Stage 1 break achievement only; do not infer all seven Final Boss challenge paths are covered. |
-| Team 1 ordinary-drop pickup contribution | [RoomMagneticPickupComponentTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/items/RoomMagneticPickupComponentTest.java), [MagneticPickupHintDisplayTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/maingame/MagneticPickupHintDisplayTest.java) | Hold-E activation, drop ownership/lifecycle and hint behaviour. |
-
-## Achievement coverage boundaries
-
-- `FinalBossAchievementComponentTest` exists and covers the Stage 1 break challenge, including attempted damage while shielded/rounded to zero, damage over time, event ordering, death/disposal and fresh attempts. It is not a seven-achievement end-to-end suite.
-- The current tree has no dedicated tests for the other six Final Boss achievement paths. Existing Stage 2/3 gameplay tests and shared achievement configuration/service tests do not by themselves verify every encounter trigger.
-- `SnakeGreenBubbleAchievementTest`, `SnakeNoShieldPickupAchievementTest` and `SnakeWhackAMoleAchievementTest` were removed in the later test consolidation. Current `NPCFactoryTest` verifies reporter attachment, not all three challenge behaviours. Retain the manual checks below until dedicated regression coverage is restored.
-- Shared current classes are `AchievementsTest`, `AchievementReportersTest` and `AchievementServiceTest`. The old `AchievementTest`, `AchievementConfigTest` and `AchievementsFactoryTest` names are not the current inventory. This page does not alter the shared achievement documentation.
-
-## Running tests
-
-From the repository's `source` directory, use the project's supported JDK/Gradle setup described in [Getting Started](Getting-Started):
+Run from the repository root with JDK 21:
 
 ```bash
-./gradlew :core:test
+cd source
+./gradlew spotlessCheck :core:test
 ```
 
-For a focused regression during an edit:
+On Windows, use `.\gradlew.bat` in place of `./gradlew`.
 
-```bash
-./gradlew :core:test \
-  --tests 'com.csse3200.game.components.tasks.GroundChaseTaskTest' \
-  --tests 'com.csse3200.game.ai.movement.ObstacleNavigationTest' \
-  --tests 'com.csse3200.game.components.npc.MedusaHitRecoveryComponentTest'
+## Files
 
-./gradlew :core:test \
-  --tests 'com.csse3200.game.components.miniboss.snake.*' \
-  --tests 'com.csse3200.game.components.boss.*'
-```
+The main test files are listed below. They are under [source/core/src/test/com/csse3200/game](https://github.com/UQcsse3200/2026-studio-4/tree/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game).
 
-On Windows, use `.\gradlew.bat` with the same task and test filters. Reports are written to `source/core/build/reports/tests/test/index.html` relative to the repository root. A focused run is not full-suite evidence. Generate a fresh JaCoCo report at the same commit before reporting new coverage; do not reuse the October 4 figures as current results.
+- **EnemyDeathComponentTest.java / EnemyAnimationDisposalTest.java / SplitComponentTest.java / EnemyManagerComponentTest.java**: Death animation/disposal, one split into two children, no recursive split and room tracking.
+- **GroundChaseTaskTest.java / ObstacleNavigationTest.java / LungeAttackTaskTest.java / MedusaHitRecoveryComponentTest.java**: Collider clearance, pursuit recovery, attack cancellation and Medusa recovery.
+- **MinotaurCombatIntegrationTest.java / MinotaurAnimationControllerTest.java / MinotaurAttackRenderComponentTest.java / MinotaurDashTrailComponentTest.java**: Attack timing, one-hit windows, directional rendering and dash feedback.
+- **FlyingEnemyPatrolComponentTest.java / PatrolTaskTest.java / RangedAttackTaskTest.java / ProjectileMovementComponentTest.java / FloatingDemonProjectileFactoryTest.java**: Spawn-relative patrol, spread attacks, projectile resources, movement and wall checks.
+- **EnemyStatDisplayTest.java / NPCFactoryTest.java / DragonPhaseComponentTest.java / CerberusStatusEffectsTest.java**: Component assembly, health/max-health updates, scaling/phase boundaries and shared status support.
+- **SnakeBurrowNavigatorTest.java / SnakeBurrowWallCollisionTest.java / SnakeBurrowRoomTraversalTest.java / SnakeBurrowComponentTest.java / SnakePoisonVolleyComponentTest.java**: Underground routes, footprint collision, traversal, phase timing, immunity and volleys.
+- **SnakeShieldComponentTest.java / SnakeShieldPickupComponentTest.java / SnakeGemSpawnAreaTest.java**: Shield durability, refill/healing, visibility/bounds and safe gem placement.
+- **CerberusTest.java / CerberusDeathComponentTest.java / CerberusPhaseComponentTest.java / CerberusProjectileComponentTest.java**: Three-head assembly, independent death, combined-health phases and projectile lifecycle.
+- **DragonTest.java / DragonAttackCoordinatorComponentTest.java / DragonCloudDashMovementComponentTest.java / DragonStormZoneComponentTest.java / ThunderOrbHitComponentTest.java**: Phase plans, obstacle-safe dash, delayed zones and single-hit projectile behaviour.
+- **SleipnirEnemyTest.java / OneAttackTest.java / EarthquakeAttackTest.java / StampedeTest.java**: Factory/task behaviour and the two combat phases.
+- **FinalBossStageOneEntranceTest.java / FinalBossHealthProgressionTest.java / FinalBossPhaseControllerComponentTest.java / FinalBossPetrificationComponentTest.java / FinalBossGrandpaReturnTest.java**: Entrance, scripted health boundaries, phase protection, petrification and peaceful ending.
+- **FinalBossStageTwoFireIntegrationTest.java / FinalBossStageTwoIceIntegrationTest.java / FinalBossStageTwoPlayerIceIntegrationTest.java / FinalBossStageTwoPickupIntegrationTest.java / FinalBossStageTwoIceInputTest.java**: Fire/walls, cover, fractional player ice damage, pickups and input cleanup.
+- **FinalBossStageThreeVolleyTest.java / FinalBossStageThreeSlamTest.java / FinalBossStatueCollisionTest.java / FinalBossTornadoSpacingIntegrationTest.java / FinalBossTornadoDamageIntegrationTest.java**: Volley/strike timing, slams, statue walls, tornado spacing and shared damage.
+- **FinalBossAchievementComponentTest.java**: Stage 1 break achievement only; do not infer all seven Final Boss challenge paths are covered.
+- **RoomMagneticPickupComponentTest.java / MagneticPickupHintDisplayTest.java**: Hold-E activation, drop ownership/lifecycle and hint behaviour.
 
-## Manual scenario matrix
+## Test results
 
-Start with fresh runs/encounters where needed. Check actual maximum health after scaling instead of assuming fixed unscaled HP. All cases below are **pending a recorded run** for this documentation baseline.
+The [Game Unit Tests run](https://github.com/UQcsse3200/2026-studio-4/actions/runs/39570040244) for `78c7cd4` completed successfully on 21 October 2026. It ran `./gradlew test` with OpenJDK 21. The complete job log contains **2,703 PASSED entries** across the repository. This total includes all teams' tests. The [Java Format run](https://github.com/UQcsse3200/2026-studio-4/actions/runs/39570040293) for the same commit also passed.
 
-| ID | Scenario | Actions | Expected result |
-| --- | --- | --- | --- |
-| T1-01 | Regular enemy variants | Visit all four dungeon themes. Check skin/animation/health bar, bomb fuse and dodge, parent death producing exactly two nonrecursive children, and non-splitting chase variants. | Bomb damages only eligible overlap at fuse expiry; children are tracked; room clears after all tracked enemies die. |
-| T1-02 | Walls, crowds and interrupted pursuit | Chase around corners/doorways with several enemies; interrupt with lunge/recovery; conceal the player; test near room boundaries. | No footprint clipping or waypoint overshoot; blocked enemies stop/replan/yield; chase resumes appropriately and concealment suppresses acquisition. |
-| T1-03 | Medusa and Minotaur | Hit Medusa during lunge preparation and movement, including a child; repeat during recovery. Observe Minotaur axe and post-charge attacks. | Medusa recovery refreshes without contact damage/knockback; Minotaur damage matches its attack window and each attack hits at most once. |
-| T1-04 | Flying enemies and resources | Observe Wasp, Harpy, Crow and Jingwei in their rooms; move behind walls and watch volleys/impact animation. | Patrol stays spawn-relative; three-shot spread uses the themed regions; shots cannot pass through walls. Fallback resources remain valid. |
-| T1-05 | Scaling and health display | Enter boss rooms after different completed-dungeon counts; inspect starting/current/max health and damage to the half-health boundary. | Full health at spawn, correctly filled bars and no premature phase transition. Dragon base maximum is 200; phase threshold is half actual maximum. |
-| T1-06 | Cerberus | Kill the middle head first, then side heads; enter/leave mist, let it expire, kill its source, and observe movement/status restoration. | Surviving heads keep functioning; chain/body persist while required; one complete-boss achievement after all heads die. Record mist-effect restoration, not only visual removal. |
-| T1-07 | Snake routes and shield | Fight near solid corners; observe underground detours/warnings; enter Phase 2; collect/refill gems at health below and at 40%; consume all six blocks. | No wall crossing or unsafe emergence; visible reachable pickups; refill does not stack, qualifying heal is 15% of max, and the sixth block prevents damage. |
-| T1-08 | Snake achievements | Use separate fresh attempts for no-gem victory and first Phase 2 pickup. Hit during EXPOSED (including lethal hit), then compare poison windup/firing and blocked hits. | Only the correct three challenge conditions unlock; no-gem attempt requires living player at defeat; later attempts do not inherit prior pickup/hit state. |
-| T1-09 | Dragon and Sleipnir | Check both phases, moving/attack animations, wall interactions, skill cleanup, Sleipnir dust and each defeat achievement. | Skills match phase plans, cancelled/owned effects clear on death, and one matching boss kill is reported. |
-| T1-10 | Final Boss Stage 1 | Run both summon waves and the full break. Dodge/stay in petrification warnings. Use separate attempts for no hit, blocked hit, pre-fired projectile and damage over time during the break. | Eight then sixteen summons; full 7-second break; 0.5-second petrification warning; only an uninterrupted qualifying break unlocks the achievement. |
-| T1-11 | Final Boss Stage 2 | Collect reserves, hold/release J, fire at walls/cover/boss, exhaust reserves and complete the stage. Compare fireball avoidance with shielded contact. | Four accepted 0.25 impacts remove 1 HP; normal attacks are blocked; an actual ice hit unlocks its challenge; any boss-fireball hit invalidates fireproof; phase exit clears input/hints/resources. |
-| T1-12 | Final Boss Stage 3 achievements | Take ice hits in three separate consecutive volleys; repeat with a missed volley and multiple hits in one volley. Compare sword/dagger with ranged hits; trigger a statue evade teleport. | One streak count per volley, miss resets, qualifying melee and first successful statue teleport unlock only their matching achievements. |
-| T1-13 | Statues, tornadoes and ending | Observe five statues, wall/spacing behaviour, ground shockwaves and tornado contact including overlap/jumping; defeat the last statue. | At most four tornadoes, one shared damage clock, jump does not avoid tornado contact; hazards/locks clear and peaceful Grandpa completes the room. |
-| T1-14 | Ordinary-drop magnetic pickup | Use short E, a full 1-second hold, release during flight, then create new drops and hold again; test room exit/death and nearby boss-specific pickups. | Short interaction and completed hold do not both trigger; travelling drops keep moving, new drops need a new hold, rewards are not duplicated, and boss ice/gems retain separate collection. |
-| T1-15 | Cleanup and repeated attempts | Leave/re-enter rooms, die during warnings, and dispose encounters while projectiles/effects/spawns are pending. | No lingering UI, damage, timers, frozen controls or duplicate rewards; a fresh encounter starts with fresh attempt state. |
+**Screenshot 1 — Successful test run on the documented main commit.**
 
-## Debug entry and reproducibility
+![Successful Game Unit Tests run for main 78c7cd4](https://github.com/user-attachments/assets/35cda94b-eed8-4d9a-8207-5a63c5472f73)
 
-Use current room IDs with `room goto <roomId>`: `dungeonOneEnd`, `dungeonTwoEnd`, `dungeonThreeEnd`, `dungeonFourEnd` and `finalBossRoom`. `room fb_stage <1|2|3>` enters a fresh Final Boss encounter directly at the selected stage from outside the room. It cannot be treated as completion of skipped stages or a reset of an ongoing encounter. `room clear` bypasses normal combat and is unsuitable as evidence for kill/challenge conditions.
+**Screenshot 2 — Final Boss Stage 1 break achievement tests.** All 16 tests in `FinalBossAchievementComponentTest` passed, including shielded hits, damage over time and interrupted attempts.
 
-When testing unlocks, record whether the achievement was already unlocked in the loaded save. Prefer a fresh test save/run for repeatable first-unlock observations.
+![All 16 Final Boss Stage 1 break achievement tests passed](https://github.com/user-attachments/assets/eb74cea5-14f9-417a-938f-e02b35e5d2e4)
 
-## Result record
+**Screenshot 3 — Snake underground navigation tests.** All 13 tests in `SnakeBurrowNavigatorTest` passed, covering wall corners, wide collision footprints, unreachable targets and route updates.
 
-For each execution, record:
+![All 13 Snake underground navigation tests passed](https://github.com/user-attachments/assets/05eddb55-19b8-43b0-8e64-1fb97442fef2)
 
-| Field | Required evidence |
+These are screenshots of the [same CI job](https://github.com/UQcsse3200/2026-studio-4/actions/runs/39570040244/job/119121627677). The run generated a JaCoCo report but did not upload the HTML report as an artifact, so no current coverage percentage is reported here. After a local full test run, open:
+
+- Test report: `source/core/build/reports/tests/test/index.html`
+- Coverage report: `source/core/build/reports/jacoco/test/html/index.html`
+
+The other six Final Boss achievement paths and the three Snake challenge conditions still need the manual checks below; the current dedicated achievement test above covers only the Stage 1 break challenge. Historical coverage results remain on the [Snake remake](Snake-Miniboss-Remake#testing-and-coverage) and [Final Boss remake](Final-Boss-Stage-2-Remake-and-Stage-3-Improvements#historical-measured-coverage-and-scope) pages under their original revisions.
+
+# Manual Testing
+
+Use a fresh run or encounter for each achievement attempt. Record the commit, save state, actual result and a screenshot or short video when completing a check. The steps below describe the expected behaviour; manual results for this revision have not yet been recorded.
+
+## Keybindings
+
+| Key | Action |
 | --- | --- |
-| Source | Full commit SHA, branch and relevant PR |
-| Environment | OS, JDK, Gradle and launch/test command |
-| Preconditions | Room, completed-dungeon count, health/max health, equipment/statuses and achievement/save state |
-| Automated result | Command, passed/failed/skipped counts and report/log link |
-| Manual result | Scenario ID, actual behaviour, pass/fail and screenshot/video where useful |
-| Follow-up | Issue/PR for any failure; do not mark a case passed until rechecked |
+| W / A / S / D | Move |
+| Space | Dash; jump when enabled during the Final Boss statue phase |
+| J | Normal attack; hold to fire collected ice in Final Boss Stage 2 |
+| K | Heavy weapon attack |
+| E | Short interaction; hold for 1 second to collect ordinary drops magnetically |
+| F1 | Open or close the debug terminal |
 
-## Merged work represented by this plan
+## Test setup
 
-The following merged changes are grouped by their effect on Team 1 documentation. Cross-team contributions are identified where relevant; this is not a claim that Team 1 owns the whole shared subsystem.
+Use `room goto <roomId>` in the terminal to reach a boss room:
 
-| Work area | Merged PRs |
+| Boss | Room ID |
 | --- | --- |
-| Regular enemy foundations, animation, death and splitting | [#35](https://github.com/UQcsse3200/2026-studio-4/pull/35), [#63](https://github.com/UQcsse3200/2026-studio-4/pull/63), [#77](https://github.com/UQcsse3200/2026-studio-4/pull/77), [#113](https://github.com/UQcsse3200/2026-studio-4/pull/113) |
-| Final Boss foundations and three-stage refinements | [#128](https://github.com/UQcsse3200/2026-studio-4/pull/128), [#141](https://github.com/UQcsse3200/2026-studio-4/pull/141), [#154](https://github.com/UQcsse3200/2026-studio-4/pull/154), [#161](https://github.com/UQcsse3200/2026-studio-4/pull/161) |
-| Cerberus head combat, layered visuals and cleanup | [#143](https://github.com/UQcsse3200/2026-studio-4/pull/143), [#153](https://github.com/UQcsse3200/2026-studio-4/pull/153), [#188](https://github.com/UQcsse3200/2026-studio-4/pull/188), [#255](https://github.com/UQcsse3200/2026-studio-4/pull/255) |
-| Dragon, Snake remake and Sleipnir | [#206](https://github.com/UQcsse3200/2026-studio-4/pull/206), [#223](https://github.com/UQcsse3200/2026-studio-4/pull/223), [#233](https://github.com/UQcsse3200/2026-studio-4/pull/233) |
-| Final Boss fire/ice remake and tornado improvements | [#218](https://github.com/UQcsse3200/2026-studio-4/pull/218) |
-| Enemy balance, contact, walls and themed chase variants | [#225](https://github.com/UQcsse3200/2026-studio-4/pull/225), [#226](https://github.com/UQcsse3200/2026-studio-4/pull/226), [#229](https://github.com/UQcsse3200/2026-studio-4/pull/229), [#249](https://github.com/UQcsse3200/2026-studio-4/pull/249) |
-| Room/debug, tileset/wall integration and spawn bounds | [#243](https://github.com/UQcsse3200/2026-studio-4/pull/243), [#245](https://github.com/UQcsse3200/2026-studio-4/pull/245), [#286](https://github.com/UQcsse3200/2026-studio-4/pull/286) |
-| Boss achievements, Dragon/scaling fixes and Snake challenges | [#289](https://github.com/UQcsse3200/2026-studio-4/pull/289), [#291](https://github.com/UQcsse3200/2026-studio-4/pull/291), [#296](https://github.com/UQcsse3200/2026-studio-4/pull/296) |
-| Snake and regular enemy navigation | [#299](https://github.com/UQcsse3200/2026-studio-4/pull/299), [#325](https://github.com/UQcsse3200/2026-studio-4/pull/325) |
-| Minotaur attack integration (Team 5 contribution) | [#312](https://github.com/UQcsse3200/2026-studio-4/pull/312) |
-| Shared NPC factory, flying patrol/projectiles and Medusa recovery | [#332](https://github.com/UQcsse3200/2026-studio-4/pull/332), [#341](https://github.com/UQcsse3200/2026-studio-4/pull/341) |
-| Team 1 magnetic-pickup contribution | [#339](https://github.com/UQcsse3200/2026-studio-4/pull/339) |
-| Sleipnir sprite/dust update | [#346](https://github.com/UQcsse3200/2026-studio-4/pull/346) |
-| Enemy asset organisation and themed flying projectiles | [#371](https://github.com/UQcsse3200/2026-studio-4/pull/371), [#380](https://github.com/UQcsse3200/2026-studio-4/pull/380) |
+| Cerberus | `dungeonOneEnd` |
+| Snake | `dungeonTwoEnd` |
+| Sleipnir | `dungeonThreeEnd` |
+| Dragon | `dungeonFourEnd` |
+| Final Boss | `finalBossRoom` |
 
-The baseline excludes changes that have not reached `main`, including the proposed Dungeon 2 placement/Snake visual update in PR #388 and enemy sprite fixes in PR #373 at the time of this review. Recheck the source revision before incorporating those changes.
+From outside the Final Boss room, `room fb_stage 1`, `room fb_stage 2` or `room fb_stage 3` starts a fresh encounter at that stage. Test kill and challenge conditions through normal combat; `room clear` bypasses those conditions. For unlock checks, use a save where the relevant achievement is still locked.
 
-Historical evidence: [Snake remake](Snake-Miniboss-Remake#testing-and-coverage) and [Final Boss remake](Final-Boss-Stage-2-Remake-and-Stage-3-Improvements#historical-measured-coverage-and-scope). Current encounter contracts take precedence over archived design diagrams.
+## Gameplay checks
+
+1. **Regular enemy variants** → Visit all four dungeon themes. Check skin/animation/health bar, bomb fuse and dodge, parent death producing exactly two nonrecursive children, and non-splitting chase variants. **Expected:** Bomb damages only eligible overlap at fuse expiry; children are tracked; room clears after all tracked enemies die.
+
+2. **Walls, crowds and interrupted pursuit** → Chase around corners/doorways with several enemies; interrupt with lunge/recovery; conceal the player; test near room boundaries. **Expected:** No footprint clipping or waypoint overshoot; blocked enemies stop/replan/yield; chase resumes appropriately and concealment suppresses acquisition.
+
+3. **Medusa and Minotaur** → Hit Medusa during lunge preparation and movement, including a child; repeat during recovery. Observe Minotaur axe and post-charge attacks. **Expected:** Medusa recovery refreshes without contact damage/knockback; Minotaur damage matches its attack window and each attack hits at most once.
+
+4. **Flying enemies and resources** → Observe Wasp, Harpy, Crow and Jingwei in their rooms; move behind walls and watch volleys/impact animation. **Expected:** Patrol stays spawn-relative; three-shot spread uses the themed regions; shots cannot pass through walls. Fallback resources remain valid.
+
+5. **Scaling and health display** → Enter boss rooms after different completed-dungeon counts; inspect starting/current/max health and damage to the half-health boundary. **Expected:** Full health at spawn, correctly filled bars and no premature phase transition. Dragon base maximum is 200; phase threshold is half actual maximum.
+
+6. **Cerberus** → Kill the middle head first, then side heads; enter/leave mist, let it expire, kill its source, and observe movement/status restoration. **Expected:** Surviving heads keep functioning; chain/body persist while required; one complete-boss achievement after all heads die. Record mist-effect restoration, not only visual removal.
+
+7. **Snake routes and shield** → Fight near solid corners; observe underground detours/warnings; enter Phase 2; collect/refill gems at health below and at 40%; consume all six blocks. **Expected:** No wall crossing or unsafe emergence; visible reachable pickups; refill does not stack, qualifying heal is 15% of max, and the sixth block prevents damage.
+
+8. **Snake achievements** → Use separate fresh attempts for no-gem victory and first Phase 2 pickup. Hit during EXPOSED (including lethal hit), then compare poison windup/firing and blocked hits. **Expected:** Only the correct three challenge conditions unlock; no-gem attempt requires living player at defeat; later attempts do not inherit prior pickup/hit state.
+
+9. **Dragon and Sleipnir** → Check both phases, moving/attack animations, wall interactions, skill cleanup, Sleipnir dust and each defeat achievement. **Expected:** Skills match phase plans, cancelled/owned effects clear on death, and one matching boss kill is reported.
+
+10. **Final Boss Stage 1** → Run both summon waves and the full break. Dodge/stay in petrification warnings. Use separate attempts for no hit, blocked hit, pre-fired projectile and damage over time during the break. **Expected:** Eight then sixteen summons; full 7-second break; 0.5-second petrification warning; only an uninterrupted qualifying break unlocks the achievement.
+
+11. **Final Boss Stage 2** → Collect reserves, hold/release J, fire at walls/cover/boss, exhaust reserves and complete the stage. Compare fireball avoidance with shielded contact. **Expected:** Four accepted 0.25 impacts remove 1 HP; normal attacks are blocked; an actual ice hit unlocks its challenge; any boss-fireball hit invalidates fireproof; phase exit clears input/hints/resources.
+
+12. **Final Boss Stage 3 achievements** → Take ice hits in three separate consecutive volleys; repeat with a missed volley and multiple hits in one volley. Compare sword/dagger with ranged hits; trigger a statue evade teleport. **Expected:** One streak count per volley, miss resets, qualifying melee and first successful statue teleport unlock only their matching achievements.
+
+13. **Statues, tornadoes and ending** → Observe five statues, wall/spacing behaviour, ground shockwaves and tornado contact including overlap/jumping; defeat the last statue. **Expected:** At most four tornadoes, one shared damage clock; jumping avoids ground shockwaves but does not avoid tornado contact; hazards/locks clear and peaceful Grandpa completes the room.
+
+14. **Ordinary-drop magnetic pickup** → Use short E, a full 1-second hold, release during flight, then create new drops and hold again; test room exit/death and nearby boss-specific pickups. **Expected:** Short interaction and completed hold do not both trigger; travelling drops keep moving, new drops need a new hold, rewards are not duplicated, and boss ice/gems retain separate collection.
+
+15. **Cleanup and repeated attempts** → Leave/re-enter rooms, die during warnings, and dispose encounters while projectiles/effects/spawns are pending. **Expected:** No lingering UI, damage, timers, frozen controls or duplicate rewards; a fresh encounter starts with fresh attempt state.
+
+Related feature documentation: [Enemies](Enemies) · [Enemy AI and Navigation](Enemy-AI-and-Navigation) · [Enemy Stat Display](Enemy-Stat-Display) · [Final Boss: Grandpa](Final-Boss-Grandpa).
