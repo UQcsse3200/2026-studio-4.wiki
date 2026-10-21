@@ -129,7 +129,7 @@ sequenceDiagram
     participant Files as FileLoader
     participant Disk as Local save files
 
-    rect rgba(32, 42, 54, 0.15)
+    rect rgba(32, 42, 54, 0.25)
         Note over Player,Disk: Starting a new run and saving
         Player->>Menu: Click Start
         Menu->>Files: getNextSaveSlot()
@@ -146,7 +146,7 @@ sequenceDiagram
         Files->>Disk: Write save_slot_N_preview.png
     end
 
-    rect rgba(36, 46, 43, 0.15)
+    rect rgba(36, 46, 43, 0.2)
         Note over Player,Disk: Loading an existing save
         Player->>Game: Open Load Game screen
         Game->>Files: saveExists(slot)
