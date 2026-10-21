@@ -35,6 +35,7 @@ A recommended starting place is [Getting Started](Getting-Started).
 <summary>Components</summary>
 
 * [CombatStatsComponent](Combat-Stat-Component)
+* [Status Effects](Status-Effects)
 
 <details>
   <summary>Achievements</summary>
