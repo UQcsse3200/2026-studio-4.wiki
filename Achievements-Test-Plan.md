@@ -80,3 +80,6 @@ Open the HTML report (usually `core/build/reports/jacoco/test/html/index.html`; 
 ## 6. Test results
 
 <img width="1142" height="209" alt="image" src="https://github.com/user-attachments/assets/5c5b9b97-6159-4237-8232-5f25b41aa666" />
+
+<img width="1247" height="175" alt="image" src="https://github.com/user-attachments/assets/da86a355-b242-4cfb-8b14-9b2b41385606" />
+
