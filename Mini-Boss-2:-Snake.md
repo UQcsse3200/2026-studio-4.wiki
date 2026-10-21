@@ -1,3 +1,5 @@
+> **Historical implementation:** this page preserves the earlier coil/poison-pool design. The current Egyptian Dungeon 2 encounter uses burrowing, poison volleys and shield gems. See [Snake Miniboss Remake](Snake-Miniboss-Remake) for current gameplay, navigation, achievements and tests.
+
 # Overview
 
 The Snake Mini-Boss is a venomous serpent boss with two original attacks. Phase 1 is a telegraphed coil attack that briefly traps the player and applies a Poison damage-over-time effect. Phase 2 unlocks once the boss's health drops below 50%, adding a venom spit attack that leaves a lingering poisonous pool on the ground. All logic is self-contained and does not depend on any other team's systems.
