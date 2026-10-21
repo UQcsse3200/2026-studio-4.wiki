@@ -2,7 +2,7 @@
 
 ## Overview
 
-The game stores each run in a numbered local save slot. Save data includes player progress, checkpoint information, inventory, upgrades, selected weapon and play time.
+The game stores each run in a numbered local save slot. Save data includes player progress, checkpoint information, inventory, upgrades, selected weapon, cleared rooms and dungeons and play time.
 
 ## Save File Structure
 
@@ -23,6 +23,7 @@ The game stores each run in a numbered local save slot. Save data includes playe
 - Charms
 - Weapon upgrades
 - Selected weapon
+- cleared dungeons
 
 ## Saving During Exit
 
