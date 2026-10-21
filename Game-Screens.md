@@ -44,3 +44,43 @@ Then, register the new screen in `GDXGame.java` by adding `NEW_SCREEN` to `Scree
     game.setScreen(screenType);
   }
 ```
+
+## Workflow of current screens
+# Game Screen Flow
+
+```mermaid
+
+
+flowchart TD
+    Start([Game starts]) --> Splash[SplashScreen]
+    Splash -->|Intro animation finishes| Intro[IntroScreen]
+    Intro -->|Intro finishes| Menu[MainMenuScreen]
+
+    Menu -->|Start: choose next save slot| Game[MainGameScreen]
+    Menu -->|Load| Load[LoadGameScreen]
+    Menu -->|Settings| Settings[SettingsScreen]
+    Menu -->|Exit| Exit([Exit game])
+
+    Load -->|Select valid save| Game
+    Load -->|Select empty slot: start new game| Game
+    Load -->|Back| Menu
+
+    Settings -->|Back| Menu
+
+    Game -->|Player dies| Death[DeathScreen]
+    Game -->|Run completed| Win[WinScreen]
+    Game -->|Save and exit| Menu
+    Game -->|Delete save and exit| Menu
+
+    Death -->|Load savepoint| Game
+    Death -->|Main Menu| Menu
+
+    Win -->|Main Menu| Menu
+
+    Game -.->|Screen change disposes current screen| Lifecycle[GdxGame manages screen creation and disposal]
+    Menu -.-> Lifecycle
+    Load -.-> Lifecycle
+    Settings -.-> Lifecycle
+    Death -.-> Lifecycle
+    Win -.-> Lifecycle
+```
