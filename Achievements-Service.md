@@ -39,7 +39,7 @@ ServiceLocator.getAchievementService()
 
 ## Persistence
 
-**Save:** write `getUnlockedAchievementNames()` and `getAchievementProgress()` to the save data. The save mapper is `TODO: class/field`.
+**Save:** write `getUnlockedAchievementNames()` and `getAchievementProgress()` to the save data. The save mapper is `source/core/src/main/com/csse3200/game/files/GameSaveMapper.java`.
 
 **Load:** after all achievements are registered, call `restoreState(names, progress)`.
 
