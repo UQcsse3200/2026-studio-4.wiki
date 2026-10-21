@@ -1,3 +1,5 @@
+> **Current implementation:** checked against `main` at [78c7cd4](https://github.com/UQcsse3200/2026-studio-4/tree/78c7cd45309ed5839565af43eb3f34874f66313d) on 21 October 2026. Values below are defaults before room difficulty scaling unless stated otherwise.
+
 ## Overview
 
 Cerberus is a three-headed mini boss with independent head health, tethered movement and phase-based attacks.
@@ -20,7 +22,7 @@ The middle head’s health and base attack are read from the cerberus configurat
 
 The default middle-head attack damage is 20. The right head supplies 10 as projectile damage. 
 
-The left head’s mist applies a movement-speed multiplier of 0.5 and doubles incoming damage while the player remains inside the area. CerberusMistComponent handles mist placement, duration, visuals, and entry/exit events. PlayerCerberusMistDebuffComponent connects those events to the player’s status effects.
+The left head’s mist applies the shared `Slow` and `Vulnerable` status effects through the player component. The current slow is configured with a -1.5 movement-speed change and a 5,000 ms duration; it is no longer implemented by `CerberusMistSlowEffect`. CerberusMistComponent handles mist placement, duration, visuals, and entry/exit events. PlayerCerberusMistDebuffComponent connects those events to the player’s status effects.
 
 The effects are removed when the player leaves the mist or when the mist is cleared. Re-entering the same mist does not stack its effects.
 
@@ -40,7 +42,6 @@ HomingProjectileMovementComponent | Moves projectiles towards the target with a 
 CerberusPhaseComponent | Detects the combined-health threshold and starts Phase 2.
 CerberusAttackCoordinator | Controls sequential attacks in Phase 1 and concurrent attacks in Phase 2.
 CerberusEnrageVisualComponent | Renders a red aura around each living, enraged head.
-CerberusMistSlowEffect | Applies a 0.5 multiplier to effective movement speed while the mist remains active.
 PlayerCerberusMistDebuffComponent | Listens for mist entry/exit events and adds or removes the player's mist effects.
 CerberusLayeredRenderComponent | Renders the body and three head layers, controls their animations and hides dead heads independently.
 CerberusProjectileFactory | Creates animated homing fireballs with the existing movement, lifetime and contact-damage behaviour.
@@ -56,7 +57,7 @@ Each head has its own CombatStatsComponent.
 * Left-head death: clears the active mist and prevents further mist casts.
 * Middle-head death: disables bite attacks and stops body movement. The main body remains available as the attachment parent for surviving side heads.
 * Right-head death: prevents further firing and cancels queued projectile creation.
-* All three heads dead: CerberusDeathComponent schedules disposal of the main body.
+* All three heads dead: `CerberusDeathComponent` emits `cerberusDefeated` and schedules disposal of the main body. The dedicated completion event reports one `CERBERUS` kill for **Three Heads, One Victory**; killing only the middle head must not unlock it.
 
 Side heads use EnemyDeathComponent(false) for their own disposal. A dying head also releases its attack opportunity so it does not block the remaining heads.
 
@@ -101,10 +102,12 @@ The cooldown restarts when the mist expires. Head death, player death or compone
 
 While the player remains inside the mist, `PlayerCerberusMistDebuffComponent` applies two shared status effects:
 
-- Movement speed is multiplied by `0.5`.
-- Incoming damage is doubled.
+- `Slow` is constructed with a -1.5 movement-speed change (clamped at zero on application) and a 5,000 ms duration.
+- `StatusEffectsFactory.createVulnerable()` creates the incoming-damage effect.
 
-The effects are removed immediately when the player leaves the mist, the mist expires, the left head dies, the player dies, or the player debuff component is disposed. Re-entering the same mist does not stack the effects.
+These are shared status-effect implementations; their current removal and timing behaviour should be checked together with mist entry/exit during playtesting.
+
+The player component removes its effect references from the status controller when the player leaves the mist, the mist expires, the left head dies, the player dies, or the player debuff component is disposed. Re-entering the same mist does not stack the effects.
 
 ### Middle Head: Lunge and Bite
 
@@ -136,8 +139,6 @@ Projectile speed | 5 world units per second
 Maximum travel distance | 7 world units
 Projectile lifetime | 1.8 seconds
 Default projectile damage | 10
-
-Keep the existing projectile statistics and deferred-creation explanation. Replace the old factory reference with:
 
 The right head creates fireballs through CerberusProjectileFactory.createHomingProjectile(). The factory uses images/cerberus/cerberus-fireball.atlas and retains HomingProjectileMovementComponent for tracking.
 
@@ -196,18 +197,16 @@ The mist remains a purple area, and living enraged heads display pulsing red aur
 
 ### Factory
 
-**Entity cerberus = CerberusFactory.createCerberus(**
-    **target,**
-    **anchorPoint,**
-    **wallAnchor,**
-    **sideHeadSpawner,**
-    **"images/cerberus/cerberus-modular.atlas");**
+```java
+Entity main = CerberusFactory.createCerberus(
+    target, anchorPoint, wallAnchor, sideHeadSpawner);
+```
 
 anchorPoint is the centre of the existing movement restriction. wallAnchor is the fixed attachment point used by the visible chain.
 
 The factory returns the main body and passes both side heads to sideHeadSpawner. The caller must spawn and track all three entities.
 
-The overload without wallAnchor creates Cerberus without a visible chain. The overload without a target creates the three-head structure without target-dependent movement and attack components.
+The current factory has the four-argument signature above. Pass `null` as `wallAnchor` to omit the visible chain. The modular atlas is selected inside the factory; it is not a caller argument. All three parts reuse `NPCFactory.createBaseNPC()` for shared physics and status-effect support.
 
 The room must load the modular, fireball and chain atlases before spawning the boss.
 
@@ -248,7 +247,7 @@ projectileRangeReached | Projectile | Signals that its travel-distance limit has
 
 ### Room Integration
 
-Cerberus currently spawns in Dungeon 1's end room. The visible chain attaches to the lower edge of wall tile (27, 32), centred horizontally within that tile.
+Cerberus currently spawns in `dungeonOneEnd`, the Greek dungeon's end room. The visible chain attaches to the lower edge of wall tile (27, 32), centred horizontally within that tile.
 
 This coordinate belongs to the current room layout. If the room layout changes, the wall attachment should be reviewed alongside the spawn position.
 
@@ -281,13 +280,11 @@ CerberusChainRenderComponentTest | Chain endpoints, approximate length, straight
 CerberusStatusEffectsTest | Shared enemy status-effect support on Cerberus parts.
 ChainRestrictionComponentTest | Tether boundary behaviour.
 HeadAttachmentComponentTest | Relative head positioning.
-CerberusMistSlowEffectTest | Verifies that mist slows only movement speed.
-PlayerCerberusMistDebuffComponentTest | Verifies slow, doubled incoming damage, immediate cleanup, no stacking and independent mist sources.
 CerberusTest | Factory setup, animation events, head positioning and optional chain attachment.
 
 From the source directory on Windows PowerShell:
 
-.\gradlew.bat :core:test --tests "com.csse3200.game.components.miniboss.cerberus.*" --tests "com.csse3200.game.entities.enemy.CerberusTest" --tests "com.csse3200.game.entities.factories.CerberusProjectileFactoryTest" --tests "com.csse3200.game.entities.factories.CerberusStatusEffectsTest" --tests "com.csse3200.game.components.ChainRestrictionComponentTest" --tests "com.csse3200.game.components.HeadAttachmentComponentTest" --tests "com.csse3200.game.components.player.PlayerCerberusMistDebuffComponentTest"
+.\gradlew.bat :core:test --tests "com.csse3200.game.components.miniboss.cerberus.*" --tests "com.csse3200.game.entities.enemy.CerberusTest" --tests "com.csse3200.game.entities.factories.CerberusProjectileFactoryTest" --tests "com.csse3200.game.entities.factories.CerberusStatusEffectsTest" --tests "com.csse3200.game.components.ChainRestrictionComponentTest" --tests "com.csse3200.game.components.HeadAttachmentComponentTest"
 
 Run the complete core test suite with:
 
@@ -327,3 +324,9 @@ The previous separate wolf sprites were replaced with a layered Cerberus appeara
 A dedicated projectile factory separates Cerberus's fireball appearance from the ordinary ranged-enemy projectile factory.
 
 The visible wall chain communicates the existing movement restriction. Its wall attachment and the movement-boundary centre remain separate so that adding the visual does not alter the established combat movement.
+
+## Current integration notes
+
+Independent heads and attacks: [#143](https://github.com/UQcsse3200/2026-studio-4/pull/143), [#153](https://github.com/UQcsse3200/2026-studio-4/pull/153), [#188](https://github.com/UQcsse3200/2026-studio-4/pull/188); layered art, chain and cleanup: [#255](https://github.com/UQcsse3200/2026-studio-4/pull/255); complete-boss achievement: [#291](https://github.com/UQcsse3200/2026-studio-4/pull/291); shared NPC factory integration: [#332](https://github.com/UQcsse3200/2026-studio-4/pull/332). Sources: [CerberusFactory.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/entities/factories/CerberusFactory.java), [CerberusDeathComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/miniboss/cerberus/CerberusDeathComponent.java), [PlayerCerberusMistDebuffComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/player/PlayerCerberusMistDebuffComponent.java).
+
+The diagrams above record the earlier architecture; the current factory signature and shared status-effect classes are described in the text. `CerberusMistSlowEffectTest` and `PlayerCerberusMistDebuffComponentTest` are not present at the documented revision. Mist restoration and achievement timing remain explicit manual checks in the [Team 1 Test Plan](Team-1-Enemies-and-Bosses-Test-Plan).
