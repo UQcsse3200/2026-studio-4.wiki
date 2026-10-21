@@ -2,7 +2,7 @@ Testing is divided into automated unit tests and manual gameplay tests.
 
 This plan covers Team 1 enemies, minibosses, the Final Boss and ordinary-drop magnetic pickup. Shared systems are checked where they interact with these features.
 
-**Version:** `main` at [78c7cd4](https://github.com/UQcsse3200/2026-studio-4/tree/78c7cd45309ed5839565af43eb3f34874f66313d), 21 October 2026.
+**Tested revision:** [88c3393](https://github.com/UQcsse3200/2026-studio-4/tree/88c3393741c72d66a030e25bff6c05f63a2e7014), merged into `main` through [PR #388](https://github.com/UQcsse3200/2026-studio-4/pull/388). Reports generated on 21 October 2026.
 
 # Automated Unit Testing
 
@@ -10,21 +10,22 @@ Run from the repository root with JDK 21:
 
 ```bash
 cd source
-./gradlew spotlessCheck :core:test
+./gradlew :core:clean spotlessCheck :core:test :core:jacocoTestReport --console=plain
 ```
 
 On Windows, use `.\gradlew.bat` in place of `./gradlew`.
 
 ## Files
 
-The main test files are listed below. They are under [source/core/src/test/com/csse3200/game](https://github.com/UQcsse3200/2026-studio-4/tree/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game).
+The main test files are listed below. They are under [source/core/src/test/com/csse3200/game](https://github.com/UQcsse3200/2026-studio-4/tree/88c3393741c72d66a030e25bff6c05f63a2e7014/source/core/src/test/com/csse3200/game).
 
 - **EnemyDeathComponentTest.java / EnemyAnimationDisposalTest.java / SplitComponentTest.java / EnemyManagerComponentTest.java**: Death animation/disposal, one split into two children, no recursive split and room tracking.
 - **GroundChaseTaskTest.java / ObstacleNavigationTest.java / LungeAttackTaskTest.java / MedusaHitRecoveryComponentTest.java**: Collider clearance, pursuit recovery, attack cancellation and Medusa recovery.
 - **MinotaurCombatIntegrationTest.java / MinotaurAnimationControllerTest.java / MinotaurAttackRenderComponentTest.java / MinotaurDashTrailComponentTest.java**: Attack timing, one-hit windows, directional rendering and dash feedback.
 - **FlyingEnemyPatrolComponentTest.java / PatrolTaskTest.java / RangedAttackTaskTest.java / ProjectileMovementComponentTest.java / FloatingDemonProjectileFactoryTest.java**: Spawn-relative patrol, spread attacks, projectile resources, movement and wall checks.
 - **EnemyStatDisplayTest.java / NPCFactoryTest.java / DragonPhaseComponentTest.java / CerberusStatusEffectsTest.java**: Component assembly, health/max-health updates, scaling/phase boundaries and shared status support.
-- **SnakeBurrowNavigatorTest.java / SnakeBurrowWallCollisionTest.java / SnakeBurrowRoomTraversalTest.java / SnakeBurrowComponentTest.java / SnakePoisonVolleyComponentTest.java**: Underground routes, footprint collision, traversal, phase timing, immunity and volleys.
+- **SnakeBurrowNavigatorTest.java / SnakeBurrowWallCollisionTest.java / SnakeBurrowRoomTraversalTest.java / SnakeBurrowComponentTest.java / SnakePoisonVolleyComponentTest.java**: Underground routes, footprint collision, traversal with the enlarged Snake collider, phase timing, immunity and volleys.
+- **SnakeBurrowDustAnchorTest.java / SnakeBurrowVisualComponentTest.java**: Dust alignment with the enlarged ground collider, particle clearance from walls and room boundaries, slow-frame collision checks and effect cleanup. PR #388 adds three anchor tests and three dust-boundary tests; the current report records 3/3 and 10/10 passing tests respectively.
 - **SnakeShieldComponentTest.java / SnakeShieldPickupComponentTest.java / SnakeGemSpawnAreaTest.java**: Shield durability, refill/healing, visibility/bounds and safe gem placement.
 - **CerberusTest.java / CerberusDeathComponentTest.java / CerberusPhaseComponentTest.java / CerberusProjectileComponentTest.java**: Three-head assembly, independent death, combined-health phases and projectile lifecycle.
 - **DragonTest.java / DragonAttackCoordinatorComponentTest.java / DragonCloudDashMovementComponentTest.java / DragonStormZoneComponentTest.java / ThunderOrbHitComponentTest.java**: Phase plans, obstacle-safe dash, delayed zones and single-hit projectile behaviour.
@@ -32,31 +33,68 @@ The main test files are listed below. They are under [source/core/src/test/com/c
 - **FinalBossStageOneEntranceTest.java / FinalBossHealthProgressionTest.java / FinalBossPhaseControllerComponentTest.java / FinalBossPetrificationComponentTest.java / FinalBossGrandpaReturnTest.java**: Entrance, scripted health boundaries, phase protection, petrification and peaceful ending.
 - **FinalBossStageTwoFireIntegrationTest.java / FinalBossStageTwoIceIntegrationTest.java / FinalBossStageTwoPlayerIceIntegrationTest.java / FinalBossStageTwoPickupIntegrationTest.java / FinalBossStageTwoIceInputTest.java**: Fire/walls, cover, fractional player ice damage, pickups and input cleanup.
 - **FinalBossStageThreeVolleyTest.java / FinalBossStageThreeSlamTest.java / FinalBossStatueCollisionTest.java / FinalBossTornadoSpacingIntegrationTest.java / FinalBossTornadoDamageIntegrationTest.java**: Volley/strike timing, slams, statue walls, tornado spacing and shared damage.
-- **FinalBossAchievementComponentTest.java**: Stage 1 break achievement only; do not infer all seven Final Boss challenge paths are covered.
+- **FinalBossAchievementComponentTest.java**: Stage 1 break achievement, including hit tracking, cancelled attempts and repeated encounters.
 - **RoomMagneticPickupComponentTest.java / MagneticPickupHintDisplayTest.java**: Hold-E activation, drop ownership/lifecycle and hint behaviour.
 
 ## Test results
 
-The [Game Unit Tests run](https://github.com/UQcsse3200/2026-studio-4/actions/runs/39570040244) for `78c7cd4` completed successfully on 21 October 2026. It ran `./gradlew test` with OpenJDK 21. The complete job log contains **2,703 PASSED entries** across the repository. This total includes all teams' tests. The [Java Format run](https://github.com/UQcsse3200/2026-studio-4/actions/runs/39570040293) for the same commit also passed.
+The full local `:core:test` run at `88c3393` completed with **2,709 tests, 0 failures and 0 ignored tests** in **43.766 seconds**. This is the complete core test suite, including all teams' tests. The report's `test-commit.txt` records `88c3393741c72d66a030e25bff6c05f63a2e7014`.
 
-**Screenshot 1 — Successful test run on the documented main commit.**
+The [Game Unit Tests run](https://github.com/UQcsse3200/2026-studio-4/actions/runs/39582919577) and [Java Format run](https://github.com/UQcsse3200/2026-studio-4/actions/runs/39582919695) also passed for the same commit.
 
-![Successful Game Unit Tests run for main 78c7cd4](https://github.com/user-attachments/assets/35cda94b-eed8-4d9a-8207-5a63c5472f73)
+**Screenshot 1 — Successful CI run after PR #388 was merged.**
 
-**Screenshot 2 — Final Boss Stage 1 break achievement tests.** All 16 tests in `FinalBossAchievementComponentTest` passed, including shielded hits, damage over time and interrupted attempts.
+![Successful CI run for main merge 88c3393](https://github.com/user-attachments/assets/2e1e00bf-9b8c-46d0-9497-d45224a2f8ad)
 
-![All 16 Final Boss Stage 1 break achievement tests passed](https://github.com/user-attachments/assets/eb74cea5-14f9-417a-938f-e02b35e5d2e4)
+**Screenshot 2 — Local full-suite test summary: 2,709 tests passed.**
 
-**Screenshot 3 — Snake underground navigation tests.** All 13 tests in `SnakeBurrowNavigatorTest` passed, covering wall corners, wide collision footprints, unreachable targets and route updates.
+![Local test summary: 2709 tests, zero failures and zero ignored](https://github.com/user-attachments/assets/207a206d-f00a-4905-a6c0-91ea169e19cd)
 
-![All 13 Snake underground navigation tests passed](https://github.com/user-attachments/assets/05eddb55-19b8-43b0-8e64-1fb97442fef2)
+**Screenshot 3 — Final Boss Stage 1 break achievement regression tests.** The local report records 16/16 passing tests in `FinalBossAchievementComponentTest`; the screenshot shows the matching [CI job](https://github.com/UQcsse3200/2026-studio-4/actions/runs/39582919577/job/119164658847).
 
-These are screenshots of the [same CI job](https://github.com/UQcsse3200/2026-studio-4/actions/runs/39570040244/job/119121627677). The run generated a JaCoCo report but did not upload the HTML report as an artifact, so no current coverage percentage is reported here. After a local full test run, open:
+![Final Boss Stage 1 break achievement tests in CI](https://github.com/user-attachments/assets/7000071c-c840-43a9-bd5b-916a4eef70d5)
+
+**Screenshot 4 — Snake underground navigation regression tests.** All 13 tests in `SnakeBurrowNavigatorTest` passed, covering wall corners, the Snake's collision footprint, unreachable targets and route updates.
+
+![Snake underground navigation tests in CI](https://github.com/user-attachments/assets/840a1772-1d61-46ed-8f02-86fab372229b)
+
+## Test coverage
+
+The following results come from the Gradle and JaCoCo reports generated by the same local full-suite run. Package names are relative to `com.csse3200.game`; coverage percentages match the JaCoCo HTML display.
+
+| Package | Tests passed in the matching test package | Instruction coverage | Branch coverage |
+| --- | ---: | ---: | ---: |
+| `components.boss` | 454 | 79% | 62% |
+| `components.miniboss.snake` | 185 | 97% | 82% |
+| `components.miniboss.cerberus` | 81 | 76% | 67% |
+| `components.miniboss.dragon` | 111 | 80% | 71% |
+| `components.npc` | 34 | 88% | 70% |
+| `components.tasks` | 100 | 95% | 83% |
+| `ai.movement` | 9 | 93% | 81% |
+
+These are selected enemy and boss packages. Factory, room, item and other integration tests are also included in the full suite above.
+
+**Screenshot 5 — Final Boss coverage by class.**
+
+![Final Boss JaCoCo coverage by class](https://github.com/user-attachments/assets/5e55095a-adc9-4b5c-a62a-b8ed009b59b2)
+
+**Screenshot 6 — Final Boss package totals: 79% instruction coverage and 62% branch coverage.**
+
+![Final Boss JaCoCo package coverage totals](https://github.com/user-attachments/assets/531a8891-d112-4695-a5ab-997ad6c1a101)
+
+**Screenshot 7 — Snake package coverage: 97% instruction coverage and 82% branch coverage.** `SnakeBurrowVisualComponent` reaches 100% instruction coverage and 92% branch coverage, including the dust-boundary tests added in PR #388.
+
+![Snake JaCoCo package coverage and class totals](https://github.com/user-attachments/assets/06b9e42c-e6a2-4e5c-b8f1-d74e20953927)
+
+Achievement coverage remains partial: `FinalBossAchievementComponent` has 47% instruction and 15% branch coverage, while `SnakeAchievementComponent` has 59% and 28%. The dedicated Final Boss achievement tests cover the Stage 1 break challenge. The other six Final Boss achievement paths and the three Snake challenge conditions remain in the manual checks below.
+
+Local report locations:
 
 - Test report: `source/core/build/reports/tests/test/index.html`
 - Coverage report: `source/core/build/reports/jacoco/test/html/index.html`
+- Coverage counters: `source/core/build/reports/jacoco/test/jacocoTestReport.xml`
 
-The other six Final Boss achievement paths and the three Snake challenge conditions still need the manual checks below; the current dedicated achievement test above covers only the Stage 1 break challenge. Historical coverage results remain on the [Snake remake](Snake-Miniboss-Remake#testing-and-coverage) and [Final Boss remake](Final-Boss-Stage-2-Remake-and-Stage-3-Improvements#historical-measured-coverage-and-scope) pages under their original revisions.
+Historical coverage remains on the [Snake remake](Snake-Miniboss-Remake#testing-and-coverage) and [Final Boss remake](Final-Boss-Stage-2-Remake-and-Stage-3-Improvements#historical-measured-coverage-and-scope) pages under their original revisions.
 
 # Manual Testing
 
@@ -89,7 +127,7 @@ From outside the Final Boss room, `room fb_stage 1`, `room fb_stage 2` or `room 
 
 ## Gameplay checks
 
-1. **Regular enemy variants** → Visit all four dungeon themes. Check skin/animation/health bar, bomb fuse and dodge, parent death producing exactly two nonrecursive children, and non-splitting chase variants. **Expected:** Bomb damages only eligible overlap at fuse expiry; children are tracked; room clears after all tracked enemies die.
+1. **Regular enemy variants** → Visit all four dungeon themes, including the enemy placements updated in PR #388. Check that spawn points match `rooms.json` and remain on walkable ground. Check skin/animation/health bar, bomb fuse and dodge, parent death producing exactly two nonrecursive children, and non-splitting chase variants. **Expected:** Bomb damages only eligible overlap at fuse expiry; children are tracked; room clears after all tracked enemies die.
 
 2. **Walls, crowds and interrupted pursuit** → Chase around corners/doorways with several enemies; interrupt with lunge/recovery; conceal the player; test near room boundaries. **Expected:** No footprint clipping or waypoint overshoot; blocked enemies stop/replan/yield; chase resumes appropriately and concealment suppresses acquisition.
 
@@ -118,5 +156,7 @@ From outside the Final Boss room, `room fb_stage 1`, `room fb_stage 2` or `room 
 14. **Ordinary-drop magnetic pickup** → Use short E, a full 1-second hold, release during flight, then create new drops and hold again; test room exit/death and nearby boss-specific pickups. **Expected:** Short interaction and completed hold do not both trigger; travelling drops keep moving, new drops need a new hold, rewards are not duplicated, and boss ice/gems retain separate collection.
 
 15. **Cleanup and repeated attempts** → Leave/re-enter rooms, die during warnings, and dispose encounters while projectiles/effects/spawns are pending. **Expected:** No lingering UI, damage, timers, frozen controls or duplicate rewards; a fresh encounter starts with fresh attempt state.
+
+16. **Snake size, health and dust (PR #388)** → Start an unscaled Snake encounter, check its 250 maximum HP and enlarged sprite, then observe burrowing, movement and emergence beside walls and room edges in both phases. **Expected:** The enlarged collider can traverse the room; dust follows the ground contact point and stays outside walls and within the room; the warning centre and attack radius keep their combat behaviour.
 
 Related feature documentation: [Enemies](Enemies) · [Enemy AI and Navigation](Enemy-AI-and-Navigation) · [Enemy Stat Display](Enemy-Stat-Display) · [Final Boss: Grandpa](Final-Boss-Grandpa).
