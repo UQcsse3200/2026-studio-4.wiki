@@ -1,4 +1,4 @@
-> **Current implementation:** checked against `main` at [78c7cd4](https://github.com/UQcsse3200/2026-studio-4/tree/78c7cd45309ed5839565af43eb3f34874f66313d) on 21 October 2026. Values below are defaults before room difficulty scaling unless stated otherwise.
+> **Current implementation:** checked against `main` at [77e0b9b2](https://github.com/UQcsse3200/2026-studio-4/tree/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8) on 21 October 2026. Values below are defaults before room difficulty scaling unless stated otherwise.
 
 ## Overview
 
@@ -247,9 +247,9 @@ projectileRangeReached | Projectile | Signals that its travel-distance limit has
 
 ### Room Integration
 
-Cerberus currently spawns in `dungeonOneEnd`, the Greek dungeon's end room. The visible chain attaches to the lower edge of wall tile (27, 32), centred horizontally within that tile.
+Cerberus currently spawns in `dungeonOneEnd`, the Greek dungeon's end room. `EnemyManagerComponent.createCerberus(...)` sets the visible chain anchor to tile **(26, 50)**, adding half a tile to the world-space x coordinate. The movement anchor remains the boss's configured spawn point.
 
-This coordinate belongs to the current room layout. If the room layout changes, the wall attachment should be reviewed alongside the spawn position.
+This coordinate belongs to the current room layout. If the room layout changes, review the wall attachment alongside the spawn position in [EnemyManagerComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/src/main/com/csse3200/game/components/rooms/EnemyManagerComponent.java).
 
 The chain is a render component on the main body, not a separate enemy, and does not affect the room's enemy count.
 
@@ -327,6 +327,6 @@ The visible wall chain communicates the existing movement restriction. Its wall 
 
 ## Current integration notes
 
-Independent heads and attacks: [#143](https://github.com/UQcsse3200/2026-studio-4/pull/143), [#153](https://github.com/UQcsse3200/2026-studio-4/pull/153), [#188](https://github.com/UQcsse3200/2026-studio-4/pull/188); layered art, chain and cleanup: [#255](https://github.com/UQcsse3200/2026-studio-4/pull/255); complete-boss achievement: [#291](https://github.com/UQcsse3200/2026-studio-4/pull/291); shared NPC factory integration: [#332](https://github.com/UQcsse3200/2026-studio-4/pull/332). Sources: [CerberusFactory.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/entities/factories/CerberusFactory.java), [CerberusDeathComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/miniboss/cerberus/CerberusDeathComponent.java), [PlayerCerberusMistDebuffComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/player/PlayerCerberusMistDebuffComponent.java).
+Independent heads and attacks: [#143](https://github.com/UQcsse3200/2026-studio-4/pull/143), [#153](https://github.com/UQcsse3200/2026-studio-4/pull/153), [#188](https://github.com/UQcsse3200/2026-studio-4/pull/188); layered art, chain and cleanup: [#255](https://github.com/UQcsse3200/2026-studio-4/pull/255); complete-boss achievement: [#291](https://github.com/UQcsse3200/2026-studio-4/pull/291); shared NPC factory integration: [#332](https://github.com/UQcsse3200/2026-studio-4/pull/332). Sources: [CerberusFactory.java](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/src/main/com/csse3200/game/entities/factories/CerberusFactory.java), [CerberusDeathComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/src/main/com/csse3200/game/components/miniboss/cerberus/CerberusDeathComponent.java), [PlayerCerberusMistDebuffComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/src/main/com/csse3200/game/components/player/PlayerCerberusMistDebuffComponent.java).
 
 The diagrams above record the earlier architecture; the current factory signature and shared status-effect classes are described in the text. `CerberusMistSlowEffectTest` and `PlayerCerberusMistDebuffComponentTest` are not present at the documented revision. Mist restoration and achievement timing remain explicit manual checks in the [Team 1 Test Plan](Team-1-Enemies-and-Bosses-Test-Plan).
