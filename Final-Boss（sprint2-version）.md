@@ -1,3 +1,5 @@
+> **Historical Sprint 2 implementation:** retained for design history and its original evidence. Stage 2 charge attacks and other old tuning below are not the current encounter. Start with [Final Boss: Grandpa](Final-Boss-Grandpa) and [Stage 2 Remake and Stage 3 Improvements](Final-Boss-Stage-2-Remake-and-Stage-3-Improvements).
+
 ## Overview
 
 Grandpa is the game's three-stage Final Boss. The encounter combines shielded summon waves, timed opportunities to damage the boss, movement penalties, ice attacks and a statue-based finale. The player must respond to changing attack patterns and visible warnings. The encounter ends with Grandpa returning alive in his peaceful form.
