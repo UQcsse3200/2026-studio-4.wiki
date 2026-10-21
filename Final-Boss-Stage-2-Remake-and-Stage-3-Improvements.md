@@ -1,8 +1,10 @@
 ## Overview
 
-This page documents the Final Boss Stage 2 remake and Stage 3 tornado improvements in [PR #218](https://github.com/UQcsse3200/2026-studio-4/pull/218), linked to [feature ticket #217](https://github.com/UQcsse3200/2026-studio-4/issues/217). The implementation and coverage results refer to merge revision `c18edb1fedf786260d2551373f1ea19d54733f52`.
+> **Current implementation:** checked against `main` at [78c7cd4](https://github.com/UQcsse3200/2026-studio-4/tree/78c7cd45309ed5839565af43eb3f34874f66313d) on 21 October 2026. Values below are defaults before room difficulty scaling unless stated otherwise.
 
-The [original Final Boss page](https://github.com/UQcsse3200/2026-studio-4/wiki/Final-Boss) remains a record of the earlier design. Stage 2 now centres on fireball avoidance, temporary ice cover and collectible ice magic. Stage 3 keeps its ice, statue and ending structure, while its tornadoes gain coordinated pursuit and repeated contact damage.
+The Stage 2 remake and Stage 3 tornado improvements originated in [PR #218](https://github.com/UQcsse3200/2026-studio-4/pull/218), linked to [feature ticket #217](https://github.com/UQcsse3200/2026-studio-4/issues/217). Gameplay notes include subsequent merged integration; the coverage results below remain a historical measurement of `c18edb1fedf786260d2551373f1ea19d54733f52`.
+
+The [Sprint 2 Final Boss page](Final-Boss%EF%BC%88sprint2-version%EF%BC%89) remains a record of the earlier design. Stage 2 now centres on fireball avoidance, temporary ice cover and collectible ice magic. Stage 3 keeps its ice, statue and ending structure, while its tornadoes gain coordinated pursuit and repeated contact damage.
 
 The encounter still uses one Boss entity with 100 maximum health by default. Stage 1 hands over at 80 health; Stage 2 ends at 60 health. Stage 3's statue wave begins at 20 health. The shared three-second protected transition separates stages.
 
@@ -301,7 +303,18 @@ sequenceDiagram
 The whole-damage branch emits `damageTaken` only when health actually decreases. Death or encounter completion clears feedback and hazards; a lethal hit is not a new surviving-player hit animation.
 
 
+## Integration after the remake
+
+- Stage 2 fire/ice interactions use `FinalBossStageTwoWallCollision` for solid room geometry. Wall and cover interactions must be verified against the current tilesets, including projectile paths crossing a wall in a single update.
+- `FinalBossStageTwoHintDisplay` explains the Stage 2 ice mechanic; ice input/reserves and hints are cleaned up when leaving the phase or encounter.
+- `FinalBossAchievementComponent` reports seven encounter challenges. Ice-hit achievements require an actual impact; fireproof requires completing Stage 2 without a boss-fireball hit. Stage 3's streak counts consecutive volleys, not individual projectiles in one volley.
+- The active debug command is `room fb_stage <1|2|3>`. From outside the final room it creates the encounter at the requested stage. Old `room goto finalBossStage1/2/3` aliases are not current room IDs. Debug stage selection does not prove completion achievements for skipped stages.
+
+Merged integration: [#245](https://github.com/UQcsse3200/2026-studio-4/pull/245), [#289](https://github.com/UQcsse3200/2026-studio-4/pull/289). Current source: [FinalBossStageTwoWallCollision.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageTwoWallCollision.java), [FinalBossStageTwoHintDisplay.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/boss/FinalBossStageTwoHintDisplay.java), [FinalBossAchievementComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/boss/FinalBossAchievementComponent.java), [RoomCommand.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/rooms/RoomCommand.java). Full stage progression and achievement boundaries: [Final Boss: Grandpa](Final-Boss-Grandpa). Current test inventory: [Team 1 Test Plan](Team-1-Enemies-and-Bosses-Test-Plan).
+
 ## Testing strategy
+
+The test strategy below describes the remake. For the current revision, retain the existing Stage 2/3 regression suites and the later wall/fire integration checks. `FinalBossAchievementComponentTest` currently covers the Stage 1 break achievement; it does not establish automated coverage of all seven challenge paths.
 
 A fresh complete-core test run on **4 October 2026**, at the pinned merge revision, passed **1,634 tests across 212 suites**, with zero failures, errors or skips. The repository's `formatCheck` also passed.
 
@@ -322,7 +335,9 @@ Tests combine deterministic timing and controller checks, real Box2D collision i
 
 Additional tests exercise fractional damage, shields, long frames, synchronous death/disposal, phase protection, input restoration and asset slicing. Test names, suite counts and raw results are included in the coverage evidence package.
 
-### Measured coverage and scope
+### Historical measured coverage and scope
+
+The following figures are for the original remake revision only. No new full-suite or coverage run is claimed by this documentation update.
 
 Coverage comes from the full-suite JaCoCo XML. Each row below measures the **whole source file**, including nested classes, not just changed lines. Aggregates divide summed covered counts by summed totals.
 The main scope is 14 active Stage 2 implementation files and four changed Stage 3 implementation files. The two configurations and nine shared integration files are reported separately. Stage 3's file-level results include retained code as well as the tornado changes.
