@@ -1,6 +1,6 @@
 # Chinese Dragon
 
-> **Current implementation:** checked against `main` at [78c7cd4](https://github.com/UQcsse3200/2026-studio-4/tree/78c7cd45309ed5839565af43eb3f34874f66313d) on 21 October 2026. Values below are defaults before room difficulty scaling unless stated otherwise.
+> **Current implementation:** checked against `main` at [77e0b9b2](https://github.com/UQcsse3200/2026-studio-4/tree/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8) on 21 October 2026. Values below are defaults before room difficulty scaling unless stated otherwise.
 
 ## Overview
 
@@ -235,12 +235,15 @@ Storm warnings and the enrage aura use dedicated render components. The implemen
 
 ### Factory
 
-Create the complete combat-enabled dragon with:
-**Entity dragon = DragonFactory.createDragon(target, projectileSpawner);**
+The current room integration creates the complete combat-enabled dragon with:
 
-The returned entity is not registered automatically. The caller must position, spawn, and track it.
+```java
+Entity dragon = DragonFactory.createDragon(target);
+```
 
-projectileSpawner receives newly created thunder orb entities and must register them through the appropriate spawning system.
+The returned entity is not registered automatically. Before registration, the owner must listen for `NPCFactory.PROJECTILE_SPAWNED` (`enemyProjectileSpawned`) on the dragon and register the emitted Thunder Orbs through its spawning system. `EnemyManagerComponent.track(...)` connects this listener in normal gameplay; the room then positions and registers the dragon.
+
+The compatibility overload `DragonFactory.createDragon(target, projectileSpawner)` remains available. It creates the same combat-ready entity and connects the supplied callback to that event for the caller.
 
 The factory also provides:
 
@@ -289,13 +292,18 @@ collisionStart | Projectile physics events | Allows the orb hit component to pro
 
 ### Room Integration
 
-EnemyManagerComponent supports the DRAGON enemy type:
-**case DRAGON:**
- **return DragonFactory.createDragon(target, this::spawnEntity);**
+`EnemyManagerComponent` supports the `DRAGON` enemy type:
+
+```java
+case DRAGON:
+  return DragonFactory.createDragon(target);
+```
+
+Its shared projectile-event listener routes Thunder Orbs through `spawnEntity`, matching the ordinary flying-enemy integration.
 
 The dragon is tracked as a room enemy and currently appears in `dungeonFourEnd` (Chinese dungeon). Defeating it reports the `DRAGON` kill used by **Dragon Slayer**. The shared achievement service owns unlock persistence and UI.
 
-Thunder Orbs use the projectile spawning callback rather than being added as additional enemies to defeat.
+Thunder Orbs are room-owned projectiles and are not added to the active-enemy count.
 
 The room configuration determines where the dragon appears. Adding the factory case does not automatically add the dragon to every room.
 
@@ -368,4 +376,4 @@ Launch Desktop and enter a room configured to spawn DRAGON.
 
 ## Current revision and related work
 
-Dragon implementation [#206](https://github.com/UQcsse3200/2026-studio-4/pull/206); default-health and scaling integration [#291](https://github.com/UQcsse3200/2026-studio-4/pull/291). Sources: [DragonConfig.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/entities/configs/DragonConfig.java), [DragonPhaseComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/miniboss/dragon/DragonPhaseComponent.java), [CombatStatsComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/CombatStatsComponent.java). See the [Team 1 Test Plan](Team-1-Enemies-and-Bosses-Test-Plan) for scaling, death cleanup and achievement checks.
+Dragon implementation [#206](https://github.com/UQcsse3200/2026-studio-4/pull/206); default-health and scaling integration [#291](https://github.com/UQcsse3200/2026-studio-4/pull/291); factory and shared projectile-event integration [#371](https://github.com/UQcsse3200/2026-studio-4/pull/371). Current integration sources: [DragonFactory.java](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/src/main/com/csse3200/game/entities/factories/DragonFactory.java) and [EnemyManagerComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/src/main/com/csse3200/game/components/rooms/EnemyManagerComponent.java). Configuration sources: [DragonConfig.java](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/src/main/com/csse3200/game/entities/configs/DragonConfig.java), [DragonPhaseComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/src/main/com/csse3200/game/components/miniboss/dragon/DragonPhaseComponent.java), [CombatStatsComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/src/main/com/csse3200/game/components/CombatStatsComponent.java). See the [Team 1 Test Plan](Team-1-Enemies-and-Bosses-Test-Plan) for scaling, death cleanup and achievement checks.
