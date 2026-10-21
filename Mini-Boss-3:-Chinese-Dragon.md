@@ -1,4 +1,6 @@
-# Mini Boss 2: Chinese Dragon
+# Chinese Dragon
+
+> **Current implementation:** checked against `main` at [78c7cd4](https://github.com/UQcsse3200/2026-studio-4/tree/78c7cd45309ed5839565af43eb3f34874f66313d) on 21 October 2026. Values below are defaults before room difficulty scaling unless stated otherwise.
 
 ## Overview
 
@@ -12,14 +14,14 @@ The implementation separates attack logic, movement, damage detection, and visua
 
 Parameter | Default value
 -- | --
-Health | 500
+Health | 200
 Base attack | 20
 Width | 2 world units
 Height | Approximately 2.17 world units
 Health bar scale | 2
-Phase 2 threshold | 250 HP with default maximum health
+Phase 2 threshold | 100 HP with default maximum health
 
-These values are defined in DragonConfig.
+These values are defined in `DragonConfig`. Room difficulty scales maximum/current health together: the default 200 HP becomes 300, 400 or 500 after one, two or three completed dungeons. Phase 2 always uses 50% of the actual maximum. A newly scaled, full-health dragon must remain in Phase 1.
 
 The three skills currently define their own damage values. Changing DragonConfig.baseAttack does not automatically change Thunder Orb, Cloud Dash, or Storm Zone damage.
 
@@ -291,7 +293,7 @@ EnemyManagerComponent supports the DRAGON enemy type:
 **case DRAGON:**
  **return DragonFactory.createDragon(target, this::spawnEntity);**
 
-The dragon is tracked as a room enemy.
+The dragon is tracked as a room enemy and currently appears in `dungeonFourEnd` (Chinese dungeon). Defeating it reports the `DRAGON` kill used by **Dragon Slayer**. The shared achievement service owns unlock persistence and UI.
 
 Thunder Orbs use the projectile spawning callback rather than being added as additional enemies to defeat.
 
@@ -340,7 +342,7 @@ Launch Desktop and enter a room configured to spawn DRAGON.
 1. Verify that the dash stops at obstacles or its maximum distance.
 1. Confirm that smoke follows the dash and disappears afterwards.
 1. Leave a storm warning circle and confirm that the delayed strike can be avoided.
-1. Reduce health to 250 or below with the default configuration.
+1. Reduce health to 50% of the actual maximum (100 HP with the unscaled default configuration).
 1. Confirm the enrage aura, two-shot burst, and two storm warnings.
 1. Verify that Cloud Dash waits for the combination to finish.
 1. Defeat the dragon and confirm that projectiles, storm zones, and attack visuals are cleaned up.
@@ -362,3 +364,8 @@ Launch Desktop and enter a room configured to spawn DRAGON.
 <img width="1381" alt="mermaid-diagram-2026-10-06-214819" src="https://github.com/user-attachments/assets/b470cf53-c24a-4a8f-9d5a-a4bdbf050b2b" />
 
 
+
+
+## Current revision and related work
+
+Dragon implementation [#206](https://github.com/UQcsse3200/2026-studio-4/pull/206); default-health and scaling integration [#291](https://github.com/UQcsse3200/2026-studio-4/pull/291). Sources: [DragonConfig.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/entities/configs/DragonConfig.java), [DragonPhaseComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/miniboss/dragon/DragonPhaseComponent.java), [CombatStatsComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/CombatStatsComponent.java). See the [Team 1 Test Plan](Team-1-Enemies-and-Bosses-Test-Plan) for scaling, death cleanup and achievement checks.
