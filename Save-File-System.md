@@ -52,7 +52,8 @@ FileLoader | Reads, writes and deletes save files
 LoadGameScreen | Displays save slots and loads saves
 MainGameScreen | Saves the current run during disposal
 MainGameExitDisplay | Displays save and delete exit choices
-
+RunSaveAdapter  |  Captures and restores player and run-level state
+RunSaveState  |  Tracks the current room ID for saving
 </div></div></div><pre dir="ltr"><code></code></pre><!--EndFragment-->
 </body>
 </html>
