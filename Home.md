@@ -77,6 +77,7 @@ A recommended starting place is [Getting Started](Getting-Started).
 <summary>Enemies</summary>
 
 * [Enemies](Enemies)
+* [Enemy AI and Navigation](Enemy-AI-and-Navigation)
 * [EnemyStatDisplay](Enemy-Stat-Display)
 
 </details>
@@ -84,12 +85,12 @@ A recommended starting place is [Getting Started](Getting-Started).
 <details>
 <summary>Bosses</summary>
 
-* [Mini Boss 1: Cerberus (Egyptian)](https://github.com/UQcsse3200/2026-studio-4/wiki/Mini-Boss-1:-Cerberus)
-* [Mini Boss 2: Snake (Greek)](https://github.com/UQcsse3200/2026-studio-4/wiki/Mini-Boss-2:-Snake)
-* [Mini Boss 2: Snake Remake](https://github.com/UQcsse3200/2026-studio-4/wiki/Snake-Miniboss-Remake)
-* [Mini Boss 3: Chinese Dragon](https://github.com/UQcsse3200/2026-studio-4/wiki/Mini-Boss-3:-Chinese-Dragon)
-* [Mini Boss 4: Sleipnir (Norse)](https://github.com/UQcsse3200/2026-studio-4/wiki/Miniboss-4:-Sleipnir-(Norse-Miniboss))
-* [Final Boss: Grandpa (Stage 2 Remake and Stage 3 Improvements)](Final-Boss-Stage-2-Remake-and-Stage-3-Improvements)
+* [Cerberus (Greek)](Mini-Boss-1:-Cerberus)
+* [Snake (Egyptian)](Snake-Miniboss-Remake)
+* [Sleipnir (Norse)](Miniboss-4:-Sleipnir-%28Norse-Miniboss%29)
+* [Chinese Dragon](Mini-Boss-3:-Chinese-Dragon)
+* [Final Boss: Grandpa](Final-Boss-Grandpa)
+* [Final Boss: Stage 2 Remake and Stage 3 Improvements](Final-Boss-Stage-2-Remake-and-Stage-3-Improvements)
 
 </details>
 
@@ -172,6 +173,7 @@ A recommended starting place is [Getting Started](Getting-Started).
 
 ## Test Plans
 
+* [Team 1: Enemies and Bosses Test Plan](Team-1-Enemies-and-Bosses-Test-Plan)
 * Team 2: [Sprint 2](test-plan-sprint-2), [Sprint 3](test-plan-sprint-3), [Team 2 Test Plan](Team-2-test-plan)
 * [Items Test Plan](Items-Test-Plan)
 * [Interactable NPCs Test Plan](Interactable-NPCs-Test-Plan)
