@@ -58,10 +58,10 @@ The Team 1 magnetic-pickup contribution works with ordinary room drops: holding 
 
 | Dungeon | Boss | Documentation |
 | --- | --- | --- |
-| Dungeon 1 — Greek | Cerberus | [Three-head combat, chain and mist](Mini-Boss-1:-Cerberus) |
+| Dungeon 1 — Greek | Cerberus | [Three-head combat, chain and mist](https://github.com/UQcsse3200/2026-studio-4/wiki/Mini-Boss-1:-Cerberus) |
 | Dungeon 2 — Egyptian | Snake | [Current burrow/poison/shield encounter](Snake-Miniboss-Remake) |
-| Dungeon 3 — Norse | Sleipnir | [Patrol, earthquake and stampede](Miniboss-4:-Sleipnir-%28Norse-Miniboss%29) |
-| Dungeon 4 — Chinese | Dragon | [Thunder Orb, Cloud Dash and Storm Zone](Mini-Boss-3:-Chinese-Dragon) |
+| Dungeon 3 — Norse | Sleipnir | [Patrol, earthquake and stampede](https://github.com/UQcsse3200/2026-studio-4/wiki/Miniboss-4:-Sleipnir-%28Norse-Miniboss%29) |
+| Dungeon 4 — Chinese | Dragon | [Thunder Orb, Cloud Dash and Storm Zone](https://github.com/UQcsse3200/2026-studio-4/wiki/Mini-Boss-3:-Chinese-Dragon) |
 | Final Boss room | Grandpa | [All three stages and achievements](Final-Boss-Grandpa) |
 
 ## Verification and merged work
