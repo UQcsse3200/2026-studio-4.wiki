@@ -44,7 +44,7 @@
   <summary>Components</summary>
 
   * [CombatStatsComponent](Combat-Stat-Component)
-  * [Player Abilities and Status Effects](Player-Abilities-and-Status-Effects)
+  * [Status Effects](Status-Effects)
 <details>
   <summary>Achievements</summary>
 
