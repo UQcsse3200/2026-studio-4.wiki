@@ -115,3 +115,84 @@ classDiagram
     FileLoader ..> GameSaveData : serializes JSON
     FileLoader ..> LocalSaveFiles : reads/writes/deletes
 ```
+
+## Save-file system — sequence diagram
+
+```mermaid
+sequenceDiagram
+    actor Player
+    participant Menu as MainMenuActions
+    participant Game as GdxGame
+    participant Main as MainGameScreen
+    participant Mapper as GameSaveMapper
+    participant Files as FileLoader
+    participant Disk as Local save files
+
+    rect rgb(32, 42, 54)
+        Note over Player,Disk: Starting a new run and saving
+        Player->>Menu: Click Start
+        Menu->>Files: getNextSaveSlot()
+        Files-->>Menu: First empty slot (or slot 1 if all are occupied)
+        Menu->>Game: startGame(null, slot)
+        Game->>Main: Create gameplay screen
+
+        Note over Main: When the screen is disposed and saving is enabled
+        Main->>Mapper: capture(player)
+        Mapper-->>Main: GameSaveData
+        Main->>Files: save(saveData, slot)
+        Files->>Disk: Write save_slot_N.json
+        Main->>Files: savePreview(slot)
+        Files->>Disk: Write save_slot_N_preview.png
+    end
+
+    rect rgb(36, 46, 43)
+        Note over Player,Disk: Loading an existing save
+        Player->>Game: Open Load Game screen
+        Game->>Files: saveExists(slot)
+        Files-->>Game: Exists
+        Game->>Files: load(slot)
+        Files->>Disk: Read save_slot_N.json
+        Disk-->>Files: JSON save data
+        Files-->>Game: GameSaveData or null
+        Note over Game: Load screen checks version and required save fields
+        Game->>Mapper: restore(player, saveData)
+        Mapper-->>Game: Player state restored
+        Game->>Main: Start gameplay in selected slot
+    end
+
+    rect rgb(48, 42, 35)
+        Note over Player,Disk: Deleting a save
+        Player->>Files: Confirm delete slot
+        Files->>Disk: Delete save_slot_N.json
+        Files->>Disk: Delete save_slot_N_preview.png
+        Files-->>Player: Slot is empty
+    end
+```
+## Save-file system — state diagram
+
+```mermaid
+stateDiagram-v2
+    [*] --> Empty
+
+    Empty --> Saved: Save data written
+    Saved --> Saved: Load valid save / file stays on disk
+    Saved --> Saved: Save current run / overwrite slot
+
+    Saved --> Invalid: File is corrupt or unsupported
+    Invalid --> Invalid: Load attempted / cannot restore
+    Invalid --> Empty: Delete slot
+
+    Saved --> Empty: Delete slot
+
+    note right of Saved
+        Contains save_slot_N.json.
+        A preview PNG may also exist.
+    end note
+
+    note right of Invalid
+        The file exists, but cannot be used
+        as a valid save.
+    end note
+```
+
+**Notes:** Save files are stored per slot as JSON, with an optional PNG preview. Gameplay saves when the screen is disposed while saving is enabled. A completed run disables that autosave, so its existing slot data is left unchanged.
