@@ -17,7 +17,14 @@ Sleipnir is the eight-legged horse miniboss in `dungeonThreeEnd`. `BossPhaseComp
 
 The current sprite atlas is `images/sleipnir/horse.atlas`. The factory registers cardinal and diagonal movement animations, attack, chase, default and death animations. `DustCloudAnimation` provides the associated dust feedback. The updated sprites and dust integration were merged in PR #346; the earlier image below is retained as a design reference.
 
-<img width="320" height="100" alt="Earlier Sleipnir sprite reference" src="https://github.com/user-attachments/assets/88162abe-726d-48aa-95e4-2845f3d1d22a"/>
+<img width="320" height="200" alt="Earlier Sleipnir sprite reference" src="https://github.com/user-attachments/assets/88162abe-726d-48aa-95e4-2845f3d1d22a"/>
+
+All Sleipnir sprites made by @Veenit254
+
+https://github.com/user-attachments/assets/b90f0fd3-a0c9-438c-9178-714a64bb4c56
+
+[Reference to Smoke/Dust Animation](https://pimen.itch.io/smoke-n-dust-03)
+
 
 ## Death and achievement
 
@@ -34,7 +41,7 @@ Manual checks:
 3. Check earthquake/stampede timing, damage, attack animation and dust alignment in game.
 4. Defeat Sleipnir and verify death cleanup, room completion and the boss achievement.
 
-See the [Team 1 Test Plan](Team-1-Enemies-and-Bosses-Test-Plan) for commands and result recording. The diagrams below are retained as design-history references; the current class names and atlas path are given above.
+ The diagrams below are retained as design-history references; the current class names and atlas path are given above.
 
 ## UML Diagrams & Sequence Diagrams - Miniboss Lifespan
 <img width="1047" height="892" alt="image" src="https://github.com/user-attachments/assets/7e381031-98f5-40e7-baf5-de13eabcb86a" />
