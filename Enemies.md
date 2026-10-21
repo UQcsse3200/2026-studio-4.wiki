@@ -1,6 +1,6 @@
 # Enemies
 
-> **Current implementation:** checked against `main` at [78c7cd4](https://github.com/UQcsse3200/2026-studio-4/tree/78c7cd45309ed5839565af43eb3f34874f66313d) on 21 October 2026. Values below are defaults before room difficulty scaling unless stated otherwise.
+> **Current implementation:** checked against `main` at [77e0b9b2](https://github.com/UQcsse3200/2026-studio-4/tree/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8) on 21 October 2026. Values below are defaults before room difficulty scaling unless stated otherwise.
 
 Team 1 implements five regular-enemy archetypes with four dungeon themes, plus the minibosses and Final Boss linked below. Sprite thumbnails and original art credits are retained in the table.
 
@@ -44,7 +44,24 @@ Themed atlases can supply `projectile` and `projectileHit` regions. Wasp, Harpy,
 | `images/flying-enemy/` | Wasp, Harpy, Crow, Jingwei and fallback projectile atlas |
 | `images/giant-enemy/` | Mummy, Cyclops, Jotunn, Wukong |
 
-Load required textures/atlases through the room resource lifecycle before creating enemies. New room-spawnable types also need the matching `EnemySpawnConfig` type and `EnemyManagerComponent` factory mapping. Room placement checks repair out-of-bounds spawns; chasing and burrowing additionally require their movement-specific obstacle checks.
+Load required textures/atlases through the room resource lifecycle before creating enemies. New room-spawnable types also need the matching `EnemySpawnConfig` type and `EnemyManagerComponent` factory mapping. Theme-specific methods in `NPCFactory` reuse the common archetype builders. The room supplies spawn positions for flying patrols and Sleipnir, and bounds/camera context for the Snake. Flying enemies and Dragon publish `NPCFactory.PROJECTILE_SPAWNED` (`enemyProjectileSpawned`); the room connects that event before registration and owns the resulting projectiles. Before creating or tracking an enemy, the room rejects configured positions on wall or empty tiles. Chasing and burrowing additionally require their movement-specific obstacle checks.
+
+## Room placement and final balance
+
+Enemy type, count and placement are configured in the `enemySpawns` arrays in [rooms.json](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/assets/configs/rooms.json). PR #341 reduced Medusa crowding in the Greek entrance; its current starting group is five Medusas and three Minotaurs. The Medusa recovery and cooldown changes are described above.
+
+[PR #388](https://github.com/UQcsse3200/2026-studio-4/pull/388) increased enemy density across the four regular Egyptian rooms and adjusted Norse and Chinese entrance groups. Current configured groups are:
+
+| Room | Initial enemy group |
+| --- | --- |
+| `dungeonTwoEntrance` | 8 Crab + 6 Sandeye |
+| `dungeonTwoSide` | 8 Sandeye + 8 Mummy |
+| `dungeonTwoMiddle` | 8 Beetle + 8 Wasp |
+| `dungeonTwoAntechamber` | 9 Crab + 9 Mummy |
+| `dungeonThreeEntrance` | 6 Dark Elves + 8 Wolf |
+| `dungeonFourEntrance` | 6 Bug + 5 Longwei |
+
+These counts describe the initially configured entities; split children are created later during combat. The same update sets the Snake's base maximum health to 250 and enlarges its sprite and burrow dust. See [Snake Miniboss Remake](Snake-Miniboss-Remake) for its collider and effect behaviour.
 
 ## Death and room integration
 
@@ -68,6 +85,6 @@ The Team 1 magnetic-pickup contribution works with ordinary room drops: holding 
 
 The [Team 1 Test Plan](Team-1-Enemies-and-Bosses-Test-Plan) maps current test classes to manual gameplay checks and distinguishes historical coverage reports from current source inspection.
 
-Core implementation: [NPCFactory.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/entities/factories/NPCFactory.java), [SplitComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/SplitComponent.java), [ExplodeComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/ExplodeComponent.java), [CombatStatsComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/CombatStatsComponent.java), [FloatingDemonProjectileFactory.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/entities/factories/FloatingDemonProjectileFactory.java).
+Core implementation: [NPCFactory.java](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/src/main/com/csse3200/game/entities/factories/NPCFactory.java), [SplitComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/src/main/com/csse3200/game/components/SplitComponent.java), [ExplodeComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/src/main/com/csse3200/game/components/ExplodeComponent.java), [CombatStatsComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/src/main/com/csse3200/game/components/CombatStatsComponent.java), [FloatingDemonProjectileFactory.java](https://github.com/UQcsse3200/2026-studio-4/blob/77e0b9b2c8c543e9058d07eb18d9fbc9779eb5d8/source/core/src/main/com/csse3200/game/entities/factories/FloatingDemonProjectileFactory.java).
 
 Merged development: enemy foundations [#35](https://github.com/UQcsse3200/2026-studio-4/pull/35), [#63](https://github.com/UQcsse3200/2026-studio-4/pull/63), [#77](https://github.com/UQcsse3200/2026-studio-4/pull/77), [#113](https://github.com/UQcsse3200/2026-studio-4/pull/113), themed/chase variants [#229](https://github.com/UQcsse3200/2026-studio-4/pull/229), [#249](https://github.com/UQcsse3200/2026-studio-4/pull/249), contact and wall fixes [#225](https://github.com/UQcsse3200/2026-studio-4/pull/225), [#226](https://github.com/UQcsse3200/2026-studio-4/pull/226), spawn bounds [#286](https://github.com/UQcsse3200/2026-studio-4/pull/286), Minotaur integration [#312](https://github.com/UQcsse3200/2026-studio-4/pull/312), ground navigation [#325](https://github.com/UQcsse3200/2026-studio-4/pull/325), shared factory/patrol/projectile fixes [#332](https://github.com/UQcsse3200/2026-studio-4/pull/332), magnetic pickup [#339](https://github.com/UQcsse3200/2026-studio-4/pull/339), Medusa recovery [#341](https://github.com/UQcsse3200/2026-studio-4/pull/341), and asset/projectile integration [#371](https://github.com/UQcsse3200/2026-studio-4/pull/371), [#380](https://github.com/UQcsse3200/2026-studio-4/pull/380). Minotaur attack visuals in #312 were contributed by Team 5 and integrated into Team 1 enemy behaviour.
