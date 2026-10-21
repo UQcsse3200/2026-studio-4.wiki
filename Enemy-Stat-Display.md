@@ -1,8 +1,11 @@
 # EnemyStatDisplay
+
+> **Current implementation:** checked against `main` at [78c7cd4](https://github.com/UQcsse3200/2026-studio-4/tree/78c7cd45309ed5839565af43eb3f34874f66313d) on 21 October 2026. Values below are defaults before room difficulty scaling unless stated otherwise.
+
  
 `EnemyStatDisplay` is a `UIComponent` that renders a floating health bar above an enemy entity's head. It tracks the enemy as it moves through the world (converting world-space coordinates into screen-space via the registered world camera) and updates in real time as the enemy takes damage, heals, or has its max health changed.
  
-Package: `com.csse3200.game.components.gamearea`
+Package: `com.csse3200.game.components.npc`
  
 ---
  
@@ -53,6 +56,12 @@ Scale is applied via `Table.setTransform(true)` + `Table.setScale(scale)` on the
 ---
 
  
+## Difficulty scaling and boss visibility
+
+Room scaling changes both current and maximum health before publishing `updateMaxHealth`, followed by `updateHealth`. The bar therefore starts full at the scaled maximum. This also prevents half-health phase listeners from observing a new maximum paired with an old current value during scaling.
+
+The Snake explicitly toggles `enemyHealthBarVisible` during burrowing and emergence. This event controls display visibility; it does not itself apply invulnerability. Enemy death/disposal removes the UI table so it cannot remain on screen after the entity is gone.
+
 ## Testing
  
 ### Automated (JUnit)
@@ -84,4 +93,5 @@ Widget state (the private `healthBar`/`table` fields) is read back via reflectio
 - `CameraComponent` —> registers the world camera via `ServiceLocator.registerWorldCamera(...)`, required for correct positioning.
 - `PlayerStatsDisplay` —> the player-facing equivalent HUD element (fixed screen-corner panel rather than a floating world-tracked bar).
 - `UIComponent` —> base class providing the shared `hud`/`skin` and `stage` fields.
- 
+
+Current sources: [EnemyStatDisplay.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/npc/EnemyStatDisplay.java), [EnemyStatDisplayTest.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/test/com/csse3200/game/components/npc/EnemyStatDisplayTest.java), [CombatStatsComponent.java](https://github.com/UQcsse3200/2026-studio-4/blob/78c7cd45309ed5839565af43eb3f34874f66313d/source/core/src/main/com/csse3200/game/components/CombatStatsComponent.java). See also the [Team 1 Test Plan](Team-1-Enemies-and-Bosses-Test-Plan).
