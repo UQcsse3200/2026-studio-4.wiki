@@ -44,10 +44,9 @@ Manual checks:
  The diagrams below are retained as design-history references; the current class names and atlas path are given above.
 
 ## UML Diagrams & Sequence Diagrams - Miniboss Lifespan
-<img width="961" height="885" alt="image" src="https://github.com/user-attachments/assets/000c725e-3fd1-4e1b-b634-1236720bb344" />
+<img width="687" height="695" alt="image" src="https://github.com/user-attachments/assets/899a1bd4-bdda-4d6f-b7c5-d01c70a8d193" />
 
 <img width="1172" height="832" alt="image" src="https://github.com/user-attachments/assets/9e403921-a2d6-48e9-9daa-79e7ec015155" />
-
 
 <img width="2668" height="1100" alt="NPCFactory" src="https://github.com/user-attachments/assets/2ef2e679-2d85-46cc-bd5a-ef780b8975b7" />
 
