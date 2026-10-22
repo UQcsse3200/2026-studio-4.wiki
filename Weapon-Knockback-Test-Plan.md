@@ -1,7 +1,7 @@
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h2>Overview</h2>
-<p>Test plan for the weapon knockback fix (<a href="https://github.com/UQcsse3200/2026-studio-4/issues/302">#302</a>, <a href="https://github.com/UQcsse3200/2026-studio-4/pull/375">PR #375</a>). How the fix works is on the <a href="https://claude.ai/chat/Weapon-Knockback">Weapon Knockback</a> page.</p>
+<p>Test plan for the weapon knockback fix (<a href="https://github.com/UQcsse3200/2026-studio-4/issues/302">#302</a>, merged in <a href="https://github.com/UQcsse3200/2026-studio-4/pull/410">PR #410</a>). How the fix works is on the <a href="https://claude.ai/chat/Weapon-Knockback">Weapon Knockback</a> page.</p>
 <p>What I'm checking:</p>
 <ul>
 <li>An enemy hit by a weapon gets pushed back and stops chasing for a moment.</li>
@@ -36,6 +36,7 @@ negativeStaggerIsRejected | Bad input. | stagger(-1f) throws IllegalArgumentExce
 <h1>Not covered by automated tests</h1>
 <ul>
 <li>How far enemies fly and how long they pause is about game feel, so it's tuned by playing rather than tested.</li>
+<li>There's no unit test yet for a hit that both knocks back and immobilises (the Medusa case). It was checked manually in review. A test that staggers and freezes the same entity and checks it still moves would close this gap.</li>
 <li>Enemies that set their own velocity in an AI task (dash, stampede) and bosses with their own movement get pushed but not staggered. This is listed as a limitation on <a href="https://claude.ai/chat/Weapon-Knockback">Weapon Knockback</a>.</li>
 <li>The full weapon -&gt; hitbox -&gt; enemy flow in an actual dungeon is only tested manually. The unit tests test <code>TouchAttackComponent</code> and <code>PhysicsMovementComponent</code> directly.</li>
 </ul>
@@ -44,7 +45,7 @@ negativeStaggerIsRejected | Bad input. | stagger(-1f) throws IllegalArgumentExce
 </body>
 </html>## Overview
 
-Test plan for the weapon knockback fix ([[#302](https://github.com/UQcsse3200/2026-studio-4/issues/302)](https://github.com/UQcsse3200/2026-studio-4/issues/302), [[PR #375](https://github.com/UQcsse3200/2026-studio-4/pull/375)](https://github.com/UQcsse3200/2026-studio-4/pull/375)). How the fix works is on the [[Weapon Knockback](https://claude.ai/chat/Weapon-Knockback)](Weapon-Knockback) page.
+Test plan for the weapon knockback fix ([[#302](https://github.com/UQcsse3200/2026-studio-4/issues/302)](https://github.com/UQcsse3200/2026-studio-4/issues/302), merged in [[PR #410](https://github.com/UQcsse3200/2026-studio-4/pull/410)](https://github.com/UQcsse3200/2026-studio-4/pull/410)). How the fix works is on the [[Weapon Knockback](https://claude.ai/chat/Weapon-Knockback)](Weapon-Knockback) page.
 
 What I'm checking:
 
@@ -115,6 +116,8 @@ Setup: run the game, go into a dungeon room with enemies, press `F1`, equip a we
 | Sword pushes back | Swing the sword (`J`) at an enemy walking towards you. | It gets pushed away and pauses for a moment before coming back. |
 | Sword direction | Let an enemy get to your side and hit it with the start or end of the swing. | It always goes away from the player, never towards. |
 | Bow pushes back | Shoot an enemy that's coming at you. | It gets pushed back in the direction the arrow was going and pauses. |
+| Medusa | Hit Medusa in the first dungeon with each weapon. | She's pushed back, pauses for her hit recovery, then chases again. (Found in review: before the fix her freeze cancelled the push.) |
+| Freeze still works | Use a freeze bomb on an enemy without attacking it. | It stays completely still until the freeze ends. |
 | Knife flurry | `upgrade knife`, then `K` next to an enemy. | The two slashes don't push it, the last stab does. |
 | Enemy comes back | Hit an enemy once and wait. | After about a quarter of a second it walks back at normal speed. |
 | Repeated hits | Keep hitting the same enemy as it comes back. | It gets pushed every time and never gets stuck or stops chasing. |
@@ -126,6 +129,7 @@ Setup: run the game, go into a dungeon room with enemies, press `F1`, equip a we
 # Not covered by automated tests
 
 - How far enemies fly and how long they pause is about game feel, so it's tuned by playing rather than tested.
+- There's no unit test yet for a hit that both knocks back and immobilises (the Medusa case). It was checked manually in review. A test that staggers and freezes the same entity and checks it still moves would close this gap.
 - Enemies that set their own velocity in an AI task (dash, stampede) and bosses with their own movement get pushed but not staggered. This is listed as a limitation on [[Weapon Knockback](https://claude.ai/chat/Weapon-Knockback)](Weapon-Knockback).
 - The full weapon -> hitbox -> enemy flow in an actual dungeon is only tested manually. The unit tests test `TouchAttackComponent` and `PhysicsMovementComponent` directly.
 
