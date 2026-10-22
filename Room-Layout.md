@@ -116,3 +116,9 @@ One addition was that to ensure walls are not all the same time and are displaye
 <img width="912" height="821" alt="image" src="https://github.com/user-attachments/assets/2c5599a2-0642-498f-a65d-11ba87056a59" />
 <img width="907" height="797" alt="image" src="https://github.com/user-attachments/assets/f2456e86-4efc-4747-aede-a9177445ce55" />
 
+# Visualisation tools 
+The are two python visualisation tools that can be used to visualised the layout of rooms. The python tools builds the visualisation based on `rooms.json`
+
+<img width="1800" height="1474" alt="tactical-layouts" src="https://github.com/user-attachments/assets/a62b1c10-598b-418f-a4fe-abb4f1ed63ea" />
+![Uploading dungeon-graphs.png…]()
+
