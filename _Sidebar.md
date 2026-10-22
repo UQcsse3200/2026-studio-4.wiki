@@ -147,6 +147,8 @@
   * [Weapon Rendering](Weapon-Rendering)
   * [Upgrading Weapons](Upgraded-Weapons)
   * [Weapons Test Plan](Weapons-Test-Plan)
+  * [Weapon Knockback](Weapon-Knockback)
+  * [Weapon Knockback Test Plan](Weapon-Knockback-Test-Plan)
 
 </details>
 
