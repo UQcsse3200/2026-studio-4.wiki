@@ -82,6 +82,8 @@ Immobilising status effects pause dash movement. This does not mean that every a
 
 ### Thunder Orb
 
+Before moving, the orb raycasts between its current and proposed centre positions against the OBSTACLE layer. A blocked path or obstacle collision stops movement and triggers the impact animation without damaging the player. This checks existing obstacle geometry; it does not guarantee blocking across gaps without colliders.
+
 Thunder Orbs spawn at the dragon’s centre and track the player with a limited turning speed.
 
 Parameter | Value
@@ -153,6 +155,8 @@ Strike flash duration | 0.2 seconds
 Phase 1 zones per cast | 1
 Phase 2 zones per cast | 2
 Delay before creating the second zone | 0.35 seconds
+Warning duration | 1 second
+Cooldown | 2.5 seconds
 
 In Phase 2, the second zone samples the player’s position when it is created. It receives its own full warning duration.
 
@@ -320,9 +324,9 @@ DragonPhaseComponentTest | Half-health boundary, direct death, healing, and maxi
 DragonAttackCoordinatorComponentTest | Initial delay, sequential attacks, combination completion, phase-plan changes, and cancellation.
 DragonThunderOrbComponentTest | Deferred spawning, cooldown, two-shot bursts, active-projectile tracking, and cleanup.
 ThunderOrbFactoryTest | Projectile setup, collision layer, spawn settings, and invalid arguments.
-ThunderOrbMovementComponentTest | Tracking, turn-rate limits, lifetime, stopping, and invalid elapsed time.
-ThunderOrbHitComponentTest | Single-hit behaviour, impact playback, expiry, invulnerability, and cancellation during damage callbacks.
-DragonCloudDashComponentTest | Warning, locked direction, recovery, and cancellation.
+ThunderOrbMovementComponentTest | Tracking, turn-rate limits, lifetime, stopping, obstacle blocking and one-time blocked notification, and invalid elapsed time.
+ThunderOrbHitComponentTest | Single-hit behaviour, impact playback, expiry, invulnerability, blocked-event and obstacle-contact impact handling, and cancellation during damage callbacks.
+DragonCloudDashComponentTest | Warning, locked direction, recovery, single-hit swept damage, targets behind walls and immobilisatio, and cancellation.
 DragonCloudDashMovementComponentTest | Locked-direction movement, distance limits, and obstacle handling.
 DragonCloudDashVisualComponentTest | Warning visibility, smoke emission, expiry, and cleanup.
 DragonStormZoneComponentTest | Delayed damage, fixed targeting, overlap, second-zone timing, cooldown, and cancellation.
