@@ -145,9 +145,10 @@ A recommended starting place is [Getting Started](Getting-Started).
 
 <details>
 <summary>Rooms and Dungeons</summary>
-* [Room System](Game-Room-System)
+
+* [Room System](Game-Room-System): _RoomSelector & RoomLoader_
 * [Room Entity](Room-Entity)
-* [Room Manager](Room-Manager)
+* [Room Manager](Room-Manager): _Outdated_
 * [Room Layout](Room-Layout)
 * [Entity Manager Component](Entity-Manager-Component)
 * [Enemy Manager Component](Enemy-Manager-Component)
