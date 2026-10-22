@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><p>When the player hits an enemy with a weapon, the enemy should get pushed back so the player doesn't take damage while attacking. This page explains the fix for <a href="https://github.com/UQcsse3200/2026-studio-4/issues/302">#302</a> (done in <a href="https://github.com/UQcsse3200/2026-studio-4/pull/375">PR #375</a>).</p>
+<!--StartFragment--><html><head></head><body><p>When the player hits an enemy with a weapon, the enemy should get pushed back so the player doesn't take damage while attacking. This page explains the fix for <a href="https://github.com/UQcsse3200/2026-studio-4/issues/302">#302</a>, merged in <a href="https://github.com/UQcsse3200/2026-studio-4/pull/410">PR #410</a>. (It was first merged as <a href="https://github.com/UQcsse3200/2026-studio-4/pull/375">#375</a>, reverted in <a href="https://github.com/UQcsse3200/2026-studio-4/pull/406">#406</a> because it went in without review, then re-applied in #410.)</p>
 <p>Test plan: <a href="https://claude.ai/chat/Weapon-Knockback-Test-Plan">Weapon Knockback Test Plan</a></p>
 <h2>What was wrong</h2>
 <p>Hitting an enemy didn't stop it from walking into you. The weird part is that knockback was already being applied, it just got undone straight away:</p>
@@ -14,7 +14,7 @@
 
 File | Change
 -- | --
-PhysicsMovementComponent | Added stagger(float duration) and isStaggered(). While an enemy is staggered, update() doesn't steer it, so the push can actually move it. If it gets staggered again with a shorter time, it keeps the longer one. A negative duration throws IllegalArgumentException.
+PhysicsMovementComponent | Added stagger(float duration) and isStaggered(). While an enemy is staggered, update() doesn't steer it or hold it still, so the push can actually move it. The stagger is checked before the immobilise (freeze) check, see Medusa below. If it gets staggered again with a shorter time, it keeps the longer one. A negative duration throws IllegalArgumentException.
 TouchAttackComponent | After the knockback impulse, it staggers the target (if it has a PhysicsMovementComponent) for KNOCKBACK_STAGGER. Also added setKnockbackSource(Entity) so the push can come from a different entity than the hitbox. The knockback code is now in its own method, applyKnockback(Entity), which also keeps Sonar happy about method complexity.
 HitboxFactory | Sets the hitbox's owner (the player) as the knockback source.
 
@@ -23,12 +23,13 @@ HitboxFactory | Sets the hitbox's owner (the player) as the knockback source.
 <ul>
 <li>Enemies that set their velocity directly in an AI task (like dash or stampede attacks) still get pushed, but they aren't staggered, so the task can override the push.</li>
 <li>Bosses/minibosses with their own movement components don't get the stagger.</li>
+<li>A frozen enemy that gets hit with knockback slides for the stagger time before the freeze holds it again. This is on purpose, so hits on frozen enemies still feel like hits.</li>
 <li>Hits with knockback <code>0</code> (like the knife slashes) don't stagger anything. That's on purpose.</li>
 </ul>
 <h2>AI Declaration</h2>
 <p>Claude (Anthropic, Claude Code) was used to help find the cause of the bug and draft the code, tests and this page. I reviewed and tested everything before publishing.</p></body></html><!--EndFragment-->
 </body>
-</html>When the player hits an enemy with a weapon, the enemy should get pushed back so the player doesn't take damage while attacking. This page explains the fix for [[#302](https://github.com/UQcsse3200/2026-studio-4/issues/302)](https://github.com/UQcsse3200/2026-studio-4/issues/302) (done in [[PR #375](https://github.com/UQcsse3200/2026-studio-4/pull/375)](https://github.com/UQcsse3200/2026-studio-4/pull/375)).
+</html>When the player hits an enemy with a weapon, the enemy should get pushed back so the player doesn't take damage while attacking. This page explains the fix for [[#302](https://github.com/UQcsse3200/2026-studio-4/issues/302)](https://github.com/UQcsse3200/2026-studio-4/issues/302), merged in [[PR #410](https://github.com/UQcsse3200/2026-studio-4/pull/410)](https://github.com/UQcsse3200/2026-studio-4/pull/410). (It was first merged as [[#375](https://github.com/UQcsse3200/2026-studio-4/pull/375)](https://github.com/UQcsse3200/2026-studio-4/pull/375), reverted in [[#406](https://github.com/UQcsse3200/2026-studio-4/pull/406)](https://github.com/UQcsse3200/2026-studio-4/pull/406) because it went in without review, then re-applied in #410.)
 
 Test plan: [[Weapon Knockback Test Plan](https://claude.ai/chat/Weapon-Knockback-Test-Plan)](Weapon-Knockback-Test-Plan)
 
@@ -46,7 +47,7 @@ There was also a smaller bug with the sword. The push direction was worked out f
 
 | File | Change |
 |---|---|
-| `PhysicsMovementComponent` | Added `stagger(float duration)` and `isStaggered()`. While an enemy is staggered, `update()` doesn't steer it, so the push can actually move it. If it gets staggered again with a shorter time, it keeps the longer one. A negative duration throws `IllegalArgumentException`. |
+| `PhysicsMovementComponent` | Added `stagger(float duration)` and `isStaggered()`. While an enemy is staggered, `update()` doesn't steer it or hold it still, so the push can actually move it. The stagger is checked before the immobilise (freeze) check, see [[Medusa](https://claude.ai/chat/562f66aa-50c3-482f-88b9-3e26e6447340#medusa)](#medusa) below. If it gets staggered again with a shorter time, it keeps the longer one. A negative duration throws `IllegalArgumentException`. |
 | `TouchAttackComponent` | After the knockback impulse, it staggers the target (if it has a `PhysicsMovementComponent`) for `KNOCKBACK_STAGGER`. Also added `setKnockbackSource(Entity)` so the push can come from a different entity than the hitbox. The knockback code is now in its own method, `applyKnockback(Entity)`, which also keeps Sonar happy about method complexity. |
 | `HitboxFactory` | Sets the hitbox's owner (the player) as the knockback source. |
 
@@ -74,6 +75,19 @@ hitbox touches enemy
 
 If the enemy and the source are in exactly the same spot, it uses the hitbox centre instead so the direction is never zero.
 
+## Medusa
+
+Medusa has a hit-recovery effect (`MedusaHitRecoveryComponent`) that freezes her for 0.35s whenever the player hits her. The freeze works through the immobilise check in `PhysicsMovementComponent.update()`, which sets the body's velocity to zero every frame.
+
+In the first version of this fix, the immobilise check ran before the stagger check, so the freeze zeroed Medusa's velocity on the frame after the knockback and she didn't move back at all. Mitchell caught this in review on #410. The stagger check now runs first:
+
+1. Hit: Medusa takes damage, gets the 0.35s freeze, and is pushed back.
+2. 0 to 0.25s: she's staggered, so she slides back.
+3. 0.25 to 0.35s: the stagger is over and the freeze holds her still.
+4. After 0.35s: she chases again.
+
+Freeze bombs, freeze traps and petrification still hold enemies completely still when nothing has just knocked them back.
+
 ## Why it's done this way
 
 - I didn't want to change the movement maths itself, because every NPC made through `NPCFactory.createBaseNPC()` uses `PhysicsMovementComponent`. A short stagger only changes things right after a hit and leaves normal movement alone.
@@ -92,6 +106,7 @@ If the enemy and the source are in exactly the same spot, it uses the hitbox cen
 
 - Enemies that set their velocity directly in an AI task (like dash or stampede attacks) still get pushed, but they aren't staggered, so the task can override the push.
 - Bosses/minibosses with their own movement components don't get the stagger.
+- A frozen enemy that gets hit with knockback slides for the stagger time before the freeze holds it again. This is on purpose, so hits on frozen enemies still feel like hits.
 - Hits with knockback `0` (like the knife slashes) don't stagger anything. That's on purpose.
 
 ## AI Declaration
