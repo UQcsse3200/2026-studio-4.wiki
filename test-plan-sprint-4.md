@@ -19,3 +19,8 @@ Save file system added tests:
 
 
 ## Achievements tested using : [Test Plan](https://github.com/UQcsse3200/2026-studio-4/wiki/Achievements-Test-Plan)
+
+
+## Added UI
+Run the game and listen the music, then after splash screen enjoy the intro sound and screen
+then press space to go to main menu screen and start your game (find new layout)
