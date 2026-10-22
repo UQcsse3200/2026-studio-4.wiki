@@ -118,7 +118,7 @@ One addition was that to ensure walls are not all the same time and are displaye
 
 # Visualisation tools 
 The are two python visualisation tools that can be used to visualised the layout of rooms. The python tools builds the visualisation based on `rooms.json`
-<img width="2480" height="1200" alt="dungeon-graphs" src="https://github.com/user-attachments/assets/18fa16ee-ea50-4c3a-ab76-efe996bb4541" />
+<img width="2480" height="1000" alt="dungeon-graphs" src="https://github.com/user-attachments/assets/18fa16ee-ea50-4c3a-ab76-efe996bb4541" />
 <img width="1800" height="1474" alt="tactical-layouts" src="https://github.com/user-attachments/assets/993d03fa-133d-4072-b3f8-ab56aea09425" />
 
 
