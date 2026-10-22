@@ -110,6 +110,13 @@ A recommended starting place is [Getting Started](Getting-Started).
 </details>
 
 <details>
+<summary>Training Grounds</summary>
+
+* [Training Grounds](Training-Grounds)
+
+</details>
+
+<details>
 <summary>Music</summary>
 
 * [Music](Music)
@@ -179,6 +186,7 @@ A recommended starting place is [Getting Started](Getting-Started).
 * [Items Test Plan](Items-Test-Plan)
 * [Interactable NPCs Test Plan](Interactable-NPCs-Test-Plan)
 * [Cutscenes and Dialogue Test Plan](Cutscenes-and-Dialogue-Test-Plan)
+* [Training Grounds Test Plan](Training-Grounds-Test-Plan)
 * [Music Test Plan](Music-Test-Plan)
 * [Weapons Test Plan](Weapons-Test-Plan)
 * [Abilities & Spells Test Plan](Abilities-&-Spells-Test-Plan)

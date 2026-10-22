@@ -130,8 +130,9 @@ Create `configs/dialogues/sage_intro.json` and `configs/cutscenes/sage_opens_gat
 | `requiresCompleted` | `[]` | NPC ids that must have been completed first. |
 | `unavailableMessage` | `null` | Shown while conditions are unmet. |
 | `completedMessage` | `null` | Shown after a once-only interaction is used. |
+| `teleportOffer` | `null` | Once the interaction finishes, asks the player whether to be sent to another room. Holds `roomId` and `entryPointId` (both required), and optionally `title`, `prompt`, `confirmLabel` (default `"Yes"`) and `declineLabel` (default `"Not now"`). See [Training Grounds](Training-Grounds). |
 
-Definitions are validated the first time a room loads (`InteractableNpcConfigs.validate()`). An NPC must have a dialogue or a cutscene, a unique id, a name, and a sprite, and its prerequisites must name real NPCs other than itself. A missing atlas animation fails when the NPC is created, so mistakes are found immediately rather than producing an invisible NPC.
+Definitions are validated the first time a room loads (`InteractableNpcConfigs.validate()`). An NPC must have a dialogue or a cutscene, a unique id, a name, and a sprite, and its prerequisites must name real NPCs other than itself. A `teleportOffer` must name a room and an entry point. A missing atlas animation fails when the NPC is created, so mistakes are found immediately rather than producing an invisible NPC.
 
 ---
 
@@ -714,6 +715,18 @@ The **Old Sage** is the first friendly NPC a new player meets. He stands in the 
 The first four tests are in `TutorialGuideConfigTest`.
 
 **Limitation:** the keys in the dialogue are plain text. If a keybind changes in `KeyboardPlayerInputComponent`, `tutorial_guide.json` needs updating to match.
+
+**Teleporting to the training grounds**
+
+The dialogue now ends by offering the [Training Grounds](Training-Grounds). The Sage's definition has a `teleportOffer` for `tutorialRoom` (entry point `fromSage`), and when his interaction finishes a menu asks whether to go. A second definition, `trainingGuide`, stands in the training grounds and offers the way back to the hub (`selection`, entry point `fromTutorial`). Both are config only, apart from the menu itself (`TeleportMenu`).
+
+| Check | Verified by |
+|---|---|
+| Both Sages offer to teleport to each other, and the entry points exist | `bothSagesOfferToTeleportToEachOther` |
+| The menu opens only for an NPC that has an offer, and only once the interaction has finished | `shouldOpenWhenAnNpcWithAnOfferFinishes`, `shouldIgnoreNpcsWithoutAnOffer` |
+| An offer needs a room and an entry point | `teleportOffersNeedADestination` |
+
+These tests are in the [Training Grounds Test Plan](Training-Grounds-Test-Plan).
 
 ---
 

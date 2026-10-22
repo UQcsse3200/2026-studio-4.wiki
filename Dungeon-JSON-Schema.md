@@ -42,6 +42,8 @@ The exits between these rooms form the dungeon graph.
 - `mapWidth` and `mapHeight` set the room size in tiles.
 - `entryPoints` are named player spawn positions.
 - `enemySpawns`, `obstacles` and `exits` describe what appears in the room.
+- `trainingGrounds` (optional, default `false`) marks a room as a safe practice space. Such a room gets practice props from `propSpawns` and a temporary weapon and item loadout. See [Training Grounds](Training-Grounds).
+- `propSpawns` (optional) places those props. It is only allowed in a room with `trainingGrounds` set; any other room that has it fails validation.
 
 ## Room contents
 
@@ -52,6 +54,16 @@ The exits between these rooms form the dungeon graph.
 ```
 
 An entry point is a named position. It is used when the game starts or when the player arrives through a bookshelf.
+
+An entry point can also be the destination of a teleport. An NPC with a `teleportOffer` names a room and one of its entry points (the hub's `fromTutorial` and the training grounds' `fromSage`).
+
+### Prop
+
+```json
+{ "type": "TRAINING_DUMMY", "x": 27, "y": 15, "label": "Training Dummy" }
+```
+
+`type` can be `TRAINING_DUMMY`, `ARCHERY_TARGET`, `SIGN`, `SUPPLY_STAND` or `DODGE_CANNON`. Each type has its own optional fields (`dialogueId`, `itemId`, `interval`, `delay`, `range`), listed in [Training Grounds](Training-Grounds#props-propspawns).
 
 ### Enemy
 

@@ -122,6 +122,14 @@
 </details>
 
 <details>
+  <summary>Training Grounds</summary>
+
+  * [Training Grounds](Training-Grounds)
+  * [Test Plan](Training-Grounds-Test-Plan)
+
+</details>
+
+<details>
   <summary>Music</summary>
 
   * [Music](Music)
