@@ -181,7 +181,7 @@ A recommended starting place is [Getting Started](Getting-Started).
 ## Test Plans
 
 * [Team 1: Enemies and Bosses Test Plan](Team-1-Enemies-and-Bosses-Test-Plan)
-* Team 2: [Sprint 2](test-plan-sprint-2), [Sprint 3](test-plan-sprint-3), [Team 2 Test Plan](Team-2-test-plan)
+* Team 2: [Sprint 2](test-plan-sprint-2), [Sprint 3](test-plan-sprint-3), [Team 2 Test Plan](Team-2-test-plan), [Sprint 4](test-plan-sprint-4)
 * [Items Test Plan](Items-Test-Plan)
 * [Interactable NPCs Test Plan](Interactable-NPCs-Test-Plan)
 * [Cutscenes and Dialogue Test Plan](Cutscenes-and-Dialogue-Test-Plan)
