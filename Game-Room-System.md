@@ -38,6 +38,11 @@ To do this it will perform the following steps which it does in `setRoom()`:
 
 Once the game has started a room switch can be request by the current room entity by triggering a "SwitchRoom" event. The event takes in an `ExitConfig` which the `RoomSelector` will give to the `RoomLoader` to create a room entity and spawn location and perform the room switch. Upon the "SwitchRoom" event being triggered RoomSelector will use the entity service to schedule the switching to be run on the next update() to avoid performing the switch during physic events.
 
+### Legacy interact system.
+Part of removing/refactoring the room system was removing it's responsibility of handling the interacting with NPC and the doors in the rooms. The implemented fix for refactoring this part was to have the `RoomSelector` propagate the interact events received by the player into the room entity. The relevant components will handle the logic that was previously done by the `RoomManager`, which leads to better code organisation.
+
+This is currently implemented for the Doors which propogates player interact events to `ExitComponent`. And the NPC's which propogates player interact events to `FriendlyNPCManagerComponent`
+
 # Room Loader
 The `RoomLoader` follows the facade design pattern and is currently only used by the RoomSelector. It's responsibility is to abstract away the need for the RoomSelector to also manage the `WorldConfig` and `RoomFactory` to build new room entities. 
 
