@@ -272,7 +272,7 @@ These are selected enemy and boss packages. Factory, room, item and other integr
 Dragon：
 <img width="1555"  alt="3cf13909cfd5e60e1ed98e89f95f633d" src="https://github.com/user-attachments/assets/9bb6919d-53b3-4892-b827-7b95fc02f251" />
 
-Cerburs
+Cerberus
 <img width="1631" alt="c90a89ef19b06de08082733dd7281763" src="https://github.com/user-attachments/assets/85b16d70-58a3-4419-8578-1279dc12b87e" />
 
 
