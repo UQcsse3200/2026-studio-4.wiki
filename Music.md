@@ -1,7 +1,7 @@
 ## Description ##
 The game's music changes with what the player is doing rather than looping one track everywhere. A calm theme plays in the hub and in any room that has been cleared, a battle theme plays while a dungeon room still has enemies in it, and the final boss has a theme of its own. Clearing a room ends the fight music immediately, without waiting for the player to walk out.
 
-Before this, one placeholder track (`BGM_03_mp3.mp3`) looped in every room including the hub. That track is no longer loaded or played.
+Originally one placeholder track looped in every room including the hub. That track has since been removed from the project.
 
 ## The tracks
 
@@ -14,7 +14,22 @@ Before this, one placeholder track (`BGM_03_mp3.mp3`) looped in every room inclu
 The hub and battle themes were composed for this project. The boss theme is track 17 of xDeviruchi's *16-Bit Fantasy & Adventure Music*, used under its licence. Provenance and the credit that licence requires are recorded in `assets/licenses/AUDIO-ATTRIBUTION.md`.
 
 ## Implementation ##
-`RoomAssets` owns every music decision. It loads all three tracks, and `playMusicFor(dungeonId, cleared)` picks one:
+Music is split into two parts: `MusicManager`, which owns the tracks and decides what plays, and `RoomMusicComponent`, which tells it when the player's situation changes.
+
+In Sprint 3 all of this lived inside `RoomAssets`, next to texture and atlas loading, and was driven by a `roomEntered` event from `RoomManager`. When `RoomManager` was replaced by `RoomSelector` (#305) that event went away and room music stopped playing. Sprint 4 (#303) moved music into its own class and reconnected it to the new room events.
+
+### `MusicManager`
+
+`MusicManager` (`rooms/MusicManager.java`) is created by `MainGameScreen` and registered in the `ServiceLocator`, so any room code can reach it with `ServiceLocator.getMusicManager()`. It has four public methods:
+
+| Method | What it does |
+|---|---|
+| `load()` | Loads all three tracks into the `ResourceService`. Loading never starts a track. |
+| `play(dungeonId, cleared)` | Picks and plays the right track for the room. |
+| `applyVolume()` | Keeps every track on the current volume setting. Called every frame. |
+| `dispose()` | Stops every track and unloads them. |
+
+`play` picks a track like this:
 
 ```java
 String wanted = dungeonId == null || cleared
@@ -24,21 +39,28 @@ String wanted = dungeonId == null || cleared
 
 Two details are deliberate. The hub is identified by **having no dungeon**, not by its room id, so renaming the hub in `rooms.json` cannot silently break the music. And a dungeon with a theme of its own is one entry in `DUNGEON_MUSIC` rather than a new branch, so giving another dungeon its own track is a one-line change.
 
-Loading no longer starts anything. Which track belongs depends on the room, so a track is only chosen once a room says where the player is.
-
 ### Knowing which room the player is in
 
-`RoomManager` fires `roomEntered` on the **player** entity, carrying the room id, its dungeon id and whether the room is cleared. It is fired on the player because the player outlives rooms. `MainGameScreen` listens and calls `playMusicFor`.
+Every room entity gets a `RoomMusicComponent`, added in `RoomFactory`. It listens for two room events and calls `MusicManager.play`:
 
-The same event is re-fired from `onRoomCleared()`, so beating the last enemy switches the music in place rather than on the next room change. Reusing the event this way means there is no second piece of state to keep in sync — the music simply reacts to the room being re-described.
+| Event | Fired when | Calls |
+|---|---|---|
+| `RoomSelector.ROOM_SWITCHED_EVENT` | The player arrives in a room | `play(dungeonId, isRoomCleared)`, asking `RoomClearService` whether this room was cleared on an earlier visit |
+| `RoomClearService.ROOM_CLEARED` | The last enemy in the room dies | `play(dungeonId, true)` |
+
+The hub has no enemies, so it fires `ROOM_CLEARED` on its first frame and plays the calm theme.
+
+**Why `cleared` is passed in rather than looked up.** The ticket suggested `play(dungeonId)`, with the music asking `RoomClearService` itself. That gives the wrong answer at the moment a room is cleared: room components register their listeners before `RoomSelector` attaches `RoomClearService`'s, so `RoomMusicComponent` hears `ROOM_CLEARED` first, before the clear has been recorded. Passing `cleared` directly avoids depending on that order. On room entry the lookup is safe, because any earlier clear was recorded on a previous visit.
+
+If no `MusicManager` or `RoomClearService` is registered, for example in tests, the component does nothing instead of crashing.
 
 ### Not restarting what is already playing
 
-`playMusicFor` returns early when the track it wants is already playing. Without this, every door between two contested rooms of the same dungeon would restart the battle theme from its opening bar. Switching tracks stops only the tracks being replaced, never the incoming one.
+`play` returns early when the track it wants is already playing. Without this, every door between two contested rooms of the same dungeon would restart the battle theme from its opening bar. Switching tracks stops only the tracks being replaced, never the incoming one.
 
 ### Volume
 
-Volume is not fixed when a track starts. `applyMusicVolume()` is called every frame from `MainGameScreen.render()` and sets every loaded track to `AudioLevels.music()`, which is the settings slider after the mute-when-unfocused rule. Moving the slider or clicking away from the window therefore takes effect immediately, on whichever track the current room happens to be playing.
+Volume is not fixed when a track starts. `applyVolume()` is called every frame from `MainGameScreen.render()` and sets every loaded track to `AudioLevels.music()`, which is the settings slider after the mute-when-unfocused rule. Moving the slider or clicking away from the window therefore takes effect immediately, on whichever track is playing.
 
 ### Looping
 
@@ -46,9 +68,11 @@ Tracks are set to loop with libGDX's `Music.setLooping(true)`, which restarts a 
 
 ### Unit Tests
 
-`RoomAssetsTest` covers the whole system in ten tests: that loading alone never picks a track, that the right track starts for the hub, for a contested dungeon room and for the final dungeon, that clearing a room returns to the calm theme, that the hub stays calm whatever its cleared state claims, that an already-playing track is never restarted, that every loaded track follows the saved volume, that a volume change before loading cannot crash, and that disposal stops everything and unloads it.
+`MusicManagerTest` (9 tests) covers loading without starting a track, the right track for the hub, a contested dungeon room and the final dungeon, clearing a room returning to calm, the hub staying calm whatever its cleared state claims, never restarting a playing track, a missing track doing nothing, every track following the saved volume, and disposal stopping and unloading everything.
 
-`RoomAssets` is at 100% line coverage and 90.9% branch coverage. See the [Music Test Plan](Music-Test-Plan) for the full tables and the manual checks.
+`RoomMusicComponentTest` (5 tests) covers entering an uncleared room, re-entering a cleared room, clearing a room, the hub passing no dungeon, and not crashing when no `MusicManager` is registered.
+
+`RoomMusicComponent` is at 100% line and branch coverage. `MusicManager` is at 100% line and 87.5% branch coverage. See the [Music Test Plan](Music-Test-Plan) for the full tables and the manual checks.
 
 ### How to Test
 
@@ -62,5 +86,7 @@ Run the game. The hub theme should begin as the player appears.
 
 **Volume.** Open settings mid-run and move the music slider; the volume changes immediately on whichever track is playing. Enable "mute when unfocused" and click away from the window; the music silences and returns on focus.
 
+**Quitting.** Return to the main menu mid-run; the music stops.
+
 ## AI Declaration
-This page was written with LLM assistance (Claude Code on Opus 5), generated from the music implementation and its test suite, and reviewed before publishing.
+This page was written with LLM assistance (Claude Code on Opus 5 and Opus 5.5), generated from the music implementation and its test suite, and reviewed before publishing.
